@@ -97,15 +97,37 @@ These subfolders are **contract domains**, not independent skills. `/buildcharac
 
 No compatibility is claimed for other coding-agent platforms unless separately tested.
 
-## Installation
+## Installation 
+
+```text
+Install TSA VSkills from this GitHub repository:
+https://github.com/amritsalahudin69/exvidskill
+
+Read the repository's README and inspect its tsa_tools/ directories.
+Install the complete vskills, scene-production, and nine vid* skills into
+tsa_tools/ in my CURRENT project, preserving each skill's nested
+references and scripts. Do not alter unrelated existing skills or files.
+If a target skill already exists, show the conflict before overwriting.
+Do not install the project's test fixtures as skills.
+
+After copying, reload skills with /skills reload if supported, then verify
+with /skills list (or AI Agent skill list from the terminal). Check all 11
+names: buildcharacter and execution
+
+Report the actual files installed, exact destination, detected skills,
+missing dependencies, and any commands you could not execute. Never claim
+installation PASS without verifying the local files and discovery result.
+```
+
+### OR
 
 ### 1. Clone the repository
 
 The verified remote is SSH:
 
 ```bash
-git clone git@github.com:amritsalahudin69/gamehtmluntukyt.git
-cd gamehtmluntukyt
+git clone git@github.com:amritsalahudin69/exvidskill.git
+cd exvidskill
 ```
 
 An HTTPS or GitHub CLI clone should be used only after confirming the repository URL and publication status for the target host.
