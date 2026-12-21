@@ -1,0 +1,33 @@
+test_active_missing_dependency_cannot_be_waived (test_provenance.ProvenanceTests.test_active_missing_dependency_cannot_be_waived) ... ok
+test_changed_source_fails_even_if_finding_unchanged (test_provenance.ProvenanceTests.test_changed_source_fails_even_if_finding_unchanged) ... ok
+test_crlf_portable (test_provenance.ProvenanceTests.test_crlf_portable) ... ok
+test_exact_provenance_passes (test_provenance.ProvenanceTests.test_exact_provenance_passes) ... ok
+test_new_warning_fails (test_provenance.ProvenanceTests.test_new_warning_fails) ... ok
+test_stale_warning_fails (test_provenance.ProvenanceTests.test_stale_warning_fails) ... ok
+test_broken_internal_reference (test_tsa_tools.TsaToolTests.test_broken_internal_reference) ... ok
+test_changed_content_preserved_filename_not_duplicate (test_tsa_tools.TsaToolTests.test_changed_content_preserved_filename_not_duplicate) ... ok
+test_contract_cli_warning_only_exits_zero (test_tsa_tools.TsaToolTests.test_contract_cli_warning_only_exits_zero) ... ok
+test_cross_domain_same_filename_different_content (test_tsa_tools.TsaToolTests.test_cross_domain_same_filename_different_content) ... ok
+test_empty_and_malformed_documents (test_tsa_tools.TsaToolTests.test_empty_and_malformed_documents) ... ok
+test_exact_duplicate_detection (test_tsa_tools.TsaToolTests.test_exact_duplicate_detection) ... ok
+test_external_provenance_is_not_active_companion (test_tsa_tools.TsaToolTests.test_external_provenance_is_not_active_companion) ... ok
+test_filename_header_version_mismatch (test_tsa_tools.TsaToolTests.test_filename_header_version_mismatch) ... ok
+test_historical_predecessor_is_visible_warning (test_tsa_tools.TsaToolTests.test_historical_predecessor_is_visible_warning) ... ok
+test_historical_report_exception_is_narrow (test_tsa_tools.TsaToolTests.test_historical_report_exception_is_narrow) ... ok
+test_json_output_is_valid_and_deterministic (test_tsa_tools.TsaToolTests.test_json_output_is_valid_and_deterministic) ... ok
+test_missing_companion_contract (test_tsa_tools.TsaToolTests.test_missing_companion_contract) ... ok
+test_missing_metadata (test_tsa_tools.TsaToolTests.test_missing_metadata) ... ok
+test_missing_pointer_target_is_error (test_tsa_tools.TsaToolTests.test_missing_pointer_target_is_error) ... ok
+test_multiple_findings_and_strict_exit_code (test_tsa_tools.TsaToolTests.test_multiple_findings_and_strict_exit_code) ... ok
+test_nested_unicode_special_character_discovery (test_tsa_tools.TsaToolTests.test_nested_unicode_special_character_discovery) ... ok
+test_pointer_chain_is_error (test_tsa_tools.TsaToolTests.test_pointer_chain_is_error) ... ok
+test_pointer_with_rules_does_not_hide_drift (test_tsa_tools.TsaToolTests.test_pointer_with_rules_does_not_hide_drift) ... ok
+test_process_exit_zero_for_valid_fixture (test_tsa_tools.TsaToolTests.test_process_exit_zero_for_valid_fixture) ... ok
+test_proposed_status_is_not_upgraded (test_tsa_tools.TsaToolTests.test_proposed_status_is_not_upgraded) ... ok
+test_valid_contract_metadata (test_tsa_tools.TsaToolTests.test_valid_contract_metadata) ... ok
+test_valid_pointer_not_contract_drift (test_tsa_tools.TsaToolTests.test_valid_pointer_not_contract_drift) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.264s
+
+OK

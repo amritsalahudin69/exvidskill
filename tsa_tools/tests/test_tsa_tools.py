@@ -136,6 +136,79 @@ class TsaToolTests(unittest.TestCase):
         )
         self.assertEqual(0, result.returncode)
 
+    def test_historical_predecessor_is_visible_warning(self) -> None:
+        self.contract("buildcharacter/TEST_CONTRACT_v1.0.0.md",
+                      extra="**Supersedes:** `old.md`")
+        findings = validate_contracts(self.root)
+        self.assertEqual([("HISTORICAL_REFERENCE", "WARNING")],
+                         [(f.code, f.severity) for f in findings])
+
+    def test_external_provenance_is_not_active_companion(self) -> None:
+        self.contract("execution/TEST_CONTRACT_v1.0.0.md",
+                      extra="**Historical primary source (external; not bundled):** `old.md`\nCompanion: `required.md`")
+        findings = validate_contracts(self.root)
+        self.assertEqual({("EXTERNAL_PROVENANCE", "WARNING"), ("BROKEN_REFERENCE", "ERROR")},
+                         {(f.code, f.severity) for f in findings})
+
+    def test_historical_report_exception_is_narrow(self) -> None:
+        path = self.root / "execution/TSA_R0_GOVERNANCE_RECONCILIATION.md"
+        path.write_text("| R0-05 | points to obsolete `TSA_UNIVERSAL_3D_ASSET_TO_THREEJS_CONTRACT_v1.0.0.md` after confirming |\nCompanion: `required.md`",
+                        encoding="utf-8")
+        findings = validate_contracts(self.root)
+        self.assertEqual({("HISTORICAL_REFERENCE", "WARNING"), ("BROKEN_REFERENCE", "ERROR")},
+                         {(f.code, f.severity) for f in findings})
+
+    def test_cross_domain_same_filename_different_content(self) -> None:
+        self.contract("buildcharacter/TEST_CONTRACT_v1.0.0.md")
+        self.contract("execution/TEST_CONTRACT_v1.0.0.md", extra="Different content.")
+        findings = validate_contracts(self.root)
+        self.assertTrue(any(f.code == "CROSS_DOMAIN_VERSION_DRIFT" for f in findings))
+
+    def test_contract_cli_warning_only_exits_zero(self) -> None:
+        self.contract("buildcharacter/TEST_CONTRACT_v1.0.0.md", version="2.0.0")
+        script = Path(__file__).resolve().parents[1] / "contract_validator.py"
+        result = subprocess.run([sys.executable, str(script), str(self.root)],
+                                capture_output=True, text=True, check=False)
+        self.assertEqual(0, result.returncode)
+        self.assertIn("VERSION_MISMATCH", result.stdout)
+
+    def pointer(self, relative: str, target: str, extra: str = "") -> Path:
+        path = self.root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            "# Legacy pointer\n\n**Version:** 1.0.0\n"
+            "**Status:** COMPATIBILITY POINTER — not a motion specification\n"
+            "**Document role:** COMPATIBILITY_POINTER\n"
+            f"**Routing target:** `{target}`\n{extra}",
+            encoding="utf-8")
+        return path
+
+    def test_valid_pointer_not_contract_drift(self) -> None:
+        self.contract("execution/TEST_CONTRACT_v1.0.0.md")
+        self.contract("buildcharacter/ROUTING.md")
+        self.pointer("buildcharacter/TEST_CONTRACT_v1.0.0.md", "ROUTING.md")
+        self.assertEqual([], validate_contracts(self.root))
+
+    def test_missing_pointer_target_is_error(self) -> None:
+        self.pointer("buildcharacter/TEST_CONTRACT_v1.0.0.md", "MISSING.md")
+        self.assertTrue(any(f.code == "INVALID_COMPATIBILITY_POINTER" and f.severity == "ERROR"
+                            for f in validate_contracts(self.root)))
+
+    def test_pointer_with_rules_does_not_hide_drift(self) -> None:
+        self.contract("execution/TEST_CONTRACT_v1.0.0.md")
+        self.contract("buildcharacter/ROUTING.md")
+        self.pointer("buildcharacter/TEST_CONTRACT_v1.0.0.md", "ROUTING.md", "## Rules\nMust change pose.")
+        codes = {f.code for f in validate_contracts(self.root)}
+        self.assertIn("INVALID_COMPATIBILITY_POINTER", codes)
+        self.assertIn("CROSS_DOMAIN_VERSION_DRIFT", codes)
+
+    def test_pointer_chain_is_error(self) -> None:
+        self.contract("buildcharacter/ROUTING.md")
+        self.pointer("buildcharacter/FIRST_CONTRACT_v1.0.0.md", "ROUTING.md")
+        self.pointer("buildcharacter/SECOND_CONTRACT_v1.0.0.md", "FIRST_CONTRACT_v1.0.0.md")
+        self.assertTrue(any(f.code == "INVALID_COMPATIBILITY_POINTER"
+                            for f in validate_contracts(self.root)))
+
     def test_json_output_is_valid_and_deterministic(self) -> None:
         self.contract("buildcharacter/BAD_CONTRACT_v1.0.0.md", version="2.0.0")
         script = Path(__file__).resolve().parents[1] / "validate_tsa.py"

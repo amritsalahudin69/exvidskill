@@ -1,535 +1,377 @@
-# TSA Protocol
+<div align="center">
 
-TSA Protocol is a contract-based repository for producing and validating Three.js character assets and HTML-based media projects. It separates character construction from downstream production and keeps evidence, ownership, adoption status, and stop conditions explicit.
+# EXVIDSkill
 
-The repository has two main production areas:
+### Character Engineering & Production Execution for AI Agents
 
-- **`/buildcharacter`**: character identity, geometry, rigging, motion, spatial grounding, Three.js integration, GLB conversion, and character-level validation.
-- **`/execution`**: films, games, interactive simulations, replay and lifecycle behavior, presentation, audio, camera, VFX, and reusable runtime quality gates.
+**Preserve canonical characters. Execute approved production intent. Validate with evidence.**
 
-These areas are complementary. Build Character creates and validates canonical character assets; Execution consumes approved capabilities without silently rebuilding or changing the canonical asset.
+A modular, contract-driven framework that helps AI agents engineer reusable character capabilities and execute approved film, game, and interactive-production briefs. EXVIDSkill defines responsibilities and evidence requirements; it is not itself a renderer or production runtime.
 
-> **Current implementation status:** this repository contains the TSA contract sources and Python validation tooling. It does not yet contain a registered `/buildcharacter` or `/execution` skill implementation. Slash-command examples below describe the intended skill interface and must not be reported as already registered.
+![Core skills](https://img.shields.io/badge/core_skills-2-blue)
+![Installer](https://img.shields.io/badge/installer-Python_standard_library-brightgreen)
+![Release status](https://img.shields.io/badge/release-review_candidate-orange)
 
-## Production philosophy
+[Core skills](#meet-the-core-skills) · [Architecture](#modular-production-architecture) · [Installation](#installation) · [Quick start](#quick-start) · [Validation](#validation-and-project-status)
 
-TSA work is evidence-first:
+</div>
 
-1. Preserve the known-good baseline.
-2. Inspect only the relevant dependency cone.
-3. Reuse, extend, or build only after evidence supports the decision.
-4. Make the smallest reversible change.
-5. Distinguish syntax, startup, runtime, motion, visual, and spatial evidence.
-6. Report `PASS`, `FAIL`, `PARTIAL`, `NOT TESTED`, or `BLOCKED` explicitly.
-7. Stop rather than infer unverified runtime correctness.
+---
 
-This architecture solves two recurring problems: contract authority becomes ambiguous, and a static document can be mistaken for runtime validation. Status, version, hash, and ownership are therefore handled as separate evidence.
+## Meet the core skills
 
-## Highlights
+EXVIDSkill pairs two complementary domains: **`/buildcharacter`** engineers a reusable character and declares what it can do; **`/execution`** coordinates approved production intent around those capabilities. Use only the contracts relevant to the project and preserve each domain's authority.
 
-- Two-root architecture: character production and downstream execution.
-- Nested functional contract domains for core handling, gameplay, film, presentation, and reuse.
-- Explicit proposed, active, project-specific, historical, and reusable states.
-- Exact SHA-256 duplicate detection.
-- Filename/header version drift checks.
-- Broken-reference and missing-metadata checks.
-- Standard-library Python tooling with JSON and text reporting.
-- Isolated fixtures for positive and negative validation.
-- No automatic adoption, filename rename, contract deletion, or source rewrite.
+> EXVIDSkill provides agent-facing workflows and contracts, not an automatic character generator, renderer, camera system, or film/game runtime.
 
-## Architecture
+## Visual showcase
 
-```text
-TSA protocol/
-├── buildcharacter/
-│   ├── 00_README_AND_MIGRATION.md
-│   ├── 01_WEB_MASTER_v2.2.0_AMENDMENT.md
-│   ├── 02_AGENT_MASTER_v2.2.0_AMENDMENT.md
-│   ├── 03_CHARACTER_MOTION_CONTRACT_v1.1.0.md
-│   ├── 04_SPATIAL_GROUND_CONTACT_CONTRACT_v1.1.0.md
-│   ├── 05_CROSS_CONTRACT_MATRIX_AND_FINISH_LINE.md
-│   ├── 06_TSA_MATH_FILM_EVIDENCE_TO_REUSE_QUALITY_GATE_CONTRACT_v1.0.0.md
-│   ├── MASTER PROMPT — REALISTIC 3D PRODUCTION.md
-│   ├── TSA_UNIVERSAL_3D_ASSET_TO_THREEJS_CONTRACT_v1.1.0_NATIVE.md
-│   └── TSA_UNIVERSAL_THREEJS_TO_GLB_CONTRACT_v1.0.0.md
-├── execution/
-│   ├── corehandling/
-│   ├── gameplayexecution/
-│   ├── motionnadfilem/
-│   ├── presentationhandling/
-│   ├── reuse/
-│   ├── COREHANDLING_CROSS_CONTRACT_REVIEW.md
-│   ├── TSA_PROTOCOL_FULL_AUDIT_REPORT.md
-│   ├── TSA_R0_GOVERNANCE_RECONCILIATION.md
-│   └── TSA_SIX_CONTRACT_CROSS_AUDIT.md
-├── tsa_tools/
-│   ├── __init__.py
-│   ├── common.py
-│   ├── contract_validator.py
-│   ├── duplicate_validator.py
-│   ├── validate_tsa.py
-│   ├── README.md
-│   └── tests/
-│       └── test_tsa_tools.py
-└── README.md
-```
+No screenshots, videos, GIFs, or other production media are tracked in this repository snapshot. The source-based architecture diagrams below are the visual overview; they are not render or runtime results.
 
-### Functional domains
+<table>
+<tr>
+<td width="50%" valign="top">
 
-| Domain | Responsibility |
-|---|---|
-| `buildcharacter/` | Canonical character production and character-level integration |
-| `execution/corehandling/` | Shared control events, time/replay, and lifecycle handshake |
-| `execution/gameplayexecution/` | Gameplay workflow, input/AI/physics, and delivered-game quality gates |
-| `execution/motionnadfilem/` | Film breakdown/execution, character motion, cinematic quality, and NB-specific regressions |
-| `execution/presentationhandling/` | UI, audio/SFX/music, camera/cinematics, materials/VFX/environment |
-| `execution/reuse/` | HTML runtime and reusable math/NB film evidence |
+### [Build Character](buildcharacter/SKILL.md)
 
-These subfolders are **contract domains**, not independent skills. `/buildcharacter` and `/execution` are the two intended production entry points.
+Preserve identity and geometry while defining a character's body plan, rig, articulation, motion capability, contact profile, and asset evidence.
 
-## Requirements
+</td>
+<td width="50%" valign="top">
 
-- **Verified coding-agent environment:** GitHub Copilot CLI is verified through this build's skill documentation. Its project skill locations are `.github/skills/`, `.agents/skills/`, and `.claude/skills/`; `copilot skill list` lists discovered skills.
-- **Python:** Python 3. No third-party package is required for the validators.
-- **Git:** required for cloning and verifying repository remotes.
-- **Three.js/browser validation:** required only for downstream runtime and visual production; no local browser test package or Three.js version is declared and validated by this repository.
-- **Operating environment:** Linux, macOS, or Windows is expected to support the standard-library Python scripts; paths should be supplied in the platform's native form.
+### [Execution](execution/SKILL.md)
 
-No compatibility is claimed for other coding-agent platforms unless separately tested.
+Coordinate approved Story Bible intent, action cues, timing, character capabilities, spatial integration, and production validation without taking over scene or renderer ownership.
 
-## Installation 
+</td>
+</tr>
+</table>
 
-```text
-Install TSA VSkills from this GitHub repository:
-https://github.com/amritsalahudin69/exvidskill
+## Production architecture
 
-Read the repository's README and inspect its tsa_tools/ directories.
-Install the complete vskills, scene-production, and nine vid* skills into
-tsa_tools/ in my CURRENT project, preserving each skill's nested
-references and scripts. Do not alter unrelated existing skills or files.
-If a target skill already exists, show the conflict before overwriting.
-Do not install the project's test fixtures as skills.
+~~~mermaid
+flowchart TD
+    I[Approved Story Bible / production brief] --> E[EXVIDSkill /execution]
+    A[Approved character source] --> B[EXVIDSkill /buildcharacter]
+    B --> C[Canonical character + declared capabilities]
+    C --> E
+    E --> H[Action cues + integration handoff]
+    H --> S[Selected scene-production / backend owner]
+    S --> O[Requested production output]
+    O --> V[Validation evidence]
+~~~
 
-After copying, reload skills with /skills reload if supported, then verify
-with /skills list (or AI Agent skill list from the terminal). Check all 11
-names: buildcharacter and execution
+The two domains share contracts and evidence, but not unrestricted ownership. Execution must not silently rebuild the canonical character or change its identity to solve a scene problem. Build Character does not take ownership of a film's story, camera, shot timing or gameplay.
 
-Report the actual files installed, exact destination, detected skills,
-missing dependencies, and any commands you could not execute. Never claim
-installation PASS without verifying the local files and discovery result.
-```
+## Build Character
 
-### OR
+The character production domain describes how to construct or integrate a canonical character, preserve its identity and establish the motion and spatial interfaces required by downstream production.
 
-### 1. Clone the repository
+### Character pipeline
 
-The verified remote is SSH:
+~~~mermaid
+flowchart LR
+    A[Approved Reference or Existing Asset] --> B[Character Construction / Native Conversion]
+    B --> C[Geometry + Materials + Rig]
+    C --> D[Motion and Contact Interfaces]
+    D --> E[Character Validation]
+    E --> F[Reusable Canonical Character]
+~~~
 
-```bash
-git clone git@github.com:amritsalahudin69/exvidskill.git
+| Contract area | What it governs |
+| --- | --- |
+| [Character production suite](buildcharacter/00_README_AND_MIGRATION.md) | Migration and alignment of character-production contracts |
+| [Web master amendment](buildcharacter/01_WEB_MASTER_v2.2.0_AMENDMENT.md) and [agent master amendment](buildcharacter/02_AGENT_MASTER_v2.2.0_AMENDMENT.md) | Additive changes to existing master specifications; not standalone replacements |
+| [Motion authority & profile selection](buildcharacter/MOTION_AUTHORITY.md) | Universal action semantics and conditional humanoid articulation, with single-owner root motion |
+| [Spatial and ground contact](buildcharacter/04_SPATIAL_GROUND_CONTACT_CONTRACT_v1.1.0.md) | Grounding, spatial semantics and integration with environments |
+| [Native 3D asset conversion](buildcharacter/TSA_UNIVERSAL_3D_ASSET_TO_THREEJS_CONTRACT_v1.1.0_NATIVE.md) | Source-faithful geometry, materials, hierarchy and supported animation in native Three.js source |
+| [Three.js to GLB](buildcharacter/TSA_UNIVERSAL_THREEJS_TO_GLB_CONTRACT_v1.0.0.md) | Proposed GLB conversion and round-trip evidence requirements |
+| [Cross-contract matrix](buildcharacter/05_CROSS_CONTRACT_MATRIX_AND_FINISH_LINE.md) | Responsibility alignment and acceptance criteria |
+
+> **R2 motion routing:** [Universal motion v1.1.0](execution/motionnadfilem/03_CHARACTER_MOTION_CONTRACT_v1.1.0.md) defines shared semantics for an adopted project. [Procedural humanoid v1.2](buildcharacter/profiles/HUMANOID_PROCEDURAL_ARTICULATION_PROFILE_v1.2.md) is a conditional reference, not a universal rig template. The previous Build Character path is a compatibility pointer to [Motion authority](buildcharacter/MOTION_AUTHORITY.md). Runtime conformance and specific profile adoption remain separate.
+
+The v1.2 articulation profile applies only to a compatible, explicitly selected procedural humanoid rig. Quadrupeds, wheeled or block characters, and other non-humanoid designs use their own body-plan-appropriate articulation; they are not required to adopt humanoid joints.
+
+### Native construction, not just an asset viewer
+
+For work explicitly governed by the native 3D asset conversion contract, the supplied GLB, glTF or Blender asset is a build-time source. The intended deliverable is executable Three.js construction of the actual source geometry, materials, hierarchy and supported animation — not a viewer that simply loads the original model.
+
+A viewer is a separate deliverable that must be explicitly selected and accurately labeled. Unsupported native conversion should be reported, not hidden behind a lookalike model or a silent fallback.
+
+## Execution
+
+Execution describes downstream production: films, games and interactive simulations. It consumes approved sources and declared character capabilities; it coordinates action/event cues, timing, motion policy, spatial integration, and evidence across the selected production domains.
+
+### Film execution
+
+The [Master Film Execution contract](execution/motionnadfilem/TSA_MASTER_FILM_EXECUTION_v2.0.0.md) supports idea-driven and source-driven HTML film production. The [Story Bible to Production contract](execution/motionnadfilem/TSA_STORY_BIBLE_TO_PRODUCTION_EXECUTION_CONTRACT_v1.1.0.md) addresses the handoff from pre-production to implementation.
+
+~~~mermaid
+flowchart LR
+    A[Approved Pre-production] --> B[Shot Breakdown + Cues]
+    B --> C[Scene and Character Integration]
+    C --> D[Timing + Camera + Motion]
+    D --> E[Audio / Subtitle / Effects as Required]
+    E --> F[Runtime and Delivery Checks]
+~~~
+
+| Domain | Responsibilities |
+| --- | --- |
+| [Film & motion](execution/motionnadfilem/) | Story Bible handoff, breakdowns, action cues, timeline consistency, motion coordination, and film-specific acceptance |
+| [Core handling](execution/corehandling/) | **Proposed** event, time/replay, and lifecycle coordination; activate only when explicitly selected or adopted |
+| [Gameplay execution](execution/gameplayexecution/) | **Proposed** gameplay workflow, input/AI/physics ownership, and runtime quality gates |
+| [Presentation handling](execution/presentationhandling/) | **Proposed** UI, audio/SFX/music, camera, materials, VFX, and environment guidance |
+| [Reusable execution knowledge](execution/reuse/REUSE_AUTHORITY.md) | Routes HTML-film and math-film evidence conditionally; project-specific knowledge is not a universal default |
+
+Gameplay and simulation are distinct from film execution: their runtime state may depend on input, AI and simulation ticks rather than a fixed shot timeline. Apply only contracts that are adopted or explicitly selected for a scoped trial.
+
+## Modular production architecture
+
+~~~mermaid
+flowchart LR
+    SB[Approved Story Bible and production brief] --> EX[EXVIDSkill /execution]
+    SRC[Approved character source] --> BC[EXVIDSkill /buildcharacter]
+    BC -->|Canonical asset and declared capabilities| EX
+    EX -->|Action cues and integration requirements| SP[TSAVSkill /scene-production]
+    SP --> CHOOSE{Choose provider by capability and delivery needs}
+    CHOOSE -->|HTML backend when applicable| HTML[TSAVSkill /scene-prodhtml]
+    CHOOSE -->|Optional visual engine| VS[VIDSOFT /vidsoft]
+    HTML --> OUT[Requested production output]
+    VS --> OUT
+    SP --> OUT
+    OUT --> EV[Validation evidence]
+~~~
+
+`/execution` consumes approved production intent and coordinates action/cue behavior with the declared domain owners. `/buildcharacter` owns reusable character identity and declared capabilities. TSAVSkill can provide scene implementation and runtime coordination; its `scene-prodhtml` backend applies only when selected for an HTML production. VIDSOFT is an optional visual engine, not a required EXVIDSkill dependency. Choose a provider/backend based on demonstrated capabilities and the delivery brief; the diagram describes responsibility routing, not a certified runtime connection.
+
+| Component | Responsibility and boundary |
+| --- | --- |
+| EXVIDSkill — `/buildcharacter` | Canonical character identity, geometry, body plan, rig, articulation, declared motion/contact capabilities, and character-level evidence |
+| EXVIDSkill — `/execution` | Approved production execution, action/event cues, timing coordination, character-capability consumption, spatial handoff, and evidence routing; not a competing renderer, camera controller, or scene orchestrator |
+| TSAVSkill — `/scene-production` | Scene implementation and runtime coordination when separately available and selected |
+| TSAVSkill — `/scene-prodhtml` | HTML backend when applicable and selected by TSAVSkill; not bundled, specified, or runtime-certified by EXVIDSkill |
+| VIDSOFT — `/vidsoft` | Optional visual engine/provider for its demonstrated visual identity, environment/optics, and rendering roles |
+
+The EXVIDSkill source does not establish repository URLs for these external skills, so none are linked here. It also does not define the `scene-prodhtml` contract; the row records the requested conditional ecosystem role, not an EXVIDSkill capability. TSAVSkill and VIDSOFT may be combined with EXVIDSkill only when selected interfaces and provider capabilities fit the project. EXVIDSkill includes no automatic external adapter or proof of interoperability. Some contracts are explicitly Three.js/HTML-oriented; do not force them onto an incompatible runtime. Establish one owner for each shared interface, camera, timeline, and lifecycle.
+
+## Installation
+
+### Prerequisites
+
+- Git, to clone this repository.
+- Python 3, using only the Python standard library for install and verify.
+- An agent host for skill use. Copilot CLI is optional and is used below only for its documented native skill inventory.
+
+### 1. Clone EXVIDSkill
+
+~~~sh
+git clone https://github.com/amritsalahudin69/exvidskill.git
 cd exvidskill
-```
+~~~
 
-An HTTPS or GitHub CLI clone should be used only after confirming the repository URL and publication status for the target host.
+### 2. Install both skills into a project
 
-### 2. Identify the contract roots
+Run these commands from the EXVIDSkill repository root. The target project directory must already exist.
 
-The sources are in:
+**Windows PowerShell**
 
-```text
-TSA protocol/buildcharacter/
-TSA protocol/execution/
-```
+~~~powershell
+python -B tsa_tools/install_skills.py install --project-root "C:\path\to\your-project"
+python -B tsa_tools/install_skills.py verify --project-root "C:\path\to\your-project"
+~~~
 
-Keep every nested Markdown file and reference. The functional directories under `execution/` are not separate skill packages.
+**WSL / Linux**
 
-### 3. Install skill wrappers, when implementing them
+~~~bash
+python3 -B tsa_tools/install_skills.py install --project-root /path/to/your-project
+python3 -B tsa_tools/install_skills.py verify --project-root /path/to/your-project
+~~~
 
-For GitHub Copilot CLI project discovery, the supported project locations include:
+The installer copies the two complete sibling skill trees into the target project and verifies every file's SHA-256. It preserves relative links and unrelated skills. The exact destination is:
 
-```text
-.github/skills/
-.agents/skills/
-.claude/skills/
-```
+~~~text
+your-project/
+└── .github/
+    └── skills/
+        ├── buildcharacter/
+        │   └── SKILL.md
+        └── execution/
+            └── SKILL.md
+~~~
 
-A skill package requires a `SKILL.md` entry file. This repository does not yet provide `/buildcharacter/SKILL.md` or `/execution/SKILL.md`; do not claim the slash commands are registered until wrappers are added and discovered.
+An identical existing pair is idempotent. A partial pair or a pair with different contents is blocked for review; the installer does not silently replace it. Do not install only one sibling or treat generated copies as canonical source. After reviewing a conflict, back up or resolve it explicitly before retrying. No global installation is required.
 
-Use `copilot skill add <directory>` for a custom skill directory or copy a wrapper package into a supported project location. Preserve the complete contract tree beneath the wrapper.
+### 3. Verify native discovery
 
-### 4. Reload and verify
+Start the agent host with the target project as its workspace, then use that host's native inventory. For Copilot CLI:
 
-Start a fresh Copilot CLI session or reload skill discovery, then run:
+~~~powershell
+copilot skill list --json
+~~~
 
-```bash
-copilot skill list
-```
+Confirm both skills resolve to project-local paths below `your-project/.github/skills/`. The installer verifies file packaging only; it reports native discovery as `NOT_TESTED`. If the host selects a global/incorrect source or does not discover the project pair, report that result. Use `/buildcharacter` or `/execution` only if the host actually exposes those skill aliases; otherwise invoke the skill by name in a normal prompt.
 
-Verify the intended skill name appears before using its slash command.
+## Quick start
 
-### Updating existing installations
+These are prompt examples, not evidence that a particular character or production has already been built. Use slash aliases only when the host exposes them.
 
-- Back up any local modifications before replacing a contract tree.
-- Keep canonical and synchronized copies explicit.
-- Do not overwrite project-specific copies with the repository baseline.
-- Run the integrated validator before and after an update.
-- If a skill implementation exists locally, update only the contract files covered by the wrapper and preserve the wrapper's local configuration.
+### A. Character engineering
 
-## Skill catalog
+~~~text
+Use /buildcharacter from the project-local EXVIDSkill installation.
 
-### `/buildcharacter`
+Create an original character from this approved brief: [brief].
+Declare its identity, body plan, geometry, rig hierarchy, articulation,
+supported actions, root-motion owner, and spatial contact profile.
+Select a humanoid articulation profile only if the rig is compatible
+and the project explicitly adopts it; do not force humanoid anatomy.
 
-Intended capabilities:
+Deliver reusable source, capabilities, limitations, and evidence.
+~~~
 
-- Image-to-3D character construction from PNG/JPG.
-- Canonical identity and geometry preservation.
-- Facial features and articulation.
-- Motion and rigging semantics.
-- Spatial and ground-contact integration.
-- Three.js native conversion.
-- GLB export and round-trip validation.
-- Character-level evidence and stop conditions.
+### B. Execute an approved Story Bible
 
-Use it when the deliverable is a canonical character asset or character capability.
+~~~text
+Use /execution with the approved STORY_BIBLE.md, breakdown, cast,
+and cue specifications.
 
-### `/execution`
+Use approved canonical characters and their declared motion/contact APIs.
+Coordinate action cues, timeline, and spatial handoff with the selected
+scene-production and renderer owners. Preserve requested format and duration.
 
-Intended capabilities:
+Report which source, runtime, visual, motion, and delivery checks ran.
+Do not silently rebuild character assets or replace the production backend.
+~~~
 
-- HTML film and story breakdown production.
-- Three.js or HTML game development.
-- Interactive simulation and replay.
-- Shared event, state, timing, and lifecycle handling.
-- Gameplay, input, AI, and physics.
-- UI, audio, camera, materials, VFX, and environment effects.
-- Reusable math and NB-specific integration gates.
+### C. Modular film production
 
-Use it when the deliverable is a downstream film, game, or interactive runtime.
+~~~text
+Use /execution and /buildcharacter with the approved Story Bible and
+verified canonical character capabilities. If available and selected,
+use /scene-production for scene implementation and /vidsoft as the
+visual provider for its declared roles. Choose the compatible backend
+from the production requirements; keep one owner per shared interface.
+Do not claim runtime interoperability unless the exact combination is tested.
+~~~
 
-The skills are complementary: character construction is not a replacement for scene production, and Execution must not silently rewrite a canonical character.
+Example C describes role routing only; it does not claim that EXVIDSkill, TSAVSkill, and VIDSOFT have a certified runtime integration.
 
-## CLI usage examples
+## Evidence-first production
 
-Slash commands are available only after `/buildcharacter` and `/execution` skill wrappers are registered. Natural-language prompts can be used in Copilot CLI even when no slash command is available.
+EXVIDSkill contracts are intended to support targeted, reversible work:
 
-1. **Build a character from PNG/JPG**
+1. Identify the approved source, contract revision and production requirements.
+2. Inspect the relevant dependency cone and existing interfaces.
+3. Classify the work as REUSE, EXTEND or BUILD.
+4. Preserve canonical ownership and make the smallest reversible change.
+5. Distinguish source/build, runtime, visual, motion/spatial and delivery evidence.
+6. Report PASS, FAIL, PARTIAL, BLOCKED or NOT_TESTED as applicable.
+7. Stop when a required source, interface, capability or acceptance condition is unresolved.
 
-   ```text
-   /buildcharacter Build a canonical Three.js character from assets/character.png; preserve identity, declare rig capabilities, and stop if reference evidence is insufficient.
-   ```
-
-2. **Inspect and improve an existing character**
-
-   ```text
-   /buildcharacter Inspect the existing character at asset3dhtmll/character; reuse current controls, report missing motion capabilities, and make the smallest reversible fix.
-   ```
-
-3. **Convert Three.js to GLB**
-
-   ```text
-   /buildcharacter Convert the approved Three.js character to GLB and report export evidence, known deviations, and round-trip validation.
-   ```
-
-4. **Reuse a canonical character in a film**
-
-   ```text
-   /execution Integrate the approved character asset into a film shot list; do not alter canonical geometry or material ownership.
-   ```
-
-5. **Create an HTML film**
-
-   ```text
-   /execution Create an HTML film from this story bible and shot breakdown, using the local asset dependency cone.
-   ```
-
-6. **Create a Three.js game**
-
-   ```text
-   /execution Build a Three.js game using the gameplay execution contracts; distinguish workflow, domain handling, and final acceptance gates.
-   ```
-
-7. **Create an interactive physics simulation**
-
-   ```text
-   /execution Create a live fixed-step physics simulation with explicit state ownership and replay semantics.
-   ```
-
-8. **Implement UI and feedback**
-
-   ```text
-   /execution Implement UI interaction and feedback using the presentation handling contracts.
-   ```
-
-9. **Implement audio and sound effects**
-
-   ```text
-   /execution Add audio, SFX, and music handling with explicit ownership and deduplication rules.
-   ```
-
-10. **Control camera and cinematics**
-
-    ```text
-    /execution Implement camera and cinematic handling for this film or game mode.
-    ```
-
-11. **Implement material and environmental effects**
-
-    ```text
-    /execution Add material, VFX, and environment effects while preserving character and scene authority boundaries.
-    ```
-
-Before slash commands exist, equivalent ordinary prompts should explicitly name the contract root and relevant domain:
-
-```text
-Inspect TSA protocol/buildcharacter/ for character motion and spatial requirements.
-```
-
-## Skill combination
-
-- **Build Character, then Execution:** build and validate an asset in Build Character; pass the resulting canonical capability and hash to Execution.
-- **Character reuse in a game:** load the approved asset; do not mutate it for input, AI, physics, or scene-specific work.
-- **Character reuse in a film:** consume motion and spatial capabilities; keep film timing, camera, and story ownership in Execution.
-- **Shared workflow:** use Build Character for canonical asset authority and Execution for domain integration, replay, presentation, and runtime evidence.
-
-The two skill areas must not perform one another's authority automatically.
-
-## Python tooling
-
-Run commands from `TSA protocol/`.
-
-### `tsa_tools/contract_validator.py`
-
-Purpose: discover nested production Markdown, validate recognizable metadata and filename/header versions, detect empty documents, and check explicit structured references.
-
-```bash
-python3 tsa_tools/contract_validator.py
-python3 tsa_tools/contract_validator.py /path/to/TSA/protocol
-python3 tsa_tools/contract_validator.py --format json
-```
-
-Arguments:
-
-- Optional positional root path.
-- `--format text|json`.
-
-Exit code `1` if any `ERROR` is found; `0` otherwise. `WARNING` findings do not fail this validator by default.
-
-### `tsa_tools/duplicate_validator.py`
-
-Purpose: detect exact byte-identical Markdown contracts with full SHA-256 hashes.
-
-```bash
-python3 tsa_tools/duplicate_validator.py
-python3 tsa_tools/duplicate_validator.py --strict
-python3 tsa_tools/duplicate_validator.py --format json
-```
-
-Arguments:
-
-- Optional positional root path.
-- `--strict` to fail on duplicate groups.
-- `--format text|json`.
-
-Exit code `1` only with `--strict` and at least one duplicate group.
-
-### `tsa_tools/validate_tsa.py`
-
-Purpose: run the contract, reference, duplicate, and required production-root checks together.
-
-```bash
-python3 tsa_tools/validate_tsa.py
-python3 tsa_tools/validate_tsa.py --strict
-python3 tsa_tools/validate_tsa.py /path/to/TSA/protocol --format json
-```
-
-Arguments:
-
-- Optional positional root path.
-- `--strict` to fail on any finding.
-- `--format text|json`.
-
-Exit code `1` for `ERROR`, or for any finding under `--strict`; exit `0` if there are only warnings or no findings.
-
-### Example successful output
-
-```text
-PASS: no findings
-SUMMARY: 0 finding(s)
-```
-
-Actual successful fixture validation also exits with code `0`.
-
-### Example repository finding
-
-```text
-[WARNING] EXACT_DUPLICATE buildcharacter/03_CHARACTER_MOTION_CONTRACT_v1.1.0.md, execution/motionnadfilem/03_CHARACTER_MOTION_CONTRACT_v1.1.0.md: SHA-256 e3b603e9bab...; exact duplicate requires canonical/distribution decision
-[WARNING] VERSION_MISMATCH execution/reuse/TSA_NB_CHARACTER_MATH_MOTION_CINEMATIC_CONTRACT_v1.0.0.md: Filename version 1.0.0 differs from header version 3.1.0
-SUMMARY: ERROR=16, WARNING=5
-```
-
-The integrated validator currently reports known reconciliation and stale-reference findings. It does not rewrite those sources.
-
-### Tests
-
-```bash
-python3 -m compileall -q tsa_tools
-python3 -m unittest discover -s tsa_tools/tests -p 'test_*.py' -v
-```
-
-Tests use isolated temporary directories and do not modify production contracts.
-
-## Validation and quality assurance
-
-The validators can verify:
-
-- Markdown discovery in both roots and nested domains.
-- Recognizable contract version and status metadata.
-- Filename/header version consistency.
-- Exact duplicate SHA-256 content.
-- Explicit broken references.
-- Empty or unreadable Markdown.
-- Required production roots.
-- Deterministic text/JSON output and exit codes.
-
-Human judgment is required for:
-
-- Semantic contradictions.
-- Adoption decisions.
-- Whether an exact duplicate is canonical or an intended synchronized copy.
-- Runtime/API behavior.
-- Browser and visual correctness.
-- Whether a filename or header is deliberately a compatibility alias.
-- Historical versus active authority.
-
-Status interpretation:
-
-- `ADOPTED / ACTIVE`: production authority within declared scope.
-- `PROPOSED / NOT ADOPTED`: candidate guidance only.
-- `LOCKED / PROJECT-SPECIFIC`: mandatory only within the declared project.
-- `HISTORICAL / SUPERSEDED`: provenance and review evidence.
-- `REFERENCE / REUSABLE`: reusable only after compatibility evidence.
-- `NOT TESTED`: no runtime or visual acceptance claim.
-
-A structural pass is not a runtime pass and is not a visual pass.
-
-## Troubleshooting
-
-### Skill not detected
-
-- Confirm a skill package contains `SKILL.md`.
-- Confirm the package is under a supported project skill location.
-- Run `copilot skill list`.
-- Start a fresh agent session after copying or changing skill files.
-
-### Missing contract references
-
-Run `contract_validator.py --format json`. Inspect the exact source path and line, then reconcile the intended active filename. Do not add a guessed alias.
-
-### Version mismatch
-
-Treat a filename/header mismatch as a compatibility question. The validator reports the mismatch; it does not choose a canonical revision.
-
-### Duplicate contract warning
-
-Confirm whether the pair is a canonical source plus synchronized distribution copy or an accidental drift. Preserve both until authority is declared.
-
-### Python execution error
-
-Use Python 3 and run commands from `TSA protocol/`:
-
-```bash
-python3 --version
-python3 tsa_tools/validate_tsa.py
-```
-
-### Invalid metadata
-
-Add recognizable headers such as `**Version:** 1.0.0` and `**Status:** Proposed`, where the document is an actual contract. Guidance, audits, matrices, and historical reports are not automatically contracts.
-
-### Failed validation
-
-Separate `ERROR`, `WARNING`, and runtime/visual evidence. Structural findings are actionable only when the source reference or metadata is genuinely incorrect. Preserve proposed and historical states.
-
-### Missing dependencies
-
-The Python tools require only Python 3's standard library. Browser, Three.js, GLB, or runtime dependencies belong to downstream production and must be declared and tested separately.
+Status is part of the contract: ADOPTED / ACTIVE, PROPOSED / NOT ADOPTED, LOCKED / PROJECT-SPECIFIC, HISTORICAL / SUPERSEDED and REFERENCE / REUSABLE carry different authority. File placement does not promote a proposed document, and a duplicate does not automatically establish its canonical owner.
 
 ## Repository structure
 
-See the actual final directory tree in [Architecture](#architecture). The most important maintenance boundaries are:
+~~~text
+exvidskill/
+├── buildcharacter/             # Skill entry point and character authority
+│   ├── profiles/               # Conditional articulation profiles
+│   └── ...                     # Identity, motion, spatial, conversion contracts
+├── execution/                  # Skill entry point and execution routing
+│   ├── corehandling/           # Events, time, replay, lifecycle
+│   ├── gameplayexecution/      # Gameplay, AI, physics and quality gates
+│   ├── motionnadfilem/         # Film, story, motion and cinematics
+│   ├── presentationhandling/   # UI, audio, camera, VFX, materials
+│   ├── reuse/                  # Scoped reusable contracts and evidence
+│   └── ...                     # Governance and audit references
+├── tsa_tools/
+│   ├── install_skills.py     # Project-local install and byte verification
+│   ├── validate_tsa.py       # Static contract validation
+│   └── tests/
+├── governance/               # Review-candidate provenance baseline
+├── evidence/                 # Reconciliation and packaging reports
+├── RECONCILIATION.md         # Current candidate status and open decisions
+└── README.md
+~~~
 
-- `buildcharacter/`: character construction authority and assets/contracts.
-- `execution/`: downstream production domains.
-- `tsa_tools/`: repository tooling and tests.
-- `README.md`: this public entry point.
+The directory spelling motionnadfilem is preserved to match the actual repository. No source paths have been renamed.
 
-## Project status and limitations
+## Validation and project status
 
-### Implemented
+The supplied validation and installation scripts use Python's standard library. Run checks from the EXVIDSkill repository root:
 
-- Contract discovery and metadata/version checks.
-- Exact SHA-256 duplicate detection.
-- Explicit reference checks.
-- Integrated JSON/text validation.
-- Isolated unittest coverage.
-- Public repository documentation.
+~~~bash
+python3 -B -m unittest discover -s tsa_tools/tests -p 'test_*.py' -v
+python3 -B tsa_tools/validate_tsa.py
+python3 -B tsa_tools/validate_tsa.py --format json
+~~~
 
-### Validated
+For targeted checks:
 
-- Python syntax.
-- Positive and negative fixtures.
-- Nested Unicode/special-character discovery.
-- Repeated deterministic JSON output.
-- Existing contract SHA-256 evidence.
+~~~bash
+python3 -B tsa_tools/contract_validator.py --format json
+python3 -B tsa_tools/duplicate_validator.py
+python3 -B tsa_tools/validate_tsa.py --strict
+python3 -B tsa_tools/check_provenance.py
+~~~
 
-### Proposed or not adopted
+| Check | Recorded evidence and status |
+| --- | --- |
+| R4 isolated tooling tests | PASS — 37/37 in the recorded Linux run; this tests the tools, not production behavior |
+| R4 install and byte inventory | PASS — both sibling packages installed and verified in an isolated target; installer itself reports native discovery as `NOT_TESTED` |
+| R4 contract/source comparison | 0 errors and 5 provenance warnings in the recorded package comparison; provenance baseline matched; strict mode still exits 1 |
+| Integrated source validation transcript | 0 errors, 11 warnings, exit 0; strict mode exits 1. The 11 are 5 provenance warnings plus 6 version/drift/duplicate findings |
+| Copilot CLI project-local discovery | PASS for `exvidskill-audit-r4/exvidskill` using Copilot CLI 1.0.129; native inventory returned `source=project` paths under `.github/skills/buildcharacter` and `.github/skills/execution`. The repository checkout root itself was not installed/discovered in that test |
+| Other hosts, including AGY/Codex; runtime, visual, motion, export, and external-engine integration | NOT_TESTED |
 
-Several execution contracts remain explicitly proposed and are not upgraded by folder placement or validator presence. Version and canonical-location reconciliation may require separate human approval.
+The R4 report is a dated candidate record and still says host discovery was not tested during that audit. The later Copilot inventory check above is limited to the R4 nested test workspace; it does not certify other hosts or the repository checkout root. No Stable release is declared. No release tags or license file are present in this snapshot.
 
-### Not tested
+The five recorded provenance warnings remain visible and are not waived:
 
-- Agent slash-command registration as `/buildcharacter` or `/execution`.
-- Browser rendering.
-- Three.js runtime behavior.
-- GLB round-trip fidelity.
-- Film/game visual acceptance.
-- Physics, replay, camera, audio, and VFX runtime behavior.
+1. The v1.1.0 spatial contract references its unbundled v1.0.0 predecessor.
+2. The native asset-to-Three.js contract references its unbundled v1.0.0 predecessor.
+3. The historical R0 governance report references that same unbundled native-conversion predecessor.
+4. The universal motion contract references its unbundled v1.0.0 predecessor.
+5. The Story Bible execution contract refers to the external, unbundled `NUMBERBLOCKS_EP01_STORY_BIBLE.md`.
 
-No external runtime PASS is claimed.
+The other six findings in the integrated transcript concern filename/header version drift, different contents under the same motion-contract filename, and an exact duplicate Math Film contract. The source does not treat them as provenance waivers. See the [candidate provenance baseline](governance/provenance_baseline.json), [integrated findings](evidence/after-validation.txt), [R4 evidence](evidence/r4/R4_REPORT.md), [reconciliation record](RECONCILIATION.md), [R2 evidence](evidence/r2/R2_REPORT.md), and [R3 evidence](evidence/r3/R3_REPORT.md).
 
-### Future development
+A passing tool test suite proves the validator's tested behavior, not that every production contract is reconciled. A structural pass does not prove runtime execution, motion quality, visual acceptance or delivery.
 
-Registering actual skill entry files and skill routing is separate future work. It must preserve source authority and must not be represented as an implemented capability merely because contract sources exist.
+Findings and exit codes are documented in [tsa_tools/README.md](tsa_tools/README.md). See also the [governance reconciliation decision sheet](execution/TSA_R0_GOVERNANCE_RECONCILIATION.md); it records recommendations, not authorization to change source authority.
 
-## Contribution and maintenance
+The following specifications remain **PROPOSED / NOT ADOPTED** and are not blanket production authority: the three `corehandling` contracts, three `gameplayexecution` contracts, and four `presentationhandling` contracts. The GLB export contract remains a draft for adoption; the NB Cinematic v3.1.0 document remains a proposed update requiring explicit adoption and verified integration. The humanoid v1.2 profile is conditional, not a universal requirement. Historical audits are provenance, not active instructions.
 
-### Add a contract
+## Project philosophy
 
-1. Place it under `buildcharacter/` or an appropriate existing `execution/` functional domain.
-2. Add recognizable `**Version:**` and `**Status:**` headers for contract documents.
-3. Preserve proposed, project-specific, and historical classifications.
-4. Use real relative Markdown references.
-5. Run the test suite and integrated validator.
-6. Review every finding as human governance evidence; do not force a PASS.
+- **Preserve character identity:** canonical sources, geometry, and authored design remain authoritative.
+- **Separate responsibilities:** character, motion engine, scene, environment, and visual provider have explicit owners.
+- **Use reusable contracts where applicable:** honor backend-specific requirements instead of claiming universal renderer independence.
+- **Validate with evidence:** distinguish source, runtime, visual, motion, spatial, and delivery results.
+- **Reuse before rebuilding:** inspect existing sources and interfaces before choosing REUSE, EXTEND, or BUILD.
+- **Fit anatomy to the character:** do not force humanoid rigs or a fixed articulation profile onto non-humanoid designs.
+- **Avoid competing orchestration:** coordinate with the selected scene-production and visual backend rather than creating duplicate scene, camera, or timeline ownership.
 
-### Update an existing contract
+## Documentation and maintenance
 
-- Preserve source authority and do not silently supersede it.
-- Update every synchronized copy only after the canonical/distribution decision is explicit.
-- Keep the full content hash for the changed contract.
-- Do not automatically rename a file or promote proposed content.
-- Preserve historical reports unchanged unless superseding them with a clearly dated document.
+- [Character production master prompt](buildcharacter/MASTER%20PROMPT%20%E2%80%94%20REALISTIC%203D%20PRODUCTION.md)
+- [Master Film Breakdown](execution/motionnadfilem/TSA_MASTER_FILM_BREAKDOWN_v1.0.0.md)
+- [Master Film Execution](execution/motionnadfilem/TSA_MASTER_FILM_EXECUTION_v2.0.0.md)
+- [Protocol audit](execution/TSA_PROTOCOL_FULL_AUDIT_REPORT.md)
+- [Six-contract cross audit](execution/TSA_SIX_CONTRACT_CROSS_AUDIT.md)
+- [Core handling cross-contract review](execution/COREHANDLING_CROSS_CONTRACT_REVIEW.md)
+- [Python validator documentation](tsa_tools/README.md)
 
-### Contribution validation
-
-```bash
-python3 -m compileall -q tsa_tools
-python3 -m unittest discover -s tsa_tools/tests -p 'test_*.py' -v
-python3 tsa_tools/validate_tsa.py --format json
-```
-
-Submit only source changes and tooling changes supported by test evidence. Browser or visual changes require separate runtime evidence.
+When adding or updating contracts, preserve adoption status and canonical ownership, record hashes, verify real references, and rerun the targeted tests. Do not automatically rename a contract, delete a synchronized copy, or promote proposed guidance because a validator reports a finding.
 
 ## License
 
-No license file or license declaration was found in this repository snapshot. Licensing is not claimed until a license is explicitly added and verified.
+No license file or license declaration was supplied in this snapshot. No open-source license is asserted.
+
+---
+
+<div align="center">
+
+**EXVIDSkill — Build the character. Execute the production. Preserve the evidence.**
+
+</div>

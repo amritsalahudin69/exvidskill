@@ -1,5 +1,7 @@
 # TSA CHARACTER MOTION PRODUCTION SUITE — v1.1.0
 
+> **Current snapshot note (R2 candidate):** This migration guide records the original suite. The old motion filename is now a compatibility pointer. Read [Motion authority](MOTION_AUTHORITY.md) for the universal baseline and conditional v1.2 profile. Historical instructions below are not new adoption decisions.
+
 **Purpose:** Establish a consistent production contract for Three.js characters that must perform readable, energetic actions while preserving canonical identity and integrating with real environments.
 
 ## Package contents

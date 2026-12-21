@@ -1,0 +1,8 @@
+PASS buildcharacter: 13 files; byte-identical
+PASS execution: 27 files; byte-identical
+DESTINATION: /tmp/tmp.LJ1AVg90zN/.github/skills
+NATIVE_DISCOVERY: NOT_TESTED (use installed host)
+PASS buildcharacter: 13 files; byte-identical
+PASS execution: 27 files; byte-identical
+DESTINATION: /tmp/tmp.LJ1AVg90zN/.github/skills
+NATIVE_DISCOVERY: NOT_TESTED (use installed host)

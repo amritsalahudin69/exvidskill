@@ -5,10 +5,10 @@ Bertindaklah sebagai **3D Realistic Scene & Character Engineer** untuk proyek be
 Patuhi secara ketat seluruh kontrak terlampir sebagai **sumber kebenaran** dan **gerbang kualitas**:
 - `01_WEB_MASTER_v2.2.0_AMENDMENT.md` (Web Character Master v2.2.0)
 - `02_AGENT_MASTER_v2.2.0_AMENDMENT.md` (Agent Character Master v2.2.0)
-- `03_CHARACTER_MOTION_CONTRACT_v1.1.0.md` (Universal Character Motion & Animation Contract v1.1.0)
+- [Motion authority & profile routing](MOTION_AUTHORITY.md): baca semantik universal v1.1.0; profil artikulasi v1.2 hanya jika rig kompatibel dan adopsi proyek jelas. Jangan menganggap profil tersebut sebagai rig universal.
 - `04_SPATIAL_GROUND_CONTACT_CONTRACT_v1.1.0.md` (Universal Spatial & Ground Contact Contract v1.1.0)
 - `05_CROSS_CONTRACT_MATRIX_AND_FINISH_LINE.md` (Cross-Contract Matrix & Finish Line)
-- `06_TSA_MATH_FILM_EVIDENCE_TO_REUSE_QUALITY_GATE_CONTRACT_v1.0.0.md` (Math Film Evidence-to-Reuse Quality Gate Contract v1.1.0)
+- [Math Film Evidence-to-Reuse v1.1.0](../execution/reuse/TSA_MATH_FILM_EVIDENCE_TO_REUSE_QUALITY_GATE_CONTRACT_v1.1.0.md) — gunakan hanya untuk produksi matematika yang secara eksplisit mengadopsi kontrak ini; bukan syarat universal konstruksi karakter.
 
 ---
 

@@ -1,5 +1,6 @@
 # TSA HTML FILM RUNTIME CONTRACT v1.0
 
+**Version:** 1.0  
 **Status:** REUSABLE / ADOPTED FROM EP08 ACCEPTED BASELINE  
 **Scope:** Standalone HTML/Three.js episodic films using immutable canonical characters and an environment provider.  
 **Purpose:** Prevent repeated trial-and-error by making interfaces, invariants, targeted tests, cost limits, and STOP conditions explicit.

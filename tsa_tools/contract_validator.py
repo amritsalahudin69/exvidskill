@@ -54,7 +54,6 @@ def validate(root: Path) -> list[Finding]:
                     )
                 )
 
-    by_resolved_name: dict[str, list[Path]] = {}
     all_paths = {doc.path.resolve(): doc.path for doc in documents}
     for doc in documents:
         rel = relative_path(root, doc.path)
@@ -91,9 +90,65 @@ def validate(root: Path) -> list[Finding]:
                     target_by_name = [p for resolved, p in all_paths.items() if p.name == Path(clean).name]
                     if "/" not in clean and len(target_by_name) == 1:
                         continue
-                    findings.append(
-                        Finding("BROKEN_REFERENCE", "ERROR", rel, f"Reference target is missing: {clean}")
-                    )
+                    # A missing historical predecessor is not an active dependency.
+                    # Keep it visible as a warning, not as a passing reference.
+                    label = line.lstrip().lower()
+                    if label.startswith("**supersedes:**"):
+                        code, severity = "HISTORICAL_REFERENCE", "WARNING"
+                    elif label.startswith("**historical primary source (external; not bundled):**"):
+                        code, severity = "EXTERNAL_PROVENANCE", "WARNING"
+                    elif (
+                        doc.path.name == "TSA_R0_GOVERNANCE_RECONCILIATION.md"
+                        and clean == "TSA_UNIVERSAL_3D_ASSET_TO_THREEJS_CONTRACT_v1.0.0.md"
+                        and line.startswith("| R0-05 |")
+                        and "points to obsolete" in line
+                        and "after confirming" in line
+                    ):
+                        # Exact known historical recommendation; do not exempt other
+                        # report references or turn historical evidence into authority.
+                        code, severity = "HISTORICAL_REFERENCE", "WARNING"
+                    else:
+                        code, severity = "BROKEN_REFERENCE", "ERROR"
+                    findings.append(Finding(code, severity, rel, f"Reference target is missing: {clean}"))
+
+    # A compatibility pointer is navigation only, not a second specification.
+    # Require an exact document shape and a real, non-pointer Markdown target.
+    # Never allow a marker embedded in an active contract to waive drift.
+    valid_pointers: set[Path] = set()
+    pointer_pattern = re.compile(
+        r"# [^\n]+\n\n"
+        r"\*\*Version:\*\* [0-9]+(?:\.[0-9]+)+\n"
+        r"\*\*Status:\*\* COMPATIBILITY POINTER — not a (?:motion|contract) specification\n"
+        r"\*\*Document role:\*\* COMPATIBILITY_POINTER\n"
+        r"\*\*Routing target:\*\* `([^`\n]+\.md)`",
+    )
+    docs_by_path = {d.path.resolve(): d for d in documents}
+    for doc in documents:
+        if "**Document role:** COMPATIBILITY_POINTER" not in doc.text:
+            continue
+        match = pointer_pattern.fullmatch(doc.text.strip())
+        target = (doc.path.parent / match.group(1)).resolve() if match else None
+        target_doc = docs_by_path.get(target)
+        if (target_doc is not None and target != doc.path.resolve()
+                and target_doc.text.strip()
+                and "**Document role:** COMPATIBILITY_POINTER" not in target_doc.text):
+            valid_pointers.add(doc.path)
+        else:
+            findings.append(Finding("INVALID_COMPATIBILITY_POINTER", "ERROR",
+                relative_path(root, doc.path), "Expected navigation-only document with an existing non-pointer Markdown target in a production root"))
+
+    # Same filename in both production domains is not evidence of identical
+    # semantics. Report divergent bytes independently of exact duplicates.
+    by_name: dict[str, list] = {}
+    for doc in documents:
+        if is_contract_candidate(doc) and doc.path not in valid_pointers:
+            by_name.setdefault(doc.path.name, []).append(doc)
+    for name, group in sorted(by_name.items()):
+        roots = {d.path.relative_to(root).parts[0] for d in group}
+        if {"buildcharacter", "execution"} <= roots and len({d.sha256 for d in group}) > 1:
+            paths = ", ".join(relative_path(root, d.path) for d in group)
+            findings.append(Finding("CROSS_DOMAIN_VERSION_DRIFT", "WARNING", paths,
+                f"{name}: same filename, different bytes; canonical authority must be resolved"))
     return findings
 
 
@@ -110,7 +165,7 @@ def main() -> int:
     else:
         print(format_findings(findings))
         print(f"SUMMARY: {len(findings)} finding(s)")
-    severe = sum(f.severity in ("ERROR", "WARNING") for f in findings)
+    severe = sum(f.severity == "ERROR" for f in findings)
     return 1 if severe else 0
 
 

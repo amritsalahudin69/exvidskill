@@ -5,7 +5,7 @@
 **Status:** Revised — native runtime mandatory  
 **Supersedes:** `TSA_UNIVERSAL_3D_ASSET_TO_THREEJS_CONTRACT_v1.0.0.md`  
 **Applies to:** Existing `.glb`, `.gltf`, and `.blend` assets transformed into native Three.js scene construction  
-**Companion:** `TSA_UNIVERSAL_SPATIAL_GROUND_CONTACT_CONTRACT_v1.0.0.md` (unchanged)  
+**Companion:** `04_SPATIAL_GROUND_CONTACT_CONTRACT_v1.1.0.md` (current packaged reference; the original companion was TSA_UNIVERSAL_SPATIAL_GROUND_CONTACT_CONTRACT_v1.0.0.md; verify project adoption and interoperability before use)  
 **Separate from:** TSA Image-to-Three.js character reconstruction workflow
 
 ---

@@ -5,9 +5,11 @@
 **Status:** Draft for TSA adoption  
 **Applies to:** Three.js `Object3D`, `Group`, `Scene`, `Mesh`, `SkinnedMesh`, skeletons, morph targets, and animation clips exported to `.glb`  
 **Export modes:** `STATIC_ASSET` and `ANIMATED_ASSET`  
-**Companion contracts:**
-- `TSA_UNIVERSAL_3D_ASSET_TO_THREEJS_CONTRACT_v1.0.0.md`
-- `TSA_UNIVERSAL_SPATIAL_GROUND_CONTACT_CONTRACT_v1.0.0.md`
+**Companion contracts (packaged candidates; adoption and compatibility unverified):**
+- `TSA_UNIVERSAL_3D_ASSET_TO_THREEJS_CONTRACT_v1.1.0_NATIVE.md`
+- `04_SPATIAL_GROUND_CONTACT_CONTRACT_v1.1.0.md`
+
+**Historical compatibility baseline:** The draft was authored against TSA_UNIVERSAL_3D_ASSET_TO_THREEJS_CONTRACT_v1.0.0.md and TSA_UNIVERSAL_SPATIAL_GROUND_CONTACT_CONTRACT_v1.0.0.md. These old revisions are not bundled. The references above locate the newer packaged documents only; they do not establish compatibility or adopt either revision. Before using this export contract, obtain the approved binding and reconcile its import/export and spatial acceptance rules. Otherwise report BLOCKED.
 
 ---
 
@@ -15,7 +17,7 @@
 
 This contract defines a source-first, non-destructive, evidence-based workflow for exporting assets authored or assembled in Three.js into the binary glTF format (`.glb`).
 
-It is the reverse-direction companion to `TSA_UNIVERSAL_3D_ASSET_TO_THREEJS_CONTRACT_v1.0.0.md`.
+It is the reverse-direction companion to the original import baseline identified above. Compatibility with the newer packaged native-construction contract must be established separately.
 
 The goal is to produce reusable GLB assets that can be loaded by Three.js, Blender, and other glTF-compatible tools while preserving supported geometry, materials, textures, hierarchy, transforms, skinning, morph targets, and animation.
 

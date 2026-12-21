@@ -4,7 +4,7 @@
 **Version:** `1.1.0`  
 **Status:** Production baseline with EP02 evidence-led amendments  
 **Derived from:** User-reported successful execution approach of Numberblocks Episode 01 — *The Great Musical Chair Challenge*  
-**Primary source:** `NUMBERBLOCKS_EP01_STORY_BIBLE.md`
+**Historical primary source (external; not bundled):** `NUMBERBLOCKS_EP01_STORY_BIBLE.md` — provenance only; obtain the approved primary input for any new production.
 
 ## 0. PURPOSE
 

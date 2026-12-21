@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "REVIEW_CANDIDATE",
+  "entries": [
+    {
+      "finding": {
+        "code": "HISTORICAL_REFERENCE",
+        "severity": "WARNING",
+        "path": "buildcharacter/04_SPATIAL_GROUND_CONTACT_CONTRACT_v1.1.0.md",
+        "message": "Reference target is missing: TSA_UNIVERSAL_SPATIAL_GROUND_CONTACT_CONTRACT_v1.0.0.md"
+      },
+      "source_normalized_sha256": "a27b792a282e9f54400efd3a1cd9ee833ff15d3f2674ca10982d85db059a6c88",
+      "reason": "Superseded predecessor not bundled; current contract remains present."
+    },
+    {
+      "finding": {
+        "code": "HISTORICAL_REFERENCE",
+        "severity": "WARNING",
+        "path": "buildcharacter/TSA_UNIVERSAL_3D_ASSET_TO_THREEJS_CONTRACT_v1.1.0_NATIVE.md",
+        "message": "Reference target is missing: TSA_UNIVERSAL_3D_ASSET_TO_THREEJS_CONTRACT_v1.0.0.md"
+      },
+      "source_normalized_sha256": "8d090b7584aa64b885eada372a391cf8f3314ebccf9baea874311a3d7d4f61f1",
+      "reason": "Superseded native conversion predecessor not bundled; current contract remains present."
+    },
+    {
+      "finding": {
+        "code": "HISTORICAL_REFERENCE",
+        "severity": "WARNING",
+        "path": "execution/TSA_R0_GOVERNANCE_RECONCILIATION.md",
+        "message": "Reference target is missing: TSA_UNIVERSAL_3D_ASSET_TO_THREEJS_CONTRACT_v1.0.0.md"
+      },
+      "source_normalized_sha256": "04ce7f6d703d3616232261779356d95aeac61160d45bd67d0fa9960d965e02f1",
+      "reason": "Exact historical R0-05 recommendation; preserved unchanged as past evidence."
+    },
+    {
+      "finding": {
+        "code": "HISTORICAL_REFERENCE",
+        "severity": "WARNING",
+        "path": "execution/motionnadfilem/03_CHARACTER_MOTION_CONTRACT_v1.1.0.md",
+        "message": "Reference target is missing: TSA_UNIVERSAL_CHARACTER_MOTION_AND_ANIMATION_CONTRACT_v1.0.0.md"
+      },
+      "source_normalized_sha256": "03f737dac781ddd5cdd04dd9ff0c46f2500faa72782324cf0c2a0a60759f7b1b",
+      "reason": "Superseded motion predecessor not bundled; current contract remains present."
+    },
+    {
+      "finding": {
+        "code": "EXTERNAL_PROVENANCE",
+        "severity": "WARNING",
+        "path": "execution/motionnadfilem/TSA_STORY_BIBLE_TO_PRODUCTION_EXECUTION_CONTRACT_v1.1.0.md",
+        "message": "Reference target is missing: NUMBERBLOCKS_EP01_STORY_BIBLE.md"
+      },
+      "source_normalized_sha256": "38d2471762e9392e398f17a22ecfbb529224a7a48040b1645cb09938baa986d6",
+      "reason": "External historical EP01 story bible not bundled; future production requires its own approved inputs."
+    }
+  ]
+}

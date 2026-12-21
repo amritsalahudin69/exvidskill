@@ -1,0 +1,22 @@
+[ERROR] MISSING_METADATA buildcharacter/03_CHARACTER_MOTION_CONTRACT_v1.1.0.md: Missing a recognizable Status header
+[ERROR] MISSING_METADATA buildcharacter/03_CHARACTER_MOTION_CONTRACT_v1.1.0.md: Missing a recognizable Version header
+[ERROR] BROKEN_REFERENCE buildcharacter/04_SPATIAL_GROUND_CONTACT_CONTRACT_v1.1.0.md: Reference target is missing: TSA_UNIVERSAL_SPATIAL_GROUND_CONTACT_CONTRACT_v1.0.0.md
+[WARNING] VERSION_MISMATCH buildcharacter/06_TSA_MATH_FILM_EVIDENCE_TO_REUSE_QUALITY_GATE_CONTRACT_v1.0.0.md: Filename version 1.0.0 differs from header version 1.1.0
+[WARNING] EXACT_DUPLICATE buildcharacter/06_TSA_MATH_FILM_EVIDENCE_TO_REUSE_QUALITY_GATE_CONTRACT_v1.0.0.md, execution/reuse/TSA_MATH_FILM_EVIDENCE_TO_REUSE_QUALITY_GATE_CONTRACT_v1.0.0.md: SHA-256 a6001468c08c567b3f69aed86659ab1ee0a43dbd6575a21d1f7bff2402484782; exact duplicate requires canonical/distribution decision
+[ERROR] BROKEN_REFERENCE buildcharacter/TSA_UNIVERSAL_3D_ASSET_TO_THREEJS_CONTRACT_v1.1.0_NATIVE.md: Reference target is missing: TSA_UNIVERSAL_3D_ASSET_TO_THREEJS_CONTRACT_v1.0.0.md
+[ERROR] BROKEN_REFERENCE buildcharacter/TSA_UNIVERSAL_3D_ASSET_TO_THREEJS_CONTRACT_v1.1.0_NATIVE.md: Reference target is missing: TSA_UNIVERSAL_SPATIAL_GROUND_CONTACT_CONTRACT_v1.0.0.md
+[ERROR] BROKEN_REFERENCE buildcharacter/TSA_UNIVERSAL_THREEJS_TO_GLB_CONTRACT_v1.0.0.md: Reference target is missing: TSA_UNIVERSAL_3D_ASSET_TO_THREEJS_CONTRACT_v1.0.0.md
+[ERROR] BROKEN_REFERENCE execution/TSA_R0_GOVERNANCE_RECONCILIATION.md: Reference target is missing: TSA_UNIVERSAL_3D_ASSET_TO_THREEJS_CONTRACT_v1.0.0.md
+[ERROR] BROKEN_REFERENCE execution/motionnadfilem/03_CHARACTER_MOTION_CONTRACT_v1.1.0.md: Reference target is missing: TSA_UNIVERSAL_CHARACTER_MOTION_AND_ANIMATION_CONTRACT_v1.0.0.md
+[ERROR] BROKEN_REFERENCE execution/motionnadfilem/TSA_STORY_BIBLE_TO_PRODUCTION_EXECUTION_CONTRACT_v1.1.0.md: Reference target is missing: NUMBERBLOCKS_EP01_STORY_BIBLE.md
+[ERROR] BROKEN_REFERENCE execution/presentationhandling/01_UI_INTERACTION_FEEDBACK_CONTRACT.md: Reference target is missing: ../gameplay/01_GAMEPLAY_EXECUTION_CONTRACT.md
+[ERROR] BROKEN_REFERENCE execution/presentationhandling/01_UI_INTERACTION_FEEDBACK_CONTRACT.md: Reference target is missing: ../gameplay/02_INPUT_AI_PHYSICS_HANDLING.md
+[ERROR] BROKEN_REFERENCE execution/presentationhandling/01_UI_INTERACTION_FEEDBACK_CONTRACT.md: Reference target is missing: ../gameplay/03_GAMEPLAY_RUNTIME_QUALITY_GATE.md
+[ERROR] BROKEN_REFERENCE execution/presentationhandling/02_AUDIO_SFX_MUSIC_HANDLING_CONTRACT.md: Reference target is missing: ../gameplay/01_GAMEPLAY_EXECUTION_CONTRACT.md
+[ERROR] BROKEN_REFERENCE execution/presentationhandling/02_AUDIO_SFX_MUSIC_HANDLING_CONTRACT.md: Reference target is missing: ../gameplay/02_INPUT_AI_PHYSICS_HANDLING.md
+[ERROR] BROKEN_REFERENCE execution/presentationhandling/02_AUDIO_SFX_MUSIC_HANDLING_CONTRACT.md: Reference target is missing: ../gameplay/03_GAMEPLAY_RUNTIME_QUALITY_GATE.md
+[ERROR] MISSING_METADATA execution/presentationhandling/02_AUDIO_SFX_MUSIC_HANDLING_CONTRACT.md: Missing a recognizable Version header
+[ERROR] MISSING_METADATA execution/reuse/TSA_HTML_FILM_RUNTIME_CONTRACT_v1.0.md: Missing a recognizable Version header
+[WARNING] VERSION_MISMATCH execution/reuse/TSA_MATH_FILM_EVIDENCE_TO_REUSE_QUALITY_GATE_CONTRACT_v1.0.0.md: Filename version 1.0.0 differs from header version 1.1.0
+[WARNING] VERSION_MISMATCH execution/reuse/TSA_NB_CHARACTER_MATH_MOTION_CINEMATIC_CONTRACT_v1.0.0.md: Filename version 1.0.0 differs from header version 3.1.0
+SUMMARY: ERROR=17, WARNING=4

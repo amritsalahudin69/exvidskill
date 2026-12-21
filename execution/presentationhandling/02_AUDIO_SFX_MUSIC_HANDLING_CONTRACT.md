@@ -1,12 +1,12 @@
 # TSA — AUDIO, SFX & MUSIC HANDLING CONTRACT
 
 **Contract ID:** `TSA-PRESENTATION-AUDIO-SFX-MUSIC-HANDLING`  
-**Revision:** `0.1.0-candidate`  
+**Version:** `0.1.0-candidate`  
 **Status:** `PROPOSED / NOT ADOPTED`  
 **Location:** `TSA protocol/presentationhandling/02_AUDIO_SFX_MUSIC_HANDLING_CONTRACT.md`  
 **Scope:** Browser-based HTML games, interactive simulations, character previews, and HTML/Three.js films **where audio is required by the approved brief**.  
 **Sibling:** `01_UI_INTERACTION_FEEDBACK_CONTRACT.md` (candidate).  
-**Companions:** `../corehandling/01_SHARED_CONTROL_EVENT_CONTRACT.md`, `../corehandling/02_TIME_SIMULATION_REPLAY_CONTRACT.md`, `../corehandling/03_DOMAIN_LIFECYCLE_HANDSHAKE.md`; `../gameplay/01_GAMEPLAY_EXECUTION_CONTRACT.md`, `../gameplay/02_INPUT_AI_PHYSICS_HANDLING.md`, `../gameplay/03_GAMEPLAY_RUNTIME_QUALITY_GATE.md` (candidates; not automatically active).  
+**Companions:** `../corehandling/01_SHARED_CONTROL_EVENT_CONTRACT.md`, `../corehandling/02_TIME_SIMULATION_REPLAY_CONTRACT.md`, `../corehandling/03_DOMAIN_LIFECYCLE_HANDSHAKE.md`; `../gameplayexecution/01_GAMEPLAY_EXECUTION_CONTRACT.md`, `../gameplayexecution/02_INPUT_AI_PHYSICS_HANDLING.md`, `../gameplayexecution/03_GAMEPLAY_RUNTIME_QUALITY_GATE.md` (candidates; not automatically active).  
 **Existing authorities:** Approved project/Story Bible; TSA Film Breakdown and Execution; Film Visual & Cinematic Quality; HTML Film Runtime; approved canonical sources and soundtrack/recording rights.
 
 ---

@@ -5,7 +5,7 @@
 **Status:** `PROPOSED / NOT ADOPTED`  
 **Primary location:** `TSA protocol/presentationhandling/01_UI_INTERACTION_FEEDBACK_CONTRACT.md`  
 **Applies to:** HTML games, interactive simulations, development viewers and cinematic/educational HTML films **only for UI explicitly authorized by the project's brief**.  
-**Companion candidates:** `../corehandling/01_SHARED_CONTROL_EVENT_CONTRACT.md`, `../corehandling/02_TIME_SIMULATION_REPLAY_CONTRACT.md`, `../corehandling/03_DOMAIN_LIFECYCLE_HANDSHAKE.md`, `../gameplay/01_GAMEPLAY_EXECUTION_CONTRACT.md`, `../gameplay/02_INPUT_AI_PHYSICS_HANDLING.md`, `../gameplay/03_GAMEPLAY_RUNTIME_QUALITY_GATE.md`.  
+**Companion candidates:** `../corehandling/01_SHARED_CONTROL_EVENT_CONTRACT.md`, `../corehandling/02_TIME_SIMULATION_REPLAY_CONTRACT.md`, `../corehandling/03_DOMAIN_LIFECYCLE_HANDSHAKE.md`, `../gameplayexecution/01_GAMEPLAY_EXECUTION_CONTRACT.md`, `../gameplayexecution/02_INPUT_AI_PHYSICS_HANDLING.md`, `../gameplayexecution/03_GAMEPLAY_RUNTIME_QUALITY_GATE.md`.  
 **Existing authorities retained:** Approved project brief/Story Bible, canonical assets, TSA Master Film Execution, Film Visual & Cinematic Quality, HTML Film Runtime, and any source-specific UI/visual style instructions.
 
 ## 0. Objective and non-goals
