@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "templateVersion": "1.0.0",
+  "sourceFunctions": {
+    "08-12-standard": {
+      "sourceFiles": [
+        "08_girl_brookhaven_preppy_6contract_v3.html",
+        "09_girl_royale_high_princess_6contract_v3.html",
+        "10_girl_y2k_aesthetic_6contract_v3.html",
+        "11_girl_adopt_me_kawaii_6contract_v3.html",
+        "12_girl_cottagecore_overalls_6contract_v3.html"
+      ],
+      "applyExpressionSha256": "8994f520b2af95459e547b7b63137df4a5fcc061e866378aafbf2a4877fafc82",
+      "profile": "standard"
+    },
+    "13-standard": {
+      "sourceFiles": [
+        "13_boy_cozy_pajamas_sunglasses_6contract_v3.html"
+      ],
+      "applyExpressionSha256": "6d1edc19b8193b460e850691d3ad8a55873d7d74c88843f2e5dd9af52fdf06e7",
+      "profile": "standard13"
+    },
+    "14-extended": {
+      "sourceFiles": [
+        "14_boy_obby_adventurer_6contract_v3.html"
+      ],
+      "applyExpressionSha256": "018dd004f5a0673f47ba8bf6bbbcf38e483ce76f87d7d72bae8bcfc1b7ca54b0",
+      "profile": "extended14"
+    }
+  },
+  "sourceAssetSha256": {
+    "08_girl_brookhaven_preppy_6contract_v3.html": "4277c7303c146e9555e36470ad91bfde371c83739ac689403e01a4de246af40a",
+    "09_girl_royale_high_princess_6contract_v3.html": "cdd5d5acefaa8cefbf4f9093e01605dd62076239c5dc2ad9c3296bcae0a28759",
+    "10_girl_y2k_aesthetic_6contract_v3.html": "e248d002dbd3d277ae04d5e80283e4f1451b4470a390c8a71115caf2ff45385a",
+    "11_girl_adopt_me_kawaii_6contract_v3.html": "2727c5556e33bc3e4f093bd5f805937a9721a506f2b8e5ca4203061007ac9ea8",
+    "12_girl_cottagecore_overalls_6contract_v3.html": "fddccf4d20f405a3a4610abcf5e2a58b879caa6de0fe339b790f49cffc207d97",
+    "13_boy_cozy_pajamas_sunglasses_6contract_v3.html": "0f7a4a912d006a84840a15b9e973351fb15812b742887ee754fe1897e17e2b05",
+    "14_boy_obby_adventurer_6contract_v3.html": "48a6a255f3771a1535159e788ab07d05d2f5c00a10598be8d6be23d38a2b40e1"
+  },
+  "expressionIds": [
+    "cool_smile",
+    "happy",
+    "focused",
+    "surprised",
+    "panicked",
+    "adventurous"
+  ],
+  "standardControls": [
+    "eye.group",
+    "eye.pupil",
+    "shadesPivot",
+    "smileArc",
+    "openMouth"
+  ],
+  "extended14Controls": [
+    "eye.group",
+    "eye.iris",
+    "eye.pupil",
+    "eye.browPivot",
+    "smirkLine",
+    "openMouth"
+  ],
+  "vowelIds": [
+    "REST",
+    "A",
+    "I",
+    "U",
+    "E",
+    "E_PEPET",
+    "O"
+  ],
+  "demo": "demos/14_boy_obby_adventurer_facial_template.html",
+  "originalReferencesAreReadOnly": true
+}

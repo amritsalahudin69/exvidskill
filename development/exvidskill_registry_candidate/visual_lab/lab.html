@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>EXVIDSkill Facial Visual Lab</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: #131b2e;
+      --panel-2: #19243a;
+      --line: #2c3954;
+      --text: #edf2ff;
+      --muted: #97a7c2;
+      --blue: #8fc5ff;
+      --mint: #80e0c1;
+      --amber: #f2c879;
+      --red: #ff9eae;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; background: var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, "Segoe UI", sans-serif; }
+    body { background-image: radial-gradient(ellipse at 72% 34%, #172745 0, transparent 45%), linear-gradient(145deg, #0b1020, #10182b 55%, #0b1020); }
+    button, select, input { font: inherit; }
+    button, select {
+      color: var(--text); background: #1b2740; border: 1px solid #334564; border-radius: 9px;
+      min-height: 34px; padding: 7px 10px;
+    }
+    button { cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
+    button:hover { background: #263957; border-color: #6b9ed7; }
+    button:active { transform: translateY(1px); }
+    button.primary { color: #071322; border-color: #a7d5ff; background: #9dcfff; font-weight: 750; }
+    button.primary:hover { background: #c0e1ff; }
+    button.subtle { background: #141e31; }
+    button.active { border-color: var(--mint); box-shadow: inset 0 0 0 1px #80e0c144; }
+    input[type="range"] { width: 100%; accent-color: #88c4ff; }
+    .topbar {
+      min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px clamp(16px, 3vw, 40px); border-bottom: 1px solid #35425a88;
+      background: #0a1020b8; backdrop-filter: blur(16px);
+    }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .mark { width: 38px; height: 38px; border: 1px solid #75b9ff66; border-radius: 13px; display: grid; place-items: center; color: var(--blue); background: #254b783d; font-weight: 900; }
+    h1 { margin: 0; font-size: clamp(17px, 2vw, 22px); letter-spacing: -.025em; }
+    .subtitle { color: var(--muted); font-size: 11px; margin-top: 4px; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #374760; color: #bdcbe0; background: #151e30; padding: 6px 9px; border-radius: 99px; font-size: 10px; letter-spacing: .02em; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+    .dot.ok { background: var(--mint); box-shadow: 0 0 10px #80e0c188; }
+    .layout { display: grid; grid-template-columns: minmax(310px, 370px) minmax(420px, 1fr); gap: 18px; padding: 18px clamp(14px, 2.5vw, 34px) 28px; max-width: 1720px; margin: 0 auto; }
+    .controls-panel, .stage-panel, .evidence-panel { border: 1px solid #2d3b54; background: linear-gradient(145deg, #151e31ed, #11192bed); border-radius: 16px; box-shadow: 0 20px 60px #03071255; }
+    .controls-panel { max-height: calc(100vh - 112px); min-height: 550px; overflow: auto; padding: 15px; scrollbar-color: #344966 #121a2c; }
+    .section { border-bottom: 1px solid #2a3850; padding: 12px 0; }
+    .section:first-child { padding-top: 2px; }
+    .section:last-child { border-bottom: 0; }
+    .section-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; color: #aec3df; font-size: 10px; text-transform: uppercase; letter-spacing: .11em; font-weight: 800; }
+    .section-title .count { color: #7e94b4; font-variant-numeric: tabular-nums; }
+    .field { display: grid; gap: 5px; margin: 8px 0; }
+    .field label, .range-label { color: #c3cee0; font-size: 11px; font-weight: 620; display: flex; justify-content: space-between; gap: 8px; }
+    .field small, .hint { color: #8596b0; font-size: 10px; line-height: 1.4; }
+    select { width: 100%; }
+    .range-row { display: grid; grid-template-columns: 1fr 56px; gap: 9px; align-items: center; }
+    output, .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    output { color: var(--blue); font-size: 10px; text-align: right; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .button-row button { flex: 1 1 auto; font-size: 10px; }
+    .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .demo-grid button { font-size: 10px; text-align: left; }
+    .stage-panel { min-height: 620px; display: grid; grid-template-rows: auto minmax(410px, 1fr) auto; overflow: hidden; }
+    .stage-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 16px; border-bottom: 1px solid #2a3850; }
+    .stage-heading { font-size: 12px; font-weight: 750; }
+    .stage-meta { font-family: ui-monospace, monospace; color: var(--muted); font-size: 10px; margin-top: 3px; }
+    .stage-wrap { position: relative; min-height: 410px; background: radial-gradient(ellipse at 50% 43%, #263857 0, #18243a 38%, #111a2d 78%); }
+    #avatar { width: 100%; height: 100%; min-height: 410px; display: block; border: 0; background: transparent; }
+    .stage-glow { pointer-events: none; position: absolute; width: 38%; height: 56%; left: 31%; top: 22%; border-radius: 50%; background: #83bfff14; filter: blur(48px); }
+    .stage-label { position: absolute; left: 14px; bottom: 12px; color: #a6b7d0; font-size: 10px; background: #0c1423b8; border: 1px solid #41516b66; padding: 6px 8px; border-radius: 7px; }
+    .playerbar { display: grid; grid-template-columns: auto auto auto minmax(110px, 1fr) 56px; gap: 8px; align-items: center; padding: 12px 14px; border-top: 1px solid #2a3850; background: #10182a; }
+    .playerbar button { min-width: 38px; padding: 6px 9px; }
+    .playerbar input { min-width: 80px; }
+    .player-time { font-family: ui-monospace, monospace; color: var(--muted); font-size: 10px; text-align: right; }
+    .lower-grid { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(250px, .7fr); gap: 12px; }
+    .evidence-panel { padding: 13px 15px; min-height: 120px; }
+    .evidence-heading { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: #bcd0eb; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+    #control-values { margin: 0; white-space: pre-wrap; word-break: break-word; color: #a8d5ff; font-size: 10px; line-height: 1.55; max-height: 160px; overflow: auto; }
+    #lab-status { color: #94a6c1; font-size: 10px; line-height: 1.45; }
+    #lab-status.error { color: var(--red); }
+    .footnote { color: #7789a5; font-size: 9px; line-height: 1.45; margin-top: 8px; }
+    .sheet-mode { background: #0c1220; }
+    .sheet-mode #main-layout { display: none; }
+    #contact-sheet { display: none; padding: 20px 28px 32px; }
+    .sheet-mode #contact-sheet { display: block; }
+    .sheet-header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; max-width: 2100px; margin: 0 auto 14px; }
+    .sheet-header h2 { font-size: 18px; margin: 0; }
+    .sheet-header p { color: var(--muted); font-size: 10px; }
+    #sheet-status { font: 11px ui-monospace, monospace; color: var(--mint); text-align: right; }
+    #sheet-grid { display: grid; grid-template-columns: repeat(8, minmax(130px, 1fr)); gap: 10px; max-width: 2100px; margin: 0 auto; }
+    .sheet-tile { min-width: 0; overflow: hidden; border: 1px solid #2d3c56; border-radius: 12px; background: linear-gradient(150deg, #19243a, #10182a); }
+    .sheet-tile object { width: 100%; height: 145px; display: block; background: radial-gradient(ellipse, #2e405f, #172239 75%); border: 0; }
+    .tile-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 5px; padding: 7px 8px 8px; border-top: 1px solid #2b3952; }
+    .tile-caption strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; }
+    .tile-caption span { color: #8295b2; font-size: 8px; text-align: right; }
+    .sheet-note { max-width: 2100px; margin: 12px auto 0; color: #8799b5; font-size: 10px; }
+    @media (max-width: 1050px) {
+      .layout { grid-template-columns: minmax(270px, 330px) minmax(350px, 1fr); }
+      #sheet-grid { grid-template-columns: repeat(5, minmax(125px, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .layout { display: flex; flex-direction: column; }
+      .controls-panel { max-height: none; min-height: 0; }
+      .stage-panel { min-height: 500px; }
+      .lower-grid { display: grid; grid-template-columns: 1fr; }
+      .badges .badge:nth-child(2) { display: none; }
+      #sheet-grid { grid-template-columns: repeat(3, minmax(105px, 1fr)); }
+      #contact-sheet { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">EX</div>
+      <div>
+        <h1>Facial Visual Lab</h1>
+        <div class="subtitle">PEO-05F.4 · existing Python body, expression and speech core · visual adapter v1.0</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge"><i id="core-dot" class="dot"></i><span id="core-status">Connecting core</span></span>
+      <span class="badge">ONE FIXED DEV CHARACTER</span>
+      <span class="badge">CALLER CLOCK · LOCAL ONLY</span>
+    </div>
+  </header>
+
+  <main id="main-layout" class="layout">
+    <aside class="controls-panel" aria-label="Character and channel controls">
+      <section class="section">
+        <div class="section-title"><span>Expression</span><span id="expression-count" class="count">loading</span></div>
+        <div class="field">
+          <label for="expression-select">Shared expression ID</label>
+          <select id="expression-select"></select>
+        </div>
+        <div class="field">
+          <div class="range-label"><label for="intensity">Intensity</label><output id="intensity-value">1.00</output></div>
+          <div class="range-row">
+            <input id="intensity" type="range" min="0" max="1" step="0.01" value="1">
+            <button id="neutral-button" class="subtle">Neutral</button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="range-label"><label for="transition-duration">Transition duration</label><output id="transition-value">0.60s</output></div>
+          <input id="transition-duration" type="range" min="0" max="2" step="0.05" value="0.6">
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><span>Speech articulation</span><span id="viseme-count" class="count">loading</span></div>
+        <div class="field">
+          <label for="viseme-select">Authored semantic viseme</label>
+          <select id="viseme-select"></select>
+        </div>
+        <div class="button-row">
+          <button id="apply-viseme" class="primary">Apply viseme</button>
+          <button id="no-speech" class="subtle">No speech</button>
+          <button id="explicit-rest" class="subtle">Explicit REST</button>
+        </div>
+        <div class="button-row" style="margin-top:7px">
+          <button id="vowel-sequence">Play vowel sequence</button>
+          <button id="consonant-sequence">Play consonant samples</button>
+        </div>
+        <div class="hint" style="margin-top:7px">Cues are authored IDs, not text/phoneme recognition or audio alignment.</div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><span>Independent channels</span></div>
+        <div class="button-row"><button id="blink-button">Blink once</button></div>
+        <div class="field">
+          <div class="range-label"><label for="gaze-x">Gaze horizontal</label><output id="gaze-x-value">0.00</output></div>
+          <input id="gaze-x" type="range" min="-1" max="1" step="0.01" value="0">
+        </div>
+        <div class="field">
+          <div class="range-label"><label for="gaze-y">Gaze vertical</label><output id="gaze-y-value">0.00</output></div>
+          <input id="gaze-y" type="range" min="-1" max="1" step="0.01" value="0">
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><span>Body and preview</span></div>
+        <div class="field">
+          <label for="action-select">Existing body action</label>
+          <select id="action-select">
+            <option value="rest">Rest / neutral body</option>
+            <option value="walk">Walk · core evaluator</option>
+          </select>
+        </div>
+        <div class="button-row">
+          <button id="play-button" class="primary">Play</button>
+          <button id="pause-button">Pause</button>
+          <button id="reset-button" class="subtle">Reset all</button>
+        </div>
+        <div class="field">
+          <div class="range-label"><label for="seek">Seek · caller-owned seconds</label><output id="seek-value">0.00s</output></div>
+          <input id="seek" type="range" min="0" max="8" step="0.02" value="0">
+        </div>
+        <div class="button-row">
+          <button id="face-view" class="active">Front face</button>
+          <button id="full-view">Full body</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><span>Demonstration sequences</span></div>
+        <div class="demo-grid">
+          <button data-demo="neutral_joyful">Neutral → joyful</button>
+          <button data-demo="sad_surprised">Sad → surprised</button>
+          <button data-demo="angry_vowels">Angry + vowel sequence</button>
+          <button data-demo="combined_channels">Emotion + speech + blink + gaze</button>
+          <button data-demo="walk_expression">Walk + expression changes</button>
+          <button data-demo="walk_speech">Walk + authored speech cues</button>
+          <button data-demo="rest_return">REST → emotional mouth</button>
+        </div>
+      </section>
+      <div class="footnote">Development-only visual calibration based on the read-only Obby Adventurer reference. The fixed SVG is not a canonical production asset; visual adapter transforms only evaluated local control values.</div>
+    </aside>
+
+    <section class="stage-panel" aria-label="Visual inspection stage">
+      <div class="stage-toolbar">
+        <div>
+          <div class="stage-heading">Obby Adventurer · development reference profile</div>
+          <div id="character-meta" class="stage-meta">One character asset · identity and rig hashes checked</div>
+        </div>
+        <div class="button-row">
+          <a class="badge" href="?sheet=expressions">Expression contact sheet</a>
+          <a class="badge" href="?sheet=visemes">Viseme contact sheet</a>
+        </div>
+      </div>
+      <div class="stage-wrap">
+        <div class="stage-glow"></div>
+        <object id="avatar" data="/reference_character.svg" type="image/svg+xml" aria-label="Fixed stylized development reference character"></object>
+        <div class="stage-label">Front orthographic · SVG adapter mapping v1.0.0</div>
+      </div>
+      <div class="playerbar">
+        <button id="player-play" aria-label="Play preview">▶</button>
+        <button id="player-pause" aria-label="Pause preview">Ⅱ</button>
+        <button id="player-reset" aria-label="Reset preview">↺</button>
+        <input id="player-seek" type="range" min="0" max="8" step="0.02" value="0" aria-label="Seek preview">
+        <span id="player-clock" class="player-time">0.00 s</span>
+      </div>
+    </section>
+
+    <section class="lower-grid" aria-label="Evaluation evidence">
+      <div class="evidence-panel">
+        <div class="evidence-heading"><span>Actual evaluated local controls</span><span id="evaluation-time" class="mono">t=0.00</span></div>
+        <pre id="control-values">Waiting for Python core evaluation…</pre>
+      </div>
+      <div class="evidence-panel">
+        <div class="evidence-heading"><span>Core / source status</span><span id="runtime-status" class="mono">NOT_PROVIDED</span></div>
+        <div id="lab-status" role="status" aria-live="polite">Starting local API…</div>
+        <div class="footnote">The SVG runtime does not evaluate expressions, visemes, transitions, or action motion. Those values come from the existing Python candidate API.</div>
+      </div>
+    </section>
+  </main>
+
+  <main id="contact-sheet" aria-label="Visual contact sheet">
+    <div class="sheet-header">
+      <div>
+        <h2 id="sheet-title">Facial contact sheet</h2>
+        <p>Same fixed SVG character source and visual mapping for every core-evaluated tile.</p>
+      </div>
+      <div id="sheet-status">Loading Python core evaluations…</div>
+    </div>
+    <div id="sheet-grid"></div>
+    <p class="sheet-note">Numeric core outputs are rendered by the versioned SVG adapter. Contact sheets are inspection evidence, not visual user acceptance or production conformance.</p>
+  </main>
+
+  <script>
+    "use strict";
+    const $ = (selector) => document.querySelector(selector);
+    const state = {
+      time: 0,
+      playing: false,
+      action: "rest",
+      expressionId: "neutral",
+      intensity: 1,
+      transition: null,
+      blink: null,
+      gaze: { x: 0, y: 0 },
+      speechCues: null
+    };
+    let catalog = null;
+    let visualMapping = null;
+    let avatarDocument = null;
+    let evaluationQueue = Promise.resolve();
+    let evaluationCount = 0;
+    let lastEvaluation = null;
+    let lastFrameTime = null;
+    let lastEvaluationFrame = 0;
+    let demoPlan = null;
+    let demoIndex = 0;
+    const browserErrors = [];
+    window.__visualLabErrors = browserErrors;
+    const originalConsoleError = console.error.bind(console);
+    console.error = (...values) => {
+      browserErrors.push(values.map((value) => String(value)).join(" "));
+      originalConsoleError(...values);
+    };
+    window.addEventListener("error", (event) => browserErrors.push(String(event.message || "window error")));
+    window.addEventListener("unhandledrejection", (event) => browserErrors.push(String(event.reason || "unhandled rejection")));
+
+    function clamp(value, minimum, maximum) {
+      return Math.min(maximum, Math.max(minimum, value));
+    }
+
+    function setStatus(message, isError = false) {
+      const element = $("#lab-status");
+      element.textContent = message;
+      element.classList.toggle("error", isError);
+      if (isError) $("#core-dot").classList.remove("ok");
+    }
+
+    async function requestJson(url, options) {
+      const response = await fetch(url, options);
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || `HTTP ${response.status}`);
+      return payload;
+    }
+
+    function getSvgDocument(objectElement) {
+      return objectElement.contentDocument;
+    }
+
+    function pushTransform(operations, targetId, transform) {
+      if (!operations.has(targetId)) operations.set(targetId, []);
+      operations.get(targetId).push(transform);
+    }
+
+    function applyVisualMapping(svgDocument, controls, localTransforms, mapping = visualMapping) {
+      if (!svgDocument || !mapping) throw new Error("Visual adapter mapping is not ready");
+      const operations = new Map();
+      for (const [controlId, rule] of Object.entries(mapping.controlMappings)) {
+        const value = Number(controls[controlId] ?? 0);
+        if (!Number.isFinite(value)) throw new Error(`Invalid evaluated value for ${controlId}`);
+        for (const target of rule.targets) {
+          if (rule.operator === "rotate") {
+            const degrees = value * target.degreesPerRadian;
+            pushTransform(
+              operations,
+              target.id,
+              `rotate(${degrees} ${target.origin[0]} ${target.origin[1]})`
+            );
+          } else if (rule.operator === "scaleY") {
+            const scale = clamp(target.base + value * target.gain, target.min, target.max);
+            pushTransform(
+              operations,
+              target.id,
+              `translate(${target.origin[0]} ${target.origin[1]}) scale(1 ${scale}) translate(${-target.origin[0]} ${-target.origin[1]})`
+            );
+          } else if (rule.operator === "translateX") {
+            pushTransform(operations, target.id, `translate(${value * target.unitsPerRadian} 0)`);
+          } else if (rule.operator === "translateY") {
+            pushTransform(operations, target.id, `translate(0 ${value * target.unitsPerRadian})`);
+          } else if (rule.operator === "lidHeight") {
+            const node = svgDocument.getElementById(target.id);
+            if (!node) throw new Error(`Missing visual target ${target.id}`);
+            node.setAttribute(
+              "height",
+              String(clamp(value / target.normalizeBy, 0, 1) * target.maximumHeight)
+            );
+          } else {
+            throw new Error(`Unsupported visual operator ${rule.operator}`);
+          }
+        }
+      }
+      for (const bodyRule of mapping.bodyTransformMappings) {
+        const transform = localTransforms[bodyRule.nodePath];
+        if (!transform || !Array.isArray(transform.rotation)) {
+          throw new Error(`Missing evaluated body transform ${bodyRule.nodePath}`);
+        }
+        const radians = Number(transform.rotation[bodyRule.channelIndex]);
+        if (!Number.isFinite(radians)) throw new Error(`Invalid body transform ${bodyRule.nodePath}`);
+        const degrees = radians * bodyRule.degreesPerRadian;
+        pushTransform(
+          operations,
+          bodyRule.targetId,
+          `rotate(${degrees} ${bodyRule.pivot[0]} ${bodyRule.pivot[1]})`
+        );
+      }
+      for (const [targetId, transforms] of operations) {
+        const node = svgDocument.getElementById(targetId);
+        if (!node) throw new Error(`Missing visual target ${targetId}`);
+        node.setAttribute("transform", transforms.join(" "));
+      }
+    }
+
+    function currentRequest() {
+      return {
+        action: state.action,
+        timeSeconds: state.time,
+        parameters: { rate: 1.0, amplitude: 0.35 },
+        expressionId: state.expressionId,
+        intensity: state.intensity,
+        transition: state.transition,
+        blink: state.blink,
+        gaze: { ...state.gaze },
+        speechCues: state.speechCues
+      };
+    }
+
+    function scheduleEvaluation() {
+      const request = currentRequest();
+      const requestId = ++evaluationCount;
+      const task = evaluationQueue.then(async () => {
+        const result = await requestJson("/api/evaluate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(request)
+        });
+        if (requestId === evaluationCount) {
+          applyVisualMapping(avatarDocument, result.localControls, result.localTransforms);
+          lastEvaluation = result;
+          $("#control-values").textContent = JSON.stringify(result.localControls, null, 2);
+          $("#evaluation-time").textContent = `t=${Number(result.timeSeconds).toFixed(2)}s`;
+          $("#runtime-status").textContent = result.runtimeVerification;
+          $("#character-meta").textContent =
+            `${result.identity.characterId} · asset ${result.identity.assetSourceSha256.slice(0, 12)}… · source ${result.identity.sourceIntegrity ? "intact" : "CHANGED"}`;
+          setStatus(
+            `${result.action.toUpperCase()} · ${result.expressionId} · ${result.activeVisemeId || "no active viseme"} · core ${result.status}`,
+            !result.identity.sourceIntegrity
+          );
+          $("#core-dot").classList.toggle("ok", result.identity.sourceIntegrity);
+          document.documentElement.dataset.coreStatus = result.identity.sourceIntegrity ? "ready" : "source-changed";
+        }
+        return result;
+      });
+      evaluationQueue = task.catch((error) => {
+        setStatus(`Core evaluation failed: ${error.message}`, true);
+      });
+      return task;
+    }
+
+    function setExpression(expressionId, explicitTransition = null) {
+      const previous = state.expressionId;
+      const duration = Number($("#transition-duration").value);
+      state.expressionId = expressionId;
+      state.transition = explicitTransition || (
+        duration > 0 && previous !== expressionId
+          ? {
+              fromExpressionId: previous,
+              startTime: state.time,
+              durationSeconds: duration,
+              easing: "smoothstep"
+            }
+          : null
+      );
+      $("#expression-select").value = expressionId;
+      return scheduleEvaluation();
+    }
+
+    function setSpeech(cues) {
+      state.speechCues = cues;
+      return scheduleEvaluation();
+    }
+
+    function oneCue(visemeId, startTime = 0, endTime = 86400) {
+      return [{
+        startTime,
+        endTime,
+        visemeId,
+        transition: { inSeconds: 0, outSeconds: 0, easing: "smoothstep" }
+      }];
+    }
+
+    function setView(mode) {
+      const root = avatarDocument && avatarDocument.documentElement;
+      if (root) {
+        root.setAttribute(
+          "viewBox",
+          mode === "face" ? visualMapping.frontFaceViewBox : visualMapping.fullBodyViewBox
+        );
+      }
+      $("#face-view").classList.toggle("active", mode === "face");
+      $("#full-view").classList.toggle("active", mode === "full");
+    }
+
+    function updateTimeLabels() {
+      $("#seek").value = String(state.time);
+      $("#player-seek").value = String(state.time);
+      $("#seek-value").textContent = `${state.time.toFixed(2)}s`;
+      $("#player-clock").textContent = `${state.time.toFixed(2)} s`;
+    }
+
+    function syncControlsToState() {
+      $("#expression-select").value = state.expressionId;
+      $("#intensity").value = String(state.intensity);
+      $("#intensity-value").textContent = state.intensity.toFixed(2);
+      $("#action-select").value = state.action;
+      $("#gaze-x").value = String(state.gaze.x);
+      $("#gaze-y").value = String(state.gaze.y);
+      $("#gaze-x-value").textContent = Number(state.gaze.x).toFixed(2);
+      $("#gaze-y-value").textContent = Number(state.gaze.y).toFixed(2);
+      updateTimeLabels();
+    }
+
+    function applyDemoEvent(event) {
+      state.action = event.action ?? state.action;
+      state.expressionId = event.expressionId ?? state.expressionId;
+      state.intensity = event.intensity ?? state.intensity;
+      state.transition = event.transition === "fromPrevious"
+        ? {
+            fromExpressionId: event.fromExpressionId,
+            startTime: event.at,
+            durationSeconds: event.transitionSeconds ?? 0.7,
+            easing: "smoothstep"
+          }
+        : (event.transition ?? null);
+      if (Object.prototype.hasOwnProperty.call(event, "blink")) state.blink = event.blink;
+      if (Object.prototype.hasOwnProperty.call(event, "gaze")) state.gaze = { ...event.gaze };
+      if (Object.prototype.hasOwnProperty.call(event, "speechCues")) {
+        if (event.speechCues === "vowels") {
+          state.speechCues = catalog.sampleCueSet.sequences.find(
+            (item) => item.sequenceId === "vowel_and_rest_contrast"
+          ).cues;
+        } else if (typeof event.speechCues === "string") {
+          state.speechCues = oneCue(event.speechCues);
+        } else {
+          state.speechCues = event.speechCues;
+        }
+      }
+      syncControlsToState();
+      scheduleEvaluation();
+    }
+
+    const demos = {
+      neutral_joyful: [
+        { at: 0, action: "rest", expressionId: "neutral", gaze: { x: 0, y: 0 }, speechCues: null },
+        { at: 0.25, expressionId: "joyful", fromExpressionId: "neutral", transition: "fromPrevious", transitionSeconds: 0.8 }
+      ],
+      sad_surprised: [
+        { at: 0, action: "rest", expressionId: "sad", gaze: { x: 0, y: 0 }, speechCues: null },
+        { at: 1.1, expressionId: "surprised", fromExpressionId: "sad", transition: "fromPrevious", transitionSeconds: 0.8 }
+      ],
+      angry_vowels: [
+        { at: 0, action: "rest", expressionId: "angry", speechCues: null },
+        { at: 0.15, speechCues: "vowels" }
+      ],
+      combined_channels: [
+        {
+          at: 0,
+          action: "rest",
+          expressionId: "amused",
+          gaze: { x: 0.55, y: -0.15 },
+          blink: { startTime: -0.16, durationSeconds: 0.32, easing: "smoothstep" },
+          speechCues: "A"
+        }
+      ],
+      walk_expression: [
+        { at: 0, action: "walk", expressionId: "joyful", speechCues: null },
+        { at: 2.0, expressionId: "sad", fromExpressionId: "joyful", transition: "fromPrevious" },
+        { at: 4.0, expressionId: "surprised", fromExpressionId: "sad", transition: "fromPrevious" }
+      ],
+      walk_speech: [
+        { at: 0, action: "walk", expressionId: "curious", speechCues: "vowels" }
+      ],
+      rest_return: [
+        {
+          at: 0,
+          action: "rest",
+          expressionId: "joyful",
+          speechCues: [{ startTime: 0, endTime: 0.8, visemeId: "REST", transition: { inSeconds: 0, outSeconds: 0, easing: "linear" } }]
+        },
+        { at: 0.9, speechCues: null }
+      ]
+    };
+
+    function startDemo(name) {
+      demoPlan = demos[name] || null;
+      demoIndex = 0;
+      state.time = 0;
+      state.playing = true;
+      lastFrameTime = null;
+      if (!demoPlan) return;
+      applyDemoEvent(demoPlan[demoIndex]);
+      demoIndex += 1;
+      updateTimeLabels();
+    }
+
+    function resetAll() {
+      state.time = 0;
+      state.playing = false;
+      state.action = "rest";
+      state.expressionId = "neutral";
+      state.intensity = 1;
+      state.transition = null;
+      state.blink = null;
+      state.gaze = { x: 0, y: 0 };
+      state.speechCues = null;
+      demoPlan = null;
+      demoIndex = 0;
+      syncControlsToState();
+      scheduleEvaluation();
+    }
+
+    function animationFrame(frameTime) {
+      if (state.playing) {
+        if (lastFrameTime !== null) state.time = Math.min(8, state.time + (frameTime - lastFrameTime) / 1000);
+        lastFrameTime = frameTime;
+        if (demoPlan && demoIndex < demoPlan.length && state.time >= demoPlan[demoIndex].at) {
+          const event = demoPlan[demoIndex];
+          applyDemoEvent(event);
+          demoIndex += 1;
+        }
+        if (frameTime - lastEvaluationFrame >= 100) {
+          lastEvaluationFrame = frameTime;
+          scheduleEvaluation();
+        }
+        if (state.time >= 8) {
+          state.playing = false;
+          demoPlan = null;
+        }
+        updateTimeLabels();
+      } else {
+        lastFrameTime = null;
+      }
+      requestAnimationFrame(animationFrame);
+    }
+
+    function populateCatalog() {
+      const expressionSelect = $("#expression-select");
+      for (const definition of catalog.expressions) {
+        const option = document.createElement("option");
+        option.value = definition.expressionId;
+        option.textContent = `${definition.expressionId} · ${definition.category}`;
+        expressionSelect.append(option);
+      }
+      const visemeSelect = $("#viseme-select");
+      for (const definition of catalog.visemes) {
+        const option = document.createElement("option");
+        option.value = definition.visemeId;
+        option.textContent = `${definition.visemeId} · ${definition.indicativePhoneticClass}`;
+        visemeSelect.append(option);
+      }
+      $("#expression-count").textContent = `${catalog.expressions.length} IDs`;
+      $("#viseme-count").textContent = `${catalog.visemes.length} IDs`;
+    }
+
+    async function initializeLab() {
+      const [loadedCatalog, mapping, identity] = await Promise.all([
+        requestJson("/api/catalog"),
+        requestJson("/visual_adapter_mapping.v1.json"),
+        requestJson("/api/identity")
+      ]);
+      catalog = loadedCatalog;
+      visualMapping = mapping;
+      if (
+        identity.assetSourceSha256 !== mapping.sourceAssetSha256 ||
+        !identity.sourceIntegrity
+      ) {
+        throw new Error("Visual reference source identity/hash check failed");
+      }
+      populateCatalog();
+      const avatar = $("#avatar");
+      await new Promise((resolve, reject) => {
+        let intervalId;
+        let timeoutId;
+        const cleanup = () => {
+          clearInterval(intervalId);
+          clearTimeout(timeoutId);
+          avatar.removeEventListener("load", check);
+          avatar.removeEventListener("error", fail);
+        };
+        const check = () => {
+          const svgDocument = avatar.contentDocument;
+          const targetIds = [
+            ...Object.values(visualMapping.controlMappings).flatMap((rule) =>
+              rule.targets.map((target) => target.id)
+            ),
+            ...visualMapping.bodyTransformMappings.map((rule) => rule.targetId)
+          ];
+          if (
+            svgDocument?.readyState === "complete" &&
+            svgDocument.documentElement &&
+            targetIds.every((id) => svgDocument.getElementById(id))
+          ) {
+            cleanup();
+            resolve();
+          }
+        };
+        const fail = () => {
+          cleanup();
+          reject(new Error("Could not load the reference SVG"));
+        };
+        avatar.addEventListener("load", check);
+        avatar.addEventListener("error", fail);
+        intervalId = setInterval(check, 25);
+        timeoutId = setTimeout(() => {
+          cleanup();
+          reject(new Error("Timed out waiting for the reference SVG"));
+        }, 10000);
+        check();
+      });
+      avatarDocument = getSvgDocument(avatar);
+      setView("face");
+      $("#core-status").textContent = "Python core connected";
+      $("#core-dot").classList.add("ok");
+      document.documentElement.dataset.ready = "true";
+      await scheduleEvaluation();
+      requestAnimationFrame(animationFrame);
+      if (new URLSearchParams(location.search).get("smoke") === "1") await runBrowserSmoke();
+      const sheetType = new URLSearchParams(location.search).get("sheet");
+      if (sheetType === "expressions" || sheetType === "visemes") await buildContactSheet(sheetType);
+    }
+
+    async function buildContactSheet(type) {
+      document.body.classList.add("sheet-mode");
+      const isExpression = type === "expressions";
+      const definitions = isExpression ? catalog.expressions : catalog.visemes;
+      $("#sheet-title").textContent = isExpression
+        ? `Expression contact sheet · ${definitions.length} IDs`
+        : `Viseme contact sheet · ${definitions.length} IDs`;
+      const grid = $("#sheet-grid");
+      grid.replaceChildren();
+      const items = definitions.map((definition) => ({
+        id: isExpression ? definition.expressionId : definition.visemeId,
+        category: isExpression ? definition.category : definition.indicativePhoneticClass
+      }));
+      for (const item of items) {
+        const tile = document.createElement("div");
+        tile.className = "sheet-tile";
+        const object = document.createElement("object");
+        object.type = "image/svg+xml";
+        object.data = "/reference_character.svg";
+        object.setAttribute("aria-label", `${item.id} reference character`);
+        const caption = document.createElement("div");
+        caption.className = "tile-caption";
+        const strong = document.createElement("strong");
+        strong.textContent = item.id;
+        const category = document.createElement("span");
+        category.textContent = item.category;
+        caption.append(strong, category);
+        tile.append(object, caption);
+        grid.append(tile);
+      }
+      const loadPromises = [...grid.querySelectorAll("object")].map((object) =>
+        new Promise((resolve, reject) => {
+          object.addEventListener("load", resolve, { once: true });
+          object.addEventListener("error", () => reject(new Error("Contact-sheet SVG load failed")), { once: true });
+        })
+      );
+      await Promise.all(loadPromises);
+      const objects = [...grid.querySelectorAll("object")];
+      for (let index = 0; index < items.length; index += 1) {
+        const item = items[index];
+        const request = {
+          action: "rest",
+          timeSeconds: 0.5,
+          expressionId: isExpression ? item.id : "neutral",
+          intensity: 1,
+          transition: null,
+          blink: null,
+          gaze: { x: 0, y: 0 },
+          speechCues: isExpression ? null : oneCue(item.id, 0, 10)
+        };
+        const result = await requestJson("/api/evaluate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(request)
+        });
+        const tileDocument = objects[index].contentDocument;
+        tileDocument.documentElement.setAttribute("viewBox", visualMapping.frontFaceViewBox);
+        applyVisualMapping(tileDocument, result.localControls, result.localTransforms);
+      }
+      $("#sheet-status").textContent =
+        `${items.length}/${items.length} core evaluations · source ${identityShort(lastEvaluation?.identity?.assetSourceSha256 || "")}`;
+      document.documentElement.dataset.sheetStatus = "ready";
+    }
+
+    function identityShort(value) {
+      return value ? `${value.slice(0, 12)}…` : "bound";
+    }
+
+    async function runBrowserSmoke() {
+      const errorsBefore = browserErrors.length;
+      const checks = [];
+      let identityBefore = null;
+      let identityAfter = null;
+      const check = (name, passed) => {
+        checks.push({ name, passed: Boolean(passed) });
+        if (!passed) throw new Error(`Browser smoke check failed: ${name}`);
+      };
+      try {
+        identityBefore = await requestJson("/api/identity");
+        check("page load and Python core catalog", document.documentElement.dataset.ready === "true" && catalog.expressions.length === 29 && catalog.visemes.length === 11);
+        $("#expression-select").value = "happy";
+        $("#expression-select").dispatchEvent(new Event("change", { bubbles: true }));
+        await evaluationQueue;
+        check("expression selection", lastEvaluation.expressionId === "happy");
+        $("#intensity").value = "0.65";
+        $("#intensity").dispatchEvent(new Event("input", { bubbles: true }));
+        await evaluationQueue;
+        check("expression intensity", Math.abs(lastEvaluation.intensity - 0.65) < 1e-9);
+        $("#viseme-select").value = "A";
+        $("#viseme-select").dispatchEvent(new Event("change", { bubbles: true }));
+        $("#apply-viseme").click();
+        await evaluationQueue;
+        check("viseme selection", lastEvaluation.activeVisemeId === "A");
+        $("#no-speech").click();
+        await evaluationQueue;
+        check(
+          "no-speech preserves non-speech expression",
+          !lastEvaluation.speechRequestPresent && lastEvaluation.activeVisemeId === null
+        );
+        $("#explicit-rest").click();
+        await evaluationQueue;
+        check(
+          "explicit REST is distinct from absent speech",
+          lastEvaluation.speechRequestPresent && lastEvaluation.activeVisemeId === "REST"
+        );
+        $("#blink-button").click();
+        await evaluationQueue;
+        check("independent blink button", lastEvaluation.blinkClosure === 1);
+        $("#vowel-sequence").click();
+        check("vowel sequence starts caller-clock playback", state.playing);
+        state.playing = false;
+        $("#action-select").value = "walk";
+        $("#action-select").dispatchEvent(new Event("change", { bubbles: true }));
+        $("#gaze-x").value = "0.4";
+        $("#gaze-y").value = "-0.2";
+        $("#gaze-x").dispatchEvent(new Event("input", { bubbles: true }));
+        $("#gaze-y").dispatchEvent(new Event("input", { bubbles: true }));
+        state.time = 0.6;
+        state.blink = {
+          startTime: 0.44,
+          durationSeconds: 0.32,
+          easing: "smoothstep"
+        };
+        await scheduleEvaluation();
+        check("combined action channel", lastEvaluation.action === "walk");
+        check("combined emotion channel", lastEvaluation.expressionId === "happy");
+        check("combined speech channel", lastEvaluation.activeVisemeId === "A");
+        check("combined blink channel", lastEvaluation.blinkClosure === 1);
+        check("combined horizontal gaze channel", lastEvaluation.gaze.x === 0.4);
+        check("combined vertical gaze channel", lastEvaluation.gaze.y === -0.2);
+        $("#player-play").click();
+        const playStarted = state.playing;
+        await new Promise((resolve) => setTimeout(resolve, 260));
+        $("#player-pause").click();
+        const playPaused = !state.playing;
+        check("play and pause", playStarted && playPaused);
+        $("#player-seek").value = "1.2";
+        $("#player-seek").dispatchEvent(new Event("input", { bubbles: true }));
+        await evaluationQueue;
+        check("seek uses caller time", Math.abs(lastEvaluation.timeSeconds - 1.2) < 1e-9);
+        $("#player-reset").click();
+        await evaluationQueue;
+        check(
+          "reset",
+          state.time === 0 &&
+          state.action === "rest" &&
+          state.expressionId === "neutral" &&
+          state.speechCues === null &&
+          lastEvaluation.activeVisemeId === null
+        );
+        identityAfter = await requestJson("/api/identity");
+        check(
+          "asset and rig hashes unchanged",
+          identityBefore.assetSourceSha256 === identityAfter.assetSourceSha256 &&
+          identityBefore.rigSourceSha256 === identityAfter.rigSourceSha256 &&
+          identityAfter.sourceIntegrity
+        );
+        check("no browser console or runtime errors", browserErrors.length === errorsBefore);
+        if (
+          identityBefore.assetSourceSha256 !== identityAfter.assetSourceSha256 ||
+          identityBefore.rigSourceSha256 !== identityAfter.rigSourceSha256 ||
+          !identityAfter.sourceIntegrity
+        ) {
+          throw new Error("Reference asset or rig hash changed during browser interactions");
+        }
+        if (browserErrors.length !== errorsBefore) {
+          throw new Error(browserErrors.slice(errorsBefore).join("; "));
+        }
+        if (!lastEvaluation || lastEvaluation.status !== "EVALUATED") {
+          throw new Error("No successful core-backed evaluation completed");
+        }
+        const evidence = await requestJson("/api/browser-smoke", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            status: "PASS",
+            checks,
+            consoleErrors: browserErrors.slice(errorsBefore),
+            identityBefore,
+            identityAfter,
+            evaluationCalls: evaluationCount,
+            failure: null
+          })
+        });
+        check("smoke evidence recorded by local server", evidence.status === "PASS");
+        document.documentElement.dataset.smoke = "PASS";
+        document.documentElement.dataset.smokeCalls = String(evaluationCount);
+        document.documentElement.dataset.smokeErrors = String(browserErrors.length);
+        document.documentElement.dataset.smokeChecks = String(checks.length);
+        setStatus("Browser smoke PASS · selection/intensity/viseme/channels/play/pause/seek/reset · hashes unchanged");
+      } catch (error) {
+        document.documentElement.dataset.smoke = "FAIL";
+        document.documentElement.dataset.smokeError = error.message;
+        document.documentElement.dataset.smokeChecks = String(checks.length);
+        setStatus(`Browser smoke failed: ${error.message}`, true);
+        try {
+          identityAfter = identityAfter || await requestJson("/api/identity");
+          await requestJson("/api/browser-smoke", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              status: "FAIL",
+              checks,
+              consoleErrors: browserErrors.slice(errorsBefore),
+              identityBefore: identityBefore || identityAfter,
+              identityAfter,
+              evaluationCalls: evaluationCount,
+              failure: error.message
+            })
+          });
+        } catch (recordError) {
+          document.documentElement.dataset.smokeRecordError = recordError.message;
+        }
+      }
+    }
+
+    $("#expression-select").addEventListener("change", (event) => setExpression(event.target.value));
+    $("#intensity").addEventListener("input", (event) => {
+      state.intensity = Number(event.target.value);
+      $("#intensity-value").textContent = state.intensity.toFixed(2);
+      scheduleEvaluation();
+    });
+    $("#transition-duration").addEventListener("input", (event) => {
+      $("#transition-value").textContent = `${Number(event.target.value).toFixed(2)}s`;
+    });
+    $("#neutral-button").addEventListener("click", () => setExpression("neutral", null));
+    $("#apply-viseme").addEventListener("click", () => {
+      const id = $("#viseme-select").value;
+      state.speechCues = oneCue(id);
+      scheduleEvaluation();
+    });
+    $("#viseme-select").addEventListener("change", () => {
+      if (state.speechCues && state.speechCues.length === 1) {
+        state.speechCues = oneCue($("#viseme-select").value);
+        scheduleEvaluation();
+      }
+    });
+    $("#no-speech").addEventListener("click", () => setSpeech(null));
+    $("#explicit-rest").addEventListener("click", () => setSpeech(oneCue("REST")));
+    $("#vowel-sequence").addEventListener("click", () => {
+      const sequence = catalog.sampleCueSet.sequences.find((item) => item.sequenceId === "vowel_and_rest_contrast");
+      state.time = 0;
+      state.speechCues = sequence.cues;
+      state.playing = true;
+      demoPlan = null;
+      updateTimeLabels();
+      scheduleEvaluation();
+    });
+    $("#consonant-sequence").addEventListener("click", () => {
+      const sequence = catalog.sampleCueSet.sequences.find((item) => item.sequenceId === "consonant_class_samples");
+      state.time = 0;
+      state.speechCues = sequence.cues;
+      state.playing = true;
+      demoPlan = null;
+      updateTimeLabels();
+      scheduleEvaluation();
+    });
+    $("#blink-button").addEventListener("click", () => {
+      state.blink = {
+        startTime: state.time - 0.16,
+        durationSeconds: 0.32,
+        easing: "smoothstep"
+      };
+      scheduleEvaluation();
+    });
+    for (const axis of ["x", "y"]) {
+      $(`#gaze-${axis}`).addEventListener("input", (event) => {
+        state.gaze[axis] = Number(event.target.value);
+        $(`#gaze-${axis}-value`).textContent = state.gaze[axis].toFixed(2);
+        scheduleEvaluation();
+      });
+    }
+    $("#action-select").addEventListener("change", (event) => {
+      state.action = event.target.value;
+      scheduleEvaluation();
+    });
+    const play = () => {
+      state.playing = true;
+      demoPlan = null;
+      lastFrameTime = null;
+    };
+    const pause = () => {
+      state.playing = false;
+      demoPlan = null;
+    };
+    $("#play-button").addEventListener("click", play);
+    $("#player-play").addEventListener("click", play);
+    $("#pause-button").addEventListener("click", pause);
+    $("#player-pause").addEventListener("click", pause);
+    $("#reset-button").addEventListener("click", resetAll);
+    $("#player-reset").addEventListener("click", resetAll);
+    for (const selector of ["#seek", "#player-seek"]) {
+      $(selector).addEventListener("input", (event) => {
+        state.time = Number(event.target.value);
+        updateTimeLabels();
+        scheduleEvaluation();
+      });
+    }
+    $("#face-view").addEventListener("click", () => setView("face"));
+    $("#full-view").addEventListener("click", () => setView("full"));
+    document.querySelectorAll("[data-demo]").forEach((button) => {
+      button.addEventListener("click", () => startDemo(button.dataset.demo));
+    });
+
+    initializeLab().catch((error) => {
+      document.documentElement.dataset.ready = "false";
+      setStatus(`Lab initialization failed: ${error.message}`, true);
+    });
+  </script>
+</body>
+</html>

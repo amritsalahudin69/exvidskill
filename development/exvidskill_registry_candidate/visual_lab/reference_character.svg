@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="reference-character" viewBox="0 0 720 520" role="img" aria-labelledby="title description">
+  <title id="title">Obby Adventurer development reference character</title>
+  <desc id="description">A single stylized blocky character with brows, eyes, pupils, eyelids and mouth controls for the EXVIDSkill facial visual lab.</desc>
+  <defs>
+    <linearGradient id="skin" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f3c7a8"/>
+      <stop offset="1" stop-color="#dca17d"/>
+    </linearGradient>
+    <linearGradient id="hoodie" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#5b82dc"/>
+      <stop offset="1" stop-color="#3554a8"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" x2="0.8" y1="0" y2="1">
+      <stop offset="0" stop-color="#49352e"/>
+      <stop offset="1" stop-color="#211f2a"/>
+    </linearGradient>
+    <radialGradient id="lab-background" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#2d4262"/>
+      <stop offset="1" stop-color="#111a2d"/>
+    </radialGradient>
+    <filter id="soft-shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+  <rect id="canvas-background" x="0" y="0" width="720" height="520" fill="url(#lab-background)"/>
+  <g id="character-root">
+    <ellipse id="ground-shadow" cx="360" cy="477" rx="82" ry="12" fill="#111a2e" opacity="0.52" filter="url(#soft-shadow)"/>
+    <g id="character-body">
+      <g id="left-arm" transform="rotate(0 300 242)">
+        <rect x="278" y="222" width="34" height="105" rx="15" fill="url(#hoodie)" stroke="#263e7f" stroke-width="3"/>
+        <rect x="280" y="312" width="31" height="34" rx="13" fill="url(#skin)" stroke="#bd8066" stroke-width="2"/>
+        <path d="M282 236h26" stroke="#a8c4ff" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+      </g>
+      <g id="right-arm" transform="rotate(0 420 242)">
+        <rect x="408" y="222" width="34" height="105" rx="15" fill="url(#hoodie)" stroke="#263e7f" stroke-width="3"/>
+        <rect x="409" y="312" width="31" height="34" rx="13" fill="url(#skin)" stroke="#bd8066" stroke-width="2"/>
+        <path d="M411 236h26" stroke="#a8c4ff" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+      </g>
+      <path d="M315 215Q360 196 405 215L420 318Q360 339 300 318Z" fill="url(#hoodie)" stroke="#263e7f" stroke-width="4"/>
+      <path d="M336 222Q360 247 384 222L380 273Q360 290 340 273Z" fill="#273b78" opacity="0.8"/>
+      <path d="M360 245v69" stroke="#c9d8ff" stroke-width="3" opacity="0.68"/>
+      <circle cx="360" cy="267" r="3" fill="#e6edff"/>
+      <circle cx="360" cy="293" r="3" fill="#e6edff"/>
+      <path d="M332 324h56v20h-56z" fill="#273c78" opacity="0.72"/>
+      <g id="body-left-leg" transform="rotate(0 337 340)">
+        <rect x="316" y="333" width="43" height="104" rx="12" fill="#30364d" stroke="#202638" stroke-width="3"/>
+        <path d="M322 351h31M322 373h31" stroke="#626d89" stroke-width="3" opacity="0.7"/>
+        <path d="M318 424h38" stroke="#151b2b" stroke-width="5"/>
+        <path d="M313 431h48v26h-48q-8 0-8-8v-9q0-9 8-9z" fill="#ecedf1" stroke="#9299a9" stroke-width="3"/>
+        <path d="M309 451h51" stroke="#9f75c7" stroke-width="5"/>
+      </g>
+      <g id="body-right-leg" transform="rotate(0 383 340)">
+        <rect x="361" y="333" width="43" height="104" rx="12" fill="#30364d" stroke="#202638" stroke-width="3"/>
+        <path d="M367 351h31M367 373h31" stroke="#626d89" stroke-width="3" opacity="0.7"/>
+        <path d="M363 424h38" stroke="#151b2b" stroke-width="5"/>
+        <path d="M361 431h48q8 0 8 8v9q0 8-8 8h-48z" fill="#ecedf1" stroke="#9299a9" stroke-width="3"/>
+        <path d="M361 451h51" stroke="#9f75c7" stroke-width="5"/>
+      </g>
+    </g>
+    <g id="head-pivot">
+      <path d="M319 85L326 60L343 77L353 52L367 76L390 57L394 83L416 76L410 104L313 108Z" fill="url(#hair)" stroke="#211c27" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M322 88Q360 75 402 88L410 103v15H312V99Z" fill="#312731"/>
+      <rect x="309" y="93" width="102" height="113" rx="19" fill="url(#skin)" stroke="#9b674f" stroke-width="4"/>
+      <path d="M309 114Q319 97 334 99M410 114Q400 97 385 99" fill="none" stroke="#f7d9c2" stroke-width="4" opacity="0.72"/>
+      <g id="brows">
+        <path id="brow-left" d="M322 119Q336 112 348 119" fill="none" stroke="#392a2a" stroke-width="6" stroke-linecap="round"/>
+        <path id="brow-right" d="M373 119Q386 112 398 119" fill="none" stroke="#392a2a" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <g id="eyes">
+        <g id="eye-left" transform="translate(335 137)">
+          <ellipse cx="0" cy="0" rx="13" ry="15" fill="#fff9ef" stroke="#8c6658" stroke-width="2"/>
+          <g id="pupil-left">
+            <circle cx="1" cy="1" r="8" fill="#4e88d4"/>
+            <circle cx="1" cy="1" r="4.5" fill="#151b2e"/>
+            <circle cx="3.5" cy="-2" r="2" fill="#fff"/>
+          </g>
+          <rect id="lid-left" x="-14" y="-16" width="28" height="0" rx="8" fill="#eab99a"/>
+          <path d="M-13 0Q0 17 13 0" fill="none" stroke="#855d51" stroke-width="1.4" opacity="0.55"/>
+        </g>
+        <g id="eye-right" transform="translate(385 137)">
+          <ellipse cx="0" cy="0" rx="13" ry="15" fill="#fff9ef" stroke="#8c6658" stroke-width="2"/>
+          <g id="pupil-right">
+            <circle cx="1" cy="1" r="8" fill="#4e88d4"/>
+            <circle cx="1" cy="1" r="4.5" fill="#151b2e"/>
+            <circle cx="3.5" cy="-2" r="2" fill="#fff"/>
+          </g>
+          <rect id="lid-right" x="-14" y="-16" width="28" height="0" rx="8" fill="#eab99a"/>
+          <path d="M-13 0Q0 17 13 0" fill="none" stroke="#855d51" stroke-width="1.4" opacity="0.55"/>
+        </g>
+      </g>
+      <g id="cheeks">
+        <ellipse id="cheek-left" cx="321" cy="158" rx="10" ry="5" fill="#e98788" opacity="0.52"/>
+        <ellipse id="cheek-right" cx="399" cy="158" rx="10" ry="5" fill="#e98788" opacity="0.52"/>
+      </g>
+      <g id="mouth-group">
+        <path id="smile-line" d="M340 170Q360 185 380 170" fill="none" stroke="#713d43" stroke-width="4" stroke-linecap="round"/>
+        <g id="mouth-opening">
+          <ellipse id="mouth-oval" cx="360" cy="173" rx="11" ry="5" fill="#421e2d" stroke="#713d43" stroke-width="2"/>
+          <path d="M351 173h18" stroke="#f5d5c6" stroke-width="2" stroke-linecap="round"/>
+          <path d="M355 179q5 4 10 0" fill="none" stroke="#d96f83" stroke-width="2"/>
+        </g>
+      </g>
+    </g>
+    <path d="M297 221Q303 203 327 205M423 221Q417 203 393 205" fill="none" stroke="#a9c2ff" stroke-width="5" opacity="0.7"/>
+  </g>
+</svg>

@@ -1,0 +1,72 @@
+{
+  "recordType": "EXVID_REFERENCE_RIG",
+  "recordSchemaVersion": 1,
+  "rigId": "reference_wheeled_cart",
+  "bodyPlan": "wheeled",
+  "rigMode": "HYBRID_RIG",
+  "axes": {
+    "forward": "-Z",
+    "up": "+Y"
+  },
+  "units": "project_unit",
+  "origin": "asset-origin",
+  "rotationUnit": "radian",
+  "nodes": {
+    "root": {
+      "parent": null,
+      "localTransform": {
+        "position": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/chassis": {
+      "parent": "root",
+      "localTransform": {
+        "position": [0.0, 0.55, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/chassis/front_wheel": {
+      "parent": "root/chassis",
+      "localTransform": {
+        "position": [0.0, -0.35, -0.45],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/chassis/front_wheel/contact": {
+      "parent": "root/chassis/front_wheel",
+      "localTransform": {
+        "position": [0.0, -0.2, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/chassis/rear_wheel": {
+      "parent": "root/chassis",
+      "localTransform": {
+        "position": [0.0, -0.35, 0.45],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/chassis/rear_wheel/contact": {
+      "parent": "root/chassis/rear_wheel",
+      "localTransform": {
+        "position": [0.0, -0.2, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    }
+  },
+  "controls": {
+    "front_drive": {
+      "nodePath": "root/chassis/front_wheel",
+      "channel": "rotation.x",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    },
+    "rear_drive": {
+      "nodePath": "root/chassis/rear_wheel",
+      "channel": "rotation.x",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    }
+  }
+}

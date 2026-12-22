@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roblox Brookhaven Preppy Pastel 3D — 6 Kontrak TSA</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0d1320; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #f1f5f9; }
+    #canvas-wrap { position: fixed; inset: 0; }
+    #hud {
+      position: fixed; top: 14px; left: 14px; z-index: 10; width: 404px; max-height: calc(100vh - 28px); overflow-y: auto;
+      background: rgba(15, 23, 42, 0.90); backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 12px;
+      padding: 12px 14px; box-shadow: 0 14px 36px rgba(0,0,0,0.52);
+      display: flex; flex-direction: column; gap: 8px; font-size: 12px;
+    }
+    .title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .tag { font-weight: 700; color: #38bdf8; letter-spacing: 0.2px; }
+    .badge { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+    .meta { font-size: 10.5px; color: #94a3b8; font-family: ui-monospace, monospace; }
+    .desc { font-size: 11px; color: #cbd5e1; line-height: 1.4; background: rgba(30, 41, 59, 0.55); padding: 6px 8px; border-radius: 6px; }
+    .sec { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #94a3b8; margin-top: 2px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 5px; }
+    button {
+      background: rgba(30, 41, 59, 0.92); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.28);
+      padding: 5px 9px; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 600;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    button:hover { background: #334155; border-color: #38bdf8; }
+    button.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .vol-box {
+      background: rgba(2, 6, 23, 0.72); border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 8px; padding: 8px 10px; font-size: 10.5px; line-height: 1.48;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #cbd5e1;
+    }
+    #status-bar {
+      position: fixed; bottom: 14px; right: 14px; z-index: 10;
+      background: rgba(15, 23, 42, 0.89); backdrop-filter: blur(8px);
+      border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px;
+      padding: 8px 12px; font-size: 11px; color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <div id="hud">
+    <div class="title-row">
+      <span class="tag">Roblox Brookhaven Preppy Pastel 3D</span>
+      <span class="badge">Cewek</span>
+    </div>
+    <div class="meta">1.50m (150cm) · +Y UP · Δy = 1cm · Vol = 0.135620 m³</div>
+    <div class="desc">Rambut panjang bergelombang cokelat madu, jepit bintang pastel, sweater crop pastel pink-putih, rok lipit</div>
+
+    <div class="sec">1. Gerak / Pose (Kontrak 3)</div>
+    <div class="btns">
+      <button data-action="idle" class="active">Idle</button>
+      <button data-action="walk">Walk</button>
+      <button data-action="run">Run</button>
+      <button data-action="jump">Jump</button>
+      <button data-action="dodge_left">Dodge L</button>
+      <button data-action="dodge_right">Dodge R</button>
+      <button id="btn-reset">Reset</button>
+    </div>
+
+    <div class="sec">2. Ekspresi Wajah (Kontrak 4)</div>
+    <div class="btns">
+      <button data-expr="cool_smile" class="active">Cool Smile</button>
+      <button data-expr="happy">Happy</button>
+      <button data-expr="focused">Focused</button>
+      <button data-expr="surprised">Surprised</button>
+      <button data-expr="panicked">Panicked</button>
+    </div>
+
+    <div class="sec">3. Kamera Turnaround &amp; Inspeksi (Kontrak 6)</div>
+    <div class="btns">
+      <button data-cam="front">Front View</button>
+      <button data-cam="side">Side Profile</button>
+      <button data-cam="back">Back View</button>
+      <button data-cam="threeQuarter" class="active">3/4 View</button>
+      <button data-cam="face">Face &amp; Headgear</button>
+      <button data-cam="contact">Ground Contact</button>
+    </div>
+
+    <div class="sec">4. Batas Metrik Kalkulus (Kontrak 1 &amp; 2)</div>
+    <div class="vol-box">
+      Headgear:   X[-0.19..0.19] Y[1.12..1.52] Z[-0.16..0.18]<br/>
+      Torso Top:  X[-0.23..0.23] Y[0.56..1.12] Z[-0.11..0.12]<br/>
+      Lower Wear: X[-0.20..0.20] Y[0.09..0.56] Z[-0.08..0.09]<br/>
+      Footwear:   X[-0.21..0.21] Y[0.00..0.09] Z[-0.07..0.21]
+    </div>
+  </div>
+  <div id="status-bar">Action: IDLE | Expr: COOL_SMILE | Ground Contact: Y = 0.000m</div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const CFG = {"filename": "08_girl_brookhaven_preppy.html", "id": "roblox_girl_brookhaven_preppy", "title": "Roblox Brookhaven Preppy Pastel 3D", "gender": "Cewek", "outfit_summary": "Rambut panjang bergelombang cokelat madu, jepit bintang pastel, sweater crop pastel pink-putih, rok lipit", "skin": "#f7d0b6", "hair": "#7c4a2d", "shirt": "#f9a8d4", "shirt_trim": "#ffffff", "pants": "#f472b6", "pants_trim": "#fbcfe8", "shoe": "#ffffff", "sole": "#f9a8d4", "hair_style": "long_wavy", "accessory": "flower_clip", "stripe_type": "pastel_collar", "vol_m3": 0.13562, "vol_cm3": 135620.0};
+
+    const CAPABILITY_MANIFEST = {
+      characterId: CFG.id,
+      productionRole: 'MOTION_CAPABLE_CHARACTER',
+      bodyPlan: 'sculpted_block_roblox_character_with_iconic_outfit',
+      rigMode: 'HYBRID_RIG',
+      supportedActions: ['idle', 'walk', 'run', 'jump', 'fall', 'land', 'dodge_left', 'dodge_right', 'recover'],
+      supportedExpressions: ['cool_smile', 'happy', 'focused', 'surprised', 'panicked'],
+      notApplicableActions: { crawl: 'stylized bipedal character rig' },
+      unsupportedActions: {},
+      rootMotionPolicy: 'IN_PLACE',
+      contactMode: 'grounded',
+      worldUnitDefinition: '1 world unit = 1.0 meter (100 cm; 1 stud ≈ 0.28m)',
+      physicalScale: '1.50m nominal height (150 cm; ~5.35 studs)',
+      scaleEvidence: 'TURNAROUND_PROPORTION_AND_CALCULUS_SLICE_1CM',
+      calculusVolumeM3: CFG.vol_m3,
+      calculusVolumeCm3: CFG.vol_cm3,
+      motionAdapterVersion: '1.2.0',
+      rigHierarchyRule: 'PELVIS_UNIFIED_HUB_CHARROOT_JUMP_ISOLATION'
+    };
+
+    const container = document.getElementById('canvas-wrap');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x101726);
+    scene.fog = new THREE.FogExp2(0x101726, 0.018);
+
+    const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.05, 120);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+
+    scene.add(new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 0.82));
+
+    const keyLight = new THREE.DirectionalLight(0xfffbeb, 2.15);
+    keyLight.position.set(3.2, 5.6, 4.0);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.near = 0.5;
+    keyLight.shadow.camera.far = 20;
+    const frustum = 2.4;
+    keyLight.shadow.camera.left = -frustum; keyLight.shadow.camera.right = frustum;
+    keyLight.shadow.camera.top = frustum; keyLight.shadow.camera.bottom = -frustum;
+    keyLight.shadow.bias = -0.0004;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.88);
+    rimLight.position.set(-3.0, 2.7, -3.4);
+    scene.add(rimLight);
+
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(24, 24),
+      new THREE.MeshStandardMaterial({ color: 0x1c2536, roughness: 0.84, metalness: 0.05 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    const grid = new THREE.GridHelper(24, 24, 0x3b4963, 0x243045);
+    grid.position.y = 0.002;
+    scene.add(grid);
+
+    const surfaceProvider = {
+      ready: true,
+      sampleSurface(x, z) {
+        return { point: new THREE.Vector3(x, 0, z), normal: new THREE.Vector3(0, 1, 0), walkable: true };
+      },
+      getWalkableBounds() {
+        return { minX: -12, maxX: 12, minZ: -12, maxZ: 12 };
+      }
+    };
+
+    function makeRoughnessMap() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#808080';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 3600; i++) {
+        const x = Math.random() * 256;
+        const y = Math.random() * 256;
+        const v = 104 + Math.floor(Math.random() * 48);
+        ctx.fillStyle = `rgb(${v},${v},${v})`;
+        ctx.fillRect(x, y, 2, 2);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(4, 4);
+      return tex;
+    }
+
+    function makeOutfitTexture(baseHex, trimHex, pattern) {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = baseHex;
+      ctx.fillRect(0, 0, 256, 256);
+
+      if (pattern === 'plaid') {
+        ctx.fillStyle = trimHex;
+        for (let i = 0; i < 256; i += 48) {
+          ctx.fillRect(i, 0, 14, 256);
+          ctx.fillRect(0, i, 256, 14);
+        }
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        for (let i = 24; i < 256; i += 48) {
+          ctx.fillRect(i, 0, 4, 256);
+          ctx.fillRect(0, i, 256, 4);
+        }
+      } else if (pattern === 'sage_stripes') {
+        ctx.fillStyle = trimHex;
+        for (let y = 0; y < 256; y += 28) {
+          ctx.fillRect(0, y, 256, 12);
+        }
+      } else if (pattern === 'neon_stripe') {
+        ctx.fillStyle = trimHex;
+        ctx.fillRect(28, 0, 12, 256);
+        ctx.fillRect(216, 0, 12, 256);
+      } else if (pattern === 'knit_sweater') {
+        ctx.fillStyle = 'rgba(255,255,255,0.16)';
+        for (let y = 0; y < 256; y += 20) {
+          ctx.fillRect(0, y, 256, 5);
+        }
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const roughMap = makeRoughnessMap();
+    const shirtMap = makeOutfitTexture(CFG.shirt, CFG.shirt_trim, CFG.stripe_type);
+
+    const skinMat = new THREE.MeshPhysicalMaterial({ color: CFG.skin, roughness: 0.44, metalness: 0.02, clearcoat: 0.22 });
+    const hairMat = new THREE.MeshStandardMaterial({ color: CFG.hair, roughnessMap: roughMap, roughness: 0.56, metalness: 0.05 });
+    const shirtMat = new THREE.MeshStandardMaterial({ map: shirtMap, roughnessMap: roughMap, roughness: 0.68, metalness: 0.04 });
+    const shirtTrimMat = new THREE.MeshStandardMaterial({ color: CFG.shirt_trim, roughnessMap: roughMap, roughness: 0.62, metalness: 0.06 });
+    const pantsMat = new THREE.MeshStandardMaterial({ color: CFG.pants, roughnessMap: roughMap, roughness: 0.72, metalness: 0.03 });
+    const pantsTrimMat = new THREE.MeshStandardMaterial({ color: CFG.pants_trim, roughness: 0.66, metalness: 0.04 });
+    const shoeMat = new THREE.MeshStandardMaterial({ color: CFG.shoe, roughnessMap: roughMap, roughness: 0.74, metalness: 0.04 });
+    const soleMat = new THREE.MeshStandardMaterial({ color: CFG.sole, roughness: 0.78, metalness: 0.03 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.28, metalness: 0.65 });
+    const iceMat = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, roughness: 0.15, metalness: 0.2, clearcoat: 0.9 });
+
+    const eyeWhiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.16 });
+    const pupilMat = new THREE.MeshStandardMaterial({ color: CFG.accessory === 'red_eyes' ? 0xdc2626 : 0x090d16, roughness: 0.15 });
+    const mouthLineMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.35 });
+    const mouthOpenMat = new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.45 });
+
+    function beveledBox(w, h, d, bevel = 0.018, segs = 3, mat) {
+      const iw = Math.max(0.02, w - bevel * 2);
+      const ih = Math.max(0.02, h - bevel * 2);
+      const shape = new THREE.Shape();
+      shape.moveTo(-iw * 0.5, -ih * 0.5);
+      shape.lineTo(iw * 0.5, -ih * 0.5);
+      shape.lineTo(iw * 0.5, ih * 0.5);
+      shape.lineTo(-iw * 0.5, ih * 0.5);
+      shape.closePath();
+
+      const depth = Math.max(0.02, d - bevel * 2);
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth,
+        bevelEnabled: true,
+        bevelThickness: bevel,
+        bevelSize: bevel,
+        bevelSegments: segs
+      });
+      geo.center();
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      return mesh;
+    }
+
+    const charRoot = new THREE.Group();
+    scene.add(charRoot);
+
+    const pelvis = new THREE.Group();
+    pelvis.position.set(0, 0.56, 0);
+    charRoot.add(pelvis);
+
+    const torsoGroup = new THREE.Group();
+    torsoGroup.position.set(0, 0.02, 0);
+    pelvis.add(torsoGroup);
+
+    const mainTorso = beveledBox(0.45, 0.52, 0.22, 0.02, 3, shirtMat);
+    mainTorso.position.y = 0.26;
+    torsoGroup.add(mainTorso);
+
+    const hemTrim = beveledBox(0.456, 0.036, 0.226, 0.006, 2, shirtTrimMat);
+    hemTrim.position.y = 0.02;
+    torsoGroup.add(hemTrim);
+
+    // Detail Pakaian Khas
+    if (CFG.stripe_type === 'jacket_zip' || CFG.stripe_type === 'y2k_zip') {
+      const innerTee = beveledBox(0.14, 0.48, 0.015, 0.004, 2, shirtTrimMat);
+      innerTee.position.set(0, 0.26, 0.112);
+      torsoGroup.add(innerTee);
+    } else if (CFG.stripe_type === 'roblox_r') {
+      const rBadge = beveledBox(0.11, 0.11, 0.016, 0.004, 2, shirtTrimMat);
+      rBadge.position.set(-0.08, 0.34, 0.112);
+      rBadge.rotation.z = -0.25;
+      torsoGroup.add(rBadge);
+    } else if (CFG.stripe_type === 'royal_corset') {
+      const sash = beveledBox(0.46, 0.055, 0.23, 0.008, 2, shirtTrimMat);
+      sash.position.set(0, 0.12, 0);
+      torsoGroup.add(sash);
+    } else if (CFG.stripe_type === 'kawaii_heart') {
+      const heart = beveledBox(0.11, 0.09, 0.016, 0.008, 2, shirtTrimMat);
+      heart.position.set(0, 0.30, 0.112);
+      torsoGroup.add(heart);
+    } else if (CFG.accessory === 'overalls_straps') {
+      [-0.12, 0.12].forEach(sx => {
+        const strap = beveledBox(0.055, 0.50, 0.232, 0.006, 2, pantsMat);
+        strap.position.set(sx, 0.26, 0);
+        torsoGroup.add(strap);
+        const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.015, 12), goldMat);
+        btn.rotation.x = Math.PI / 2;
+        btn.position.set(sx, 0.34, 0.118);
+        torsoGroup.add(btn);
+      });
+      const bib = beveledBox(0.30, 0.24, 0.02, 0.006, 2, pantsMat);
+      bib.position.set(0, 0.16, 0.112);
+      torsoGroup.add(bib);
+    }
+
+    const headPivot = new THREE.Group();
+    headPivot.position.set(0, 0.56, 0.01);
+    torsoGroup.add(headPivot);
+
+    const headBlock = beveledBox(0.32, 0.30, 0.28, 0.026, 3, skinMat);
+    headBlock.position.y = 0.15;
+    headPivot.add(headBlock);
+
+    // Gaya Rambut & Penutup Kepala Ikonik
+    const hs = CFG.hair_style;
+    if (hs === 'cap_boy') {
+      const capDome = beveledBox(0.335, 0.11, 0.295, 0.024, 3, shirtMat);
+      capDome.position.set(0, 0.275, 0);
+      headPivot.add(capDome);
+      const visor = beveledBox(0.26, 0.022, 0.14, 0.006, 2, shirtTrimMat);
+      visor.position.set(0, 0.235, 0.18);
+      headPivot.add(visor);
+    } else if (hs === 'back_cap') {
+      const capDome = beveledBox(0.335, 0.11, 0.295, 0.024, 3, shirtMat);
+      capDome.position.set(0, 0.275, 0);
+      headPivot.add(capDome);
+      const backVisor = beveledBox(0.24, 0.022, 0.13, 0.006, 2, shirtTrimMat);
+      backVisor.position.set(0, 0.235, -0.18);
+      headPivot.add(backVisor);
+    } else if (hs === 'visor_cap') {
+      const visorBand = beveledBox(0.34, 0.075, 0.30, 0.016, 2, hairMat);
+      visorBand.position.set(0, 0.265, 0);
+      headPivot.add(visorBand);
+      const brim = beveledBox(0.28, 0.02, 0.14, 0.006, 2, shirtTrimMat);
+      brim.position.set(0, 0.235, 0.18);
+      headPivot.add(brim);
+    } else if (hs === 'hardhat') {
+      const helmet = beveledBox(0.36, 0.13, 0.33, 0.032, 3, hairMat);
+      helmet.position.set(0, 0.285, 0.01);
+      headPivot.add(helmet);
+      const brim = beveledBox(0.38, 0.022, 0.38, 0.008, 2, hairMat);
+      brim.position.set(0, 0.23, 0.02);
+      headPivot.add(brim);
+    } else if (hs === 'bacon') {
+      const crown = beveledBox(0.345, 0.105, 0.30, 0.022, 3, hairMat);
+      crown.position.set(0, 0.275, -0.005);
+      headPivot.add(crown);
+      [-0.11, -0.04, 0.04, 0.11].forEach((bx, idx) => {
+        const strip = beveledBox(0.068, 0.055, 0.27, 0.012, 2, hairMat);
+        strip.position.set(bx, 0.33 + (idx % 2) * 0.014, 0.01);
+        strip.rotation.z = (idx - 1.5) * 0.12;
+        headPivot.add(strip);
+      });
+    } else if (hs === 'spiky_boy') {
+      const crown = beveledBox(0.34, 0.10, 0.295, 0.02, 3, hairMat);
+      crown.position.set(0, 0.275, 0);
+      headPivot.add(crown);
+      [-0.08, 0, 0.08].forEach(sx => {
+        const spike = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.13, 4), hairMat);
+        spike.position.set(sx, 0.35, 0.02);
+        spike.rotation.x = 0.25;
+        headPivot.add(spike);
+      });
+    } else if (hs === 'acorn_bob' || hs === 'bob_bangs' || hs === 'beret_bob') {
+      const crown = beveledBox(0.348, 0.11, 0.305, 0.024, 3, hairMat);
+      crown.position.set(0, 0.275, -0.005);
+      headPivot.add(crown);
+      [-0.172, 0.172].forEach(sx => {
+        const sideHair = beveledBox(0.048, 0.25, 0.27, 0.014, 2, hairMat);
+        sideHair.position.set(sx, 0.17, -0.01);
+        headPivot.add(sideHair);
+      });
+      const backHair = beveledBox(0.345, 0.26, 0.065, 0.016, 2, hairMat);
+      backHair.position.set(0, 0.17, -0.132);
+      headPivot.add(backHair);
+      if (hs === 'beret_bob') {
+        const beret = beveledBox(0.32, 0.055, 0.30, 0.022, 3, soleMat);
+        beret.position.set(0.03, 0.335, 0);
+        beret.rotation.z = -0.14;
+        headPivot.add(beret);
+      }
+    } else if (hs === 'long_wavy' || hs === 'long_princess') {
+      const crown = beveledBox(0.348, 0.11, 0.305, 0.024, 3, hairMat);
+      crown.position.set(0, 0.275, -0.005);
+      headPivot.add(crown);
+      [-0.174, 0.174].forEach(sx => {
+        const lock = beveledBox(0.052, 0.38, 0.24, 0.014, 2, hairMat);
+        lock.position.set(sx, 0.10, -0.02);
+        headPivot.add(lock);
+      });
+      const backLong = beveledBox(0.35, 0.42, 0.075, 0.018, 2, hairMat);
+      backLong.position.set(0, 0.08, -0.135);
+      headPivot.add(backLong);
+    } else if (hs === 'pigtails') {
+      const crown = beveledBox(0.345, 0.105, 0.30, 0.024, 3, hairMat);
+      crown.position.set(0, 0.275, 0);
+      headPivot.add(crown);
+      [-0.21, 0.21].forEach(px => {
+        const tail = beveledBox(0.085, 0.32, 0.095, 0.018, 2, hairMat);
+        tail.position.set(px, 0.14, -0.04);
+        tail.rotation.z = px < 0 ? 0.18 : -0.18;
+        headPivot.add(tail);
+      });
+    }
+
+    // Aksesori Kepala Tambahan
+    const shadesPivot = new THREE.Group();
+    shadesPivot.position.set(0, 0.175, 0.145);
+    headPivot.add(shadesPivot);
+
+    if (CFG.accessory === 'pink_shades') {
+      const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xf472b6, roughness: 0.1, transparent: true, opacity: 0.82 });
+      const visorLens = beveledBox(0.27, 0.062, 0.02, 0.008, 2, glassMat);
+      visorLens.position.set(0, 0, 0.008);
+      shadesPivot.add(visorLens);
+    } else if (CFG.accessory === 'tiara') {
+      const tiaraBase = beveledBox(0.22, 0.045, 0.03, 0.006, 2, goldMat);
+      tiaraBase.position.set(0, 0.34, 0.09);
+      headPivot.add(tiaraBase);
+      const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.026, 0), iceMat);
+      gem.position.set(0, 0.365, 0.105);
+      headPivot.add(gem);
+    } else if (CFG.accessory === 'cat_ears') {
+      [-0.10, 0.10].forEach(ex => {
+        const ear = new THREE.Mesh(new THREE.ConeGeometry(0.048, 0.095, 3), shirtTrimMat);
+        ear.position.set(ex, 0.355, 0.02);
+        headPivot.add(ear);
+      });
+    } else if (CFG.accessory === 'ice_horns') {
+      [-0.14, 0.14].forEach(hx => {
+        const horn = new THREE.Mesh(new THREE.ConeGeometry(0.042, 0.16, 5), iceMat);
+        horn.position.set(hx, 0.36, 0.01);
+        horn.rotation.z = hx < 0 ? 0.38 : -0.38;
+        headPivot.add(horn);
+      });
+    } else if (CFG.accessory === 'headphones') {
+      [-0.178, 0.178].forEach(hx => {
+        const cup = beveledBox(0.042, 0.11, 0.11, 0.014, 2, shirtMat);
+        cup.position.set(hx, 0.16, 0);
+        headPivot.add(cup);
+      });
+    } else if (CFG.accessory === 'flower_clip') {
+      const clip = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 12), goldMat);
+      clip.position.set(0.13, 0.25, 0.13);
+      headPivot.add(clip);
+    }
+
+    // Rig Wajah
+    const faceGroup = new THREE.Group();
+    faceGroup.position.set(0, 0.15, 0.142);
+    headPivot.add(faceGroup);
+
+    function buildEye(side) {
+      const g = new THREE.Group();
+      g.position.set(side * 0.068, 0.025, 0);
+      const white = new THREE.Mesh(new THREE.CircleGeometry(0.028, 18), eyeWhiteMat);
+      g.add(white);
+      const pupil = new THREE.Mesh(new THREE.CircleGeometry(0.014, 14), pupilMat);
+      pupil.position.z = 0.002;
+      g.add(pupil);
+      return { group: g, pupil };
+    }
+
+    const leftEye = buildEye(-1);
+    const rightEye = buildEye(1);
+    faceGroup.add(leftEye.group, rightEye.group);
+
+    const mouthGroup = new THREE.Group();
+    mouthGroup.position.set(0, -0.055, 0.002);
+    faceGroup.add(mouthGroup);
+
+    const smileArc = new THREE.Mesh(
+      new THREE.TorusGeometry(0.048, 0.0075, 10, 20, Math.PI),
+      mouthLineMat
+    );
+    smileArc.rotation.z = Math.PI;
+    smileArc.position.set(0, 0.015, 0.002);
+    mouthGroup.add(smileArc);
+
+    const openMouth = new THREE.Mesh(new THREE.CircleGeometry(0.03, 18), mouthOpenMat);
+    openMouth.scale.set(1.1, 0.95, 1);
+    openMouth.visible = false;
+    mouthGroup.add(openMouth);
+
+    function buildArm(side) {
+      const pivot = new THREE.Group();
+      pivot.position.set(side * 0.29, 0.46, 0);
+
+      const upperArmMat = (CFG.id === 'roblox_boy_guest_666') ? shirtTrimMat : shirtMat;
+      const upperSleeve = beveledBox(0.125, 0.21, 0.125, 0.014, 2, upperArmMat);
+      upperSleeve.position.y = -0.105;
+      pivot.add(upperSleeve);
+
+      const elbow = new THREE.Group();
+      elbow.position.y = -0.21;
+      pivot.add(elbow);
+
+      const lowerArmMat = (CFG.gender === 'Cewek' && hs !== 'kawaii_heart') ? skinMat : upperArmMat;
+      const lowerSleeve = beveledBox(0.118, 0.14, 0.118, 0.014, 2, lowerArmMat);
+      lowerSleeve.position.y = -0.07;
+      elbow.add(lowerSleeve);
+
+      const cuff = beveledBox(0.124, 0.028, 0.124, 0.005, 2, shirtTrimMat);
+      cuff.position.y = -0.145;
+      elbow.add(cuff);
+
+      const palm = beveledBox(0.105, 0.095, 0.105, 0.012, 2, skinMat);
+      palm.position.y = -0.205;
+      elbow.add(palm);
+
+      return { pivot, elbow };
+    }
+
+    const leftArm = buildArm(-1);
+    const rightArm = buildArm(1);
+    torsoGroup.add(leftArm.pivot, rightArm.pivot);
+
+    function buildLeg(side) {
+      const pivot = new THREE.Group();
+      pivot.position.set(side * 0.115, 0, 0);
+
+      const thigh = beveledBox(0.155, 0.24, 0.16, 0.015, 2, pantsMat);
+      thigh.position.y = -0.12;
+      pivot.add(thigh);
+
+      const knee = new THREE.Group();
+      knee.position.y = -0.24;
+      pivot.add(knee);
+
+      const shinMat = (CFG.id === 'roblox_girl_brookhaven_preppy') ? skinMat : pantsMat;
+      const shin = beveledBox(0.145, 0.22, 0.15, 0.015, 2, shinMat);
+      shin.position.y = -0.11;
+      knee.add(shin);
+
+      const ankleTrim = beveledBox(0.152, 0.028, 0.158, 0.005, 2, pantsTrimMat);
+      ankleTrim.position.y = -0.225;
+      knee.add(ankleTrim);
+
+      const shoeUpper = beveledBox(0.165, 0.075, 0.24, 0.018, 3, shoeMat);
+      shoeUpper.position.set(0, -0.272, 0.045);
+      knee.add(shoeUpper);
+
+      const shoeSole = new THREE.Mesh(new THREE.BoxGeometry(0.172, 0.022, 0.25), soleMat);
+      shoeSole.position.set(0, -0.309, 0.045);
+      shoeSole.castShadow = true;
+      shoeSole.receiveShadow = true;
+      knee.add(shoeSole);
+
+      return { pivot, knee };
+    }
+
+    const leftLeg = buildLeg(-1);
+    const rightLeg = buildLeg(1);
+    pelvis.add(leftLeg.pivot, rightLeg.pivot);
+
+    let currentAction = 'idle';
+    let currentExpr = 'cool_smile';
+    let actionTime = 0;
+    let clockTime = 0;
+
+    function applyExpression(expr, t) {
+      const blink = Math.sin(t * 2.5) > 0.985 ? 0.12 : 1.0;
+      shadesPivot.position.set(0, 0.175, 0.145);
+      shadesPivot.rotation.set(0, 0, 0);
+
+      leftEye.group.scale.set(1, blink, 1);
+      rightEye.group.scale.set(1, blink, 1);
+      leftEye.pupil.position.set(0, 0, 0.002);
+      rightEye.pupil.position.set(0, 0, 0.002);
+
+      smileArc.visible = true;
+      openMouth.visible = false;
+      smileArc.rotation.z = Math.PI;
+      smileArc.scale.set(1, 1, 1);
+
+      if (expr === 'happy') {
+        smileArc.scale.set(1.2, 1.2, 1);
+      } else if (expr === 'focused') {
+        smileArc.scale.set(0.7, 0.45, 1);
+      } else if (expr === 'surprised') {
+        shadesPivot.position.set(0, 0.215, 0.145);
+        shadesPivot.rotation.x = -0.35;
+        leftEye.group.scale.set(1.25, 1.25, 1);
+        rightEye.group.scale.set(1.25, 1.25, 1);
+        smileArc.visible = false;
+        openMouth.visible = true;
+        openMouth.scale.set(0.75, 1.25, 1);
+      } else if (expr === 'panicked') {
+        const jx = Math.sin(t * 28) * 0.007;
+        shadesPivot.position.set(0, 0.215, 0.145);
+        shadesPivot.rotation.x = -0.35;
+        leftEye.group.scale.set(1.28, 1.28, 1);
+        rightEye.group.scale.set(1.28, 1.28, 1);
+        leftEye.pupil.position.x = jx;
+        rightEye.pupil.position.x = -jx;
+        smileArc.visible = false;
+        openMouth.visible = true;
+        openMouth.scale.set(1.05, 1.35, 1);
+      }
+    }
+
+    function evaluatePose(act, actT, absT) {
+      charRoot.position.set(0, 0, 0);
+      pelvis.position.set(0, 0.56, 0);
+      pelvis.rotation.set(0, 0, 0);
+      torsoGroup.rotation.set(0, 0, 0);
+      headPivot.rotation.set(0, 0, 0);
+
+      leftArm.pivot.rotation.set(0, 0, 0.12);
+      leftArm.elbow.rotation.set(-0.2, 0, 0);
+      rightArm.pivot.rotation.set(0, 0, -0.12);
+      rightArm.elbow.rotation.set(-0.2, 0, 0);
+
+      leftLeg.pivot.rotation.set(0, 0, 0);
+      leftLeg.knee.rotation.set(0, 0, 0);
+      rightLeg.pivot.rotation.set(0, 0, 0);
+      rightLeg.knee.rotation.set(0, 0, 0);
+      leftLeg.pivot.scale.set(1, 1, 1);
+      rightLeg.pivot.scale.set(1, 1, 1);
+
+      if (act === 'idle') {
+        const b = Math.sin(absT * 2.0);
+        pelvis.position.y = 0.56 + b * 0.006;
+        const legScale = pelvis.position.y / 0.56;
+        leftLeg.pivot.scale.y = legScale;
+        rightLeg.pivot.scale.y = legScale;
+        torsoGroup.rotation.x = b * 0.018;
+        headPivot.rotation.y = Math.sin(absT * 1.1) * 0.1;
+        leftArm.pivot.rotation.z = 0.12 + b * 0.02;
+        rightArm.pivot.rotation.z = -0.12 - b * 0.02;
+      } else if (act === 'walk' || act === 'run') {
+        const isRun = act === 'run';
+        const spd = isRun ? 10.2 : 5.4;
+        const sw = isRun ? 0.74 : 0.44;
+        const ph = absT * spd;
+        const s = Math.sin(ph);
+        const c = Math.cos(ph);
+        charRoot.position.y = 0;
+
+        pelvis.position.y = (isRun ? 0.545 : 0.552) + Math.abs(c) * (isRun ? 0.015 : 0.008);
+        pelvis.rotation.y = s * 0.08;
+        torsoGroup.rotation.y = -s * 0.08;
+        torsoGroup.rotation.x = isRun ? 0.14 : 0.04;
+
+        leftLeg.pivot.rotation.x = s * sw;
+        leftLeg.knee.rotation.x = Math.max(0, -c) * (isRun ? 0.95 : 0.58);
+        rightLeg.pivot.rotation.x = -s * sw;
+        rightLeg.knee.rotation.x = Math.max(0, c) * (isRun ? 0.95 : 0.58);
+
+        leftArm.pivot.rotation.x = -s * sw * 0.85;
+        leftArm.elbow.rotation.x = isRun ? -0.58 : -0.22;
+        rightArm.pivot.rotation.x = s * sw * 0.85;
+        rightArm.elbow.rotation.x = isRun ? -0.58 : -0.22;
+      } else if (act === 'jump') {
+        // Kontrak 3 v1.2.0: Hierarki pelvis-terikat & isolasi jump vertical root pada charRoot.position.y
+        const dur = 1.0;
+        const p = Math.min(actT / dur, 1.0);
+        if (p < 0.2) {
+          // Fase 1: Anticipation (jongkok tolakan)
+          const k = Math.sin((p / 0.2) * Math.PI);
+          charRoot.position.y = 0;
+          pelvis.position.y = 0.56 - k * 0.055;
+          torsoGroup.rotation.x = k * 0.12;
+          leftLeg.pivot.rotation.x = -k * 0.24;
+          rightLeg.pivot.rotation.x = -k * 0.24;
+          leftLeg.knee.rotation.x = k * 0.48;
+          rightLeg.knee.rotation.x = k * 0.48;
+        } else if (p < 0.82) {
+          // Fase 2: Airborne (seluruh karakter terangkat via charRoot.position.y, kaki tetap menyatu di pelvis)
+          const k = (p - 0.2) / 0.62;
+          const airArc = Math.sin(k * Math.PI);
+          charRoot.position.y = airArc * 0.54;
+          pelvis.position.y = 0.56;
+          torsoGroup.rotation.x = -0.06 + airArc * 0.08;
+          leftArm.pivot.rotation.z = 0.12 + airArc * 0.55;
+          rightArm.pivot.rotation.z = -0.12 - airArc * 0.55;
+          leftArm.pivot.rotation.x = -airArc * 0.28;
+          rightArm.pivot.rotation.x = airArc * 0.22;
+          leftLeg.pivot.rotation.x = -0.34 * airArc;
+          leftLeg.knee.rotation.x = 0.42 * airArc;
+          rightLeg.pivot.rotation.x = 0.24 * airArc;
+          rightLeg.knee.rotation.x = 0.28 * airArc;
+        } else {
+          // Fase 3: Landing & Recovery (pendaratan & redaman lutut)
+          const k = Math.sin(((p - 0.82) / 0.18) * Math.PI);
+          charRoot.position.y = 0;
+          pelvis.position.y = 0.56 - k * 0.048;
+          torsoGroup.rotation.x = k * 0.10;
+          leftLeg.pivot.rotation.x = -k * 0.20;
+          rightLeg.pivot.rotation.x = -k * 0.20;
+          leftLeg.knee.rotation.x = k * 0.40;
+          rightLeg.knee.rotation.x = k * 0.40;
+        }
+        if (actT >= dur) {
+          currentAction = 'idle';
+          actionTime = 0;
+          syncButtons();
+        }
+      } else if (act === 'dodge_left' || act === 'dodge_right') {
+        const dur = 0.65;
+        const dir = act === 'dodge_left' ? -1 : 1;
+        const p = Math.min(actT / dur, 1.0);
+        const w = Math.sin(p * Math.PI);
+        charRoot.position.x = dir * w * 0.35;
+        torsoGroup.rotation.z = -dir * w * 0.22;
+        leftLeg.pivot.rotation.z = dir * w * 0.14;
+        rightLeg.pivot.rotation.z = dir * w * 0.14;
+        if (actT >= dur) {
+          currentAction = 'idle';
+          actionTime = 0;
+          syncButtons();
+        }
+      } else if (act === 'fall') {
+        const w = Math.sin(absT * 6.0) * 0.04;
+        charRoot.position.y = 0.32 + Math.sin(absT * 3.0) * 0.04;
+        pelvis.position.y = 0.56;
+        torsoGroup.rotation.x = -0.10;
+        leftArm.pivot.rotation.z = 0.78 + w;
+        rightArm.pivot.rotation.z = -0.78 - w;
+        leftLeg.pivot.rotation.x = -0.28 + w;
+        leftLeg.knee.rotation.x = 0.38;
+        rightLeg.pivot.rotation.x = 0.22 - w;
+        rightLeg.knee.rotation.x = 0.30;
+      } else if (act === 'land') {
+        const dur = 0.35;
+        const p = Math.min(actT / dur, 1.0);
+        const k = Math.sin(p * Math.PI);
+        charRoot.position.y = 0;
+        pelvis.position.y = 0.56 - k * 0.06;
+        torsoGroup.rotation.x = k * 0.14;
+        leftLeg.pivot.rotation.x = -k * 0.24;
+        rightLeg.pivot.rotation.x = -k * 0.24;
+        leftLeg.knee.rotation.x = k * 0.48;
+        rightLeg.knee.rotation.x = k * 0.48;
+        if (actT >= dur) {
+          currentAction = 'idle';
+          actionTime = 0;
+          syncButtons();
+        }
+      } else if (act === 'recover') {
+        const dur = 0.45;
+        const p = Math.min(actT / dur, 1.0);
+        const ease = 1.0 - Math.pow(1.0 - p, 2);
+        charRoot.position.y = 0;
+        pelvis.position.y = 0.56 - (1.0 - ease) * 0.03;
+        torsoGroup.rotation.x = (1.0 - ease) * 0.08;
+        if (actT >= dur) {
+          currentAction = 'idle';
+          actionTime = 0;
+          syncButtons();
+        }
+      }
+      applyExpression(currentExpr, absT);
+      document.getElementById('status-bar').textContent =
+        `Action: ${currentAction.toUpperCase()} | Expr: ${currentExpr.toUpperCase()} | Root Y = ${charRoot.position.y.toFixed(3)}m`;
+    }
+
+    function syncButtons() {
+      document.querySelectorAll('[data-action]').forEach(b => b.classList.toggle('active', b.dataset.action === currentAction));
+      document.querySelectorAll('[data-expr]').forEach(b => b.classList.toggle('active', b.dataset.expr === currentExpr));
+    }
+
+    function setCameraView(view) {
+      if (view === 'front') {
+        camera.position.set(0, 0.85, 2.75);
+        controls.target.set(0, 0.78, 0);
+      } else if (view === 'side') {
+        camera.position.set(2.75, 0.85, 0);
+        controls.target.set(0, 0.78, 0);
+      } else if (view === 'back') {
+        camera.position.set(0, 0.85, -2.85);
+        controls.target.set(0, 0.78, -0.02);
+      } else if (view === 'face') {
+        camera.position.set(0.28, 1.35, 0.92);
+        controls.target.set(0, 1.31, 0.12);
+      } else if (view === 'contact') {
+        camera.position.set(0.62, 0.22, 0.92);
+        controls.target.set(0, 0.08, 0.05);
+      } else {
+        camera.position.set(1.72, 1.12, 2.38);
+        controls.target.set(0, 0.78, 0);
+      }
+      controls.update();
+    }
+
+    document.querySelectorAll('[data-action]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentAction = btn.dataset.action;
+        actionTime = 0;
+        syncButtons();
+      });
+    });
+
+    document.querySelectorAll('[data-expr]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentExpr = btn.dataset.expr;
+        syncButtons();
+        applyExpression(currentExpr, clockTime);
+      });
+    });
+
+    document.querySelectorAll('[data-cam]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-cam]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        setCameraView(btn.dataset.cam);
+      });
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      window.characterController.reset();
+      syncButtons();
+    });
+
+    window.characterController = {
+      manifest: CAPABILITY_MANIFEST,
+      surfaceProvider,
+      setTime(sec) {
+        clockTime = Math.max(0, sec);
+        actionTime = clockTime;
+        evaluatePose(currentAction, actionTime, clockTime);
+      },
+      setExpression(expr) {
+        if (CAPABILITY_MANIFEST.supportedExpressions.includes(expr)) {
+          currentExpr = expr;
+          syncButtons();
+          applyExpression(currentExpr, clockTime);
+        }
+      },
+      reset() {
+        currentAction = 'idle';
+        currentExpr = 'cool_smile';
+        actionTime = 0;
+        clockTime = 0;
+        evaluatePose('idle', 0, 0);
+      },
+      dispose() {
+        scene.traverse(obj => {
+          if (obj.geometry) obj.geometry.dispose();
+          if (obj.material) {
+            if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+            else obj.material.dispose();
+          }
+        });
+      }
+    };
+
+    setCameraView('threeQuarter');
+    evaluatePose('idle', 0, 0);
+
+    let last = performance.now();
+    function loop(now) {
+      requestAnimationFrame(loop);
+      const dt = Math.min((now - last) * 0.001, 0.05);
+      last = now;
+      clockTime += dt;
+      actionTime += dt;
+      evaluatePose(currentAction, actionTime, clockTime);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(loop);
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

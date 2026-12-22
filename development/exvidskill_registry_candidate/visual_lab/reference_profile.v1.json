@@ -1,0 +1,17 @@
+{
+  "recordType": "EXVID_VISUAL_LAB_REFERENCE_PROFILE",
+  "recordSchemaVersion": 1,
+  "characterId": "exvid_peo05f4_obby_adventurer_dev",
+  "assetRevision": "visual-reference-1",
+  "bodyPlan": "synthetic_actor",
+  "rigMode": "PROCEDURAL_RIG",
+  "rigSourceRef": "../fixtures/rigs/facial_reference_alpha.json",
+  "geometryAssetRef": "reference_character.svg",
+  "geometryAssetSha256": "73cb7f5ac1b3bbf3cfed9c0d8ef97218cdb73621e6b1870010e81e3e5fd70e50",
+  "readOnlyKnowledgeReference": "faceexpretion/14_boy_obby_adventurer_6contract_v3.html",
+  "readOnlyKnowledgeSha256": "48a6a255f3771a1535159e788ab07d05d2f5c00a10598be8d6be23d38a2b40e1",
+  "profileStatus": "DEVELOPMENT_ONLY",
+  "canonicalCharacterClaim": false,
+  "runtimeConformance": "NOT_PROVIDED",
+  "notes": "One fixed stylized vector avatar for visual calibration. Its geometry stays fixed while local controls are mapped from the existing Python core. Semantic expression and viseme definitions are not stored here."
+}

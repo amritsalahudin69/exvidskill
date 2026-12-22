@@ -1,0 +1,148 @@
+{
+  "recordType": "EXVID_REFERENCE_RIG",
+  "recordSchemaVersion": 1,
+  "rigId": "facial_reference_beta",
+  "bodyPlan": "synthetic_actor",
+  "rigMode": "PROCEDURAL_RIG",
+  "axes": {
+    "forward": "-Z",
+    "up": "+Y"
+  },
+  "units": "project_unit",
+  "origin": "asset-origin",
+  "rotationUnit": "radian",
+  "nodes": {
+    "root": {
+      "parent": null,
+      "localTransform": {
+        "position": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/torso": {
+      "parent": "root",
+      "localTransform": {
+        "position": [0.0, 1.1, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/torso/left_stride": {
+      "parent": "root/torso",
+      "localTransform": {
+        "position": [-0.22, -0.32, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/torso/right_stride": {
+      "parent": "root/torso",
+      "localTransform": {
+        "position": [0.22, -0.32, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/torso/head": {
+      "parent": "root/torso",
+      "localTransform": {
+        "position": [0.0, 0.42, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/torso/head/browLine": {
+      "parent": "root/torso/head",
+      "localTransform": {
+        "position": [0.0, 0.11, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/torso/head/eyeCluster": {
+      "parent": "root/torso/head",
+      "localTransform": {
+        "position": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/torso/head/cheekPair": {
+      "parent": "root/torso/head",
+      "localTransform": {
+        "position": [0.0, -0.05, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/torso/head/lipShape": {
+      "parent": "root/torso/head",
+      "localTransform": {
+        "position": [0.0, -0.12, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/torso/head/upperLids": {
+      "parent": "root/torso/head",
+      "localTransform": {
+        "position": [0.0, 0.03, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    }
+  },
+  "controls": {
+    "beta_left_stride": {
+      "nodePath": "root/torso/left_stride",
+      "channel": "rotation.z",
+      "phaseOffset": 0.0,
+      "gain": 0.85
+    },
+    "beta_right_stride": {
+      "nodePath": "root/torso/right_stride",
+      "channel": "rotation.z",
+      "phaseOffset": 3.141592653589793,
+      "gain": 0.85
+    },
+    "beta_brow_pitch": {
+      "nodePath": "root/torso/head/browLine",
+      "channel": "rotation.y",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    },
+    "beta_eye_aperture": {
+      "nodePath": "root/torso/head/eyeCluster",
+      "channel": "rotation.z",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    },
+    "beta_cheek_roll": {
+      "nodePath": "root/torso/head/cheekPair",
+      "channel": "rotation.y",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    },
+    "beta_lip_curve": {
+      "nodePath": "root/torso/head/lipShape",
+      "channel": "rotation.x",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    },
+    "beta_mouth_height": {
+      "nodePath": "root/torso/head/lipShape",
+      "channel": "rotation.y",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    },
+    "beta_lid_closure": {
+      "nodePath": "root/torso/head/upperLids",
+      "channel": "rotation.z",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    },
+    "beta_eye_horizontal": {
+      "nodePath": "root/torso/head/eyeCluster",
+      "channel": "rotation.x",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    },
+    "beta_eye_vertical": {
+      "nodePath": "root/torso/head/eyeCluster",
+      "channel": "rotation.y",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    }
+  }
+}
