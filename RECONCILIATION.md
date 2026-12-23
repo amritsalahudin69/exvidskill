@@ -1,8 +1,17 @@
-# EXVIDSkill — repository reconciliation candidate
+# EXVIDSkill — release reconciliation record
 
-**Date:** 2026-12-21  
-**Status:** Static validation PASS with warnings; strict validation FAIL; governance decisions pending.  
-**Scope:** Metadata, source navigation, evidence classification, validator regression tests, README. No runtime implementation, adoption promotion, contract rename, or canonical ownership selection.
+**Current state:** v1.0.0 stable package assembled from the accepted PEO-08 baseline. This is a package/repository status, not a claim that every bundled contract is governance-clean or every capability is production-runtime verified.
+
+## PEO-09 stable release
+
+- The PEO-08 candidate ZIP checksum matched the expected baseline before reconciliation.
+- v1.0.0 is the first canonical release version because no earlier release tag/version was found in the repository history.
+- The candidate core and facial references are packaged at the repository root; the native installer deploys those payloads with the two sibling skills.
+- The accepted candidate manifest, original character sources, canonical contract trees, and R2–R4 provenance evidence are retained.
+- The external development backup was created and hash-verified before cleanup. The detailed PEO-09 handoff report is maintained with the release worktree and is not embedded in the portable archive.
+- Runtime-to-native-character interoperability remains **NOT_TESTED**. Five historical/external provenance warnings and unresolved adoption decisions remain.
+
+The remainder of this record documents the earlier repository reconciliation and its open governance questions. Those findings remain active unless independently resolved; packaging a stable release does not waive them.
 
 ## Resolved
 

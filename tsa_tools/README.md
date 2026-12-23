@@ -1,12 +1,13 @@
 # TSA Python tooling
 
-This directory provides deterministic, standard-library Python validators for the `buildcharacter/` and `execution/` contract roots.
+This directory provides deterministic, standard-library Python validators for the `buildcharacter/` and `execution/` contract roots, plus an installer for the sibling skills and their project-local reference payload.
 
 ## Tools
 
 - `contract_validator.py`: discovers nested Markdown contracts; checks recognizable metadata, filename/header versions, empty documents, and explicit Markdown/file references.
 - `duplicate_validator.py`: detects exact SHA-256 duplicate Markdown content.
 - `validate_tsa.py`: integrated runner for the contract and duplicate checks plus required production-root checks.
+- `install_skills.py`: installs and verifies both project-local skills, the Python reference core, and facial reference assets.
 - `common.py`: shared discovery, metadata, hashing, path, and report helpers.
 - `tests/test_tsa_tools.py`: isolated positive and negative fixtures.
 
@@ -21,6 +22,20 @@ python3 tsa_tools/validate_tsa.py
 python3 -m unittest discover -s tsa_tools/tests -p 'test_*.py' -v
 python3 -m compileall -q tsa_tools
 ```
+
+Install both skills and their local reference payload into an existing project:
+
+```bash
+python3 -B tsa_tools/install_skills.py install --project-root /path/to/project
+python3 -B tsa_tools/install_skills.py verify --project-root /path/to/project
+```
+
+The installer places the two skill trees under `.github/skills/`, and the
+`exvidskill_registry_candidate/` and `faceexpretion/` payloads at the target
+project root. An identical complete install is idempotent. Partial skill
+pairs, redirected paths, or divergent existing payloads are blocked; unrelated
+skills are preserved. The verifier reports byte integrity only and leaves
+native host discovery as `NOT_TESTED`.
 
 A custom repository root can be supplied as the first argument:
 

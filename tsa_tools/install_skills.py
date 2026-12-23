@@ -1,4 +1,4 @@
-"""Install/verify the two EXVIDSkill project-local sibling packages.
+"""Install/verify EXVIDSkill project-local skills and their reference payload.
 
 Copies canonical sources without mutation. No host discovery or runtime claim.
 """
@@ -16,6 +16,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 NAMES = ("buildcharacter", "execution")
+ROOT_PAYLOADS = ("exvidskill_registry_candidate", "faceexpretion")
 
 
 class InstallError(RuntimeError):
@@ -37,9 +38,11 @@ def inventory(root: Path) -> dict:
 def check_sources(source: Path) -> dict:
     source = source.resolve()
     expected = {}
-    for name in NAMES:
+    for name in (*NAMES, *ROOT_PAYLOADS):
         folder = source / name
         expected[name] = inventory(folder)
+        if name not in NAMES:
+            continue
         if "SKILL.md" not in expected[name]:
             raise InstallError(f"Missing entry point: {folder}")
         text = (folder / "SKILL.md").read_text(encoding="utf-8")
@@ -65,6 +68,10 @@ def verify(source: Path, project: Path) -> dict:
         actual = inventory(dest / name)
         if actual != expected[name]:
             raise InstallError(f"Installed package differs from canonical source: {dest / name}")
+    for name in ROOT_PAYLOADS:
+        actual = inventory(project / name)
+        if actual != expected[name]:
+            raise InstallError(f"Installed payload differs from canonical source: {project / name}")
     return {"status": "PASS", "check": "byte_inventory", "native_discovery": "NOT_TESTED",
             "destination": str(dest), "files": expected}
 
@@ -78,22 +85,39 @@ def install(source: Path, project: Path) -> dict:
     dest = project / ".github" / "skills"
     if dest.resolve() != dest:
         raise InstallError(f"Redirected destination: {dest}")
-    present = [name for name in NAMES if (dest / name).exists() or (dest / name).is_symlink()]
-    if present:
-        if set(present) == set(NAMES):
-            return verify(source, project)  # exact pair is idempotent; mismatch blocks
-        raise InstallError(f"Partial installation/conflict: {present}; review both packages before installing")
+    present_skills = [
+        name for name in NAMES
+        if (dest / name).exists() or (dest / name).is_symlink()
+    ]
+    if present_skills:
+        if set(present_skills) == set(NAMES):
+            return verify(source, project)  # complete installation is idempotent
+        raise InstallError(
+            f"Partial skill installation/conflict: {present_skills}; "
+            "review both skills before installing"
+        )
+    for name in ROOT_PAYLOADS:
+        target = project / name
+        if target.exists() or target.is_symlink():
+            if inventory(target) != expected[name]:
+                raise InstallError(f"Existing payload differs from canonical source: {target}")
+
     dest.mkdir(parents=True, exist_ok=True)
     created = []
+    to_create = list(NAMES)
+    to_create.extend(
+        name for name in ROOT_PAYLOADS
+        if not (project / name).exists() and not (project / name).is_symlink()
+    )
     try:
         with tempfile.TemporaryDirectory(prefix=".exvid-stage-", dir=dest) as staged:
             staged = Path(staged)
-            for name in NAMES:
+            for name in to_create:
                 shutil.copytree(source / name, staged / name)
                 if inventory(staged / name) != expected[name]:
                     raise InstallError(f"Staged copy failed verification: {name}")
-            for name in NAMES:
-                target = dest / name
+            for name in to_create:
+                target = dest / name if name in NAMES else project / name
                 if target.exists() or target.is_symlink():
                     raise InstallError(f"Concurrent conflict: {target}")
                 # Create destination exclusively before copying; no replacement.

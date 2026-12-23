@@ -2,7 +2,15 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tsa_tools.install_skills import ROOT, NAMES, InstallError, check_sources, install, verify
+from tsa_tools.install_skills import (
+    ROOT,
+    NAMES,
+    ROOT_PAYLOADS,
+    InstallError,
+    check_sources,
+    install,
+    verify,
+)
 
 
 class InstallSkillsTests(unittest.TestCase):
@@ -14,10 +22,10 @@ class InstallSkillsTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    def test_source_entry_links(self):
-        self.assertEqual(set(check_sources(ROOT)), set(NAMES))
+    def test_source_inventory_and_entry_links(self):
+        self.assertEqual(set(check_sources(ROOT)), set(NAMES + ROOT_PAYLOADS))
 
-    def test_pair_install_and_verify(self):
+    def test_full_payload_install_and_verify(self):
         other = self.dest / "scene-production"
         other.mkdir(parents=True)
         (other / "SKILL.md").write_text("unrelated", encoding="utf-8")
@@ -25,7 +33,22 @@ class InstallSkillsTests(unittest.TestCase):
         self.assertEqual(result, verify(ROOT, self.project))
         self.assertEqual(result["native_discovery"], "NOT_TESTED")
         self.assertEqual((other / "SKILL.md").read_text(encoding="utf-8"), "unrelated")
+        for name in ROOT_PAYLOADS:
+            self.assertTrue((self.project / name).is_dir())
         self.assertEqual(install(ROOT, self.project), result)
+
+    def test_existing_identical_root_payloads_are_preserved(self):
+        import shutil
+
+        for name in ROOT_PAYLOADS:
+            shutil.copytree(ROOT / name, self.project / name)
+        before = {
+            name: check_sources(ROOT)[name]
+            for name in ROOT_PAYLOADS
+        }
+        result = install(ROOT, self.project)
+        self.assertEqual(result["files"], check_sources(ROOT))
+        self.assertEqual(before, {name: result["files"][name] for name in ROOT_PAYLOADS})
 
     def test_installed_cross_domain_validation_matches_source(self):
         from tsa_tools.validate_tsa import validate
@@ -37,6 +60,16 @@ class InstallSkillsTests(unittest.TestCase):
         target = self.dest / "execution"
         target.mkdir(parents=True)
         old = target / "SKILL.md"
+        old.write_text("existing", encoding="utf-8")
+        with self.assertRaises(InstallError):
+            install(ROOT, self.project)
+        self.assertEqual(old.read_text(encoding="utf-8"), "existing")
+        self.assertFalse((self.dest / "buildcharacter").exists())
+
+    def test_conflicting_core_payload_is_not_overwritten(self):
+        target = self.project / ROOT_PAYLOADS[0]
+        target.mkdir()
+        old = target / "keep.txt"
         old.write_text("existing", encoding="utf-8")
         with self.assertRaises(InstallError):
             install(ROOT, self.project)

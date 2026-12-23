@@ -1,0 +1,15 @@
+/.gitattributes -text
+/.gitignore -text
+/CHANGELOG.md -text
+/KNOWN_LIMITATIONS.md -text
+/MIGRATION.md -text
+/README.md -text
+/RECONCILIATION.md -text
+/RELEASE_MANIFEST.json -text
+/buildcharacter/** -text
+/execution/** -text
+/evidence/** -text
+/exvidskill_registry_candidate/** -text
+/faceexpretion/** -text
+/governance/** -text
+/tsa_tools/** -text

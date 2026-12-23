@@ -1,0 +1,148 @@
+{
+  "recordType": "EXVID_REFERENCE_RIG",
+  "recordSchemaVersion": 1,
+  "rigId": "facial_reference_alpha",
+  "bodyPlan": "synthetic_actor",
+  "rigMode": "PROCEDURAL_RIG",
+  "axes": {
+    "forward": "-Z",
+    "up": "+Y"
+  },
+  "units": "project_unit",
+  "origin": "asset-origin",
+  "rotationUnit": "radian",
+  "nodes": {
+    "root": {
+      "parent": null,
+      "localTransform": {
+        "position": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/body": {
+      "parent": "root",
+      "localTransform": {
+        "position": [0.0, 1.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/body/left_drive": {
+      "parent": "root/body",
+      "localTransform": {
+        "position": [-0.2, -0.3, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/body/right_drive": {
+      "parent": "root/body",
+      "localTransform": {
+        "position": [0.2, -0.3, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/body/face": {
+      "parent": "root/body",
+      "localTransform": {
+        "position": [0.0, 0.4, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/body/face/brow": {
+      "parent": "root/body/face",
+      "localTransform": {
+        "position": [0.0, 0.1, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/body/face/eyes": {
+      "parent": "root/body/face",
+      "localTransform": {
+        "position": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/body/face/cheeks": {
+      "parent": "root/body/face",
+      "localTransform": {
+        "position": [0.0, -0.04, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/body/face/mouth": {
+      "parent": "root/body/face",
+      "localTransform": {
+        "position": [0.0, -0.1, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    },
+    "root/body/face/lids": {
+      "parent": "root/body/face",
+      "localTransform": {
+        "position": [0.0, 0.02, 0.0],
+        "rotation": [0.0, 0.0, 0.0]
+      }
+    }
+  },
+  "controls": {
+    "alpha_stride_a": {
+      "nodePath": "root/body/left_drive",
+      "channel": "rotation.x",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    },
+    "alpha_stride_b": {
+      "nodePath": "root/body/right_drive",
+      "channel": "rotation.x",
+      "phaseOffset": 3.141592653589793,
+      "gain": 1.0
+    },
+    "alpha_brow": {
+      "nodePath": "root/body/face/brow",
+      "channel": "rotation.x",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    },
+    "alpha_eye": {
+      "nodePath": "root/body/face/eyes",
+      "channel": "rotation.x",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    },
+    "alpha_cheek": {
+      "nodePath": "root/body/face/cheeks",
+      "channel": "rotation.x",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    },
+    "alpha_smile": {
+      "nodePath": "root/body/face/mouth",
+      "channel": "rotation.y",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    },
+    "alpha_aperture": {
+      "nodePath": "root/body/face/mouth",
+      "channel": "rotation.x",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    },
+    "alpha_lid": {
+      "nodePath": "root/body/face/lids",
+      "channel": "rotation.x",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    },
+    "alpha_gaze_horizontal": {
+      "nodePath": "root/body/face/eyes",
+      "channel": "rotation.y",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    },
+    "alpha_gaze_vertical": {
+      "nodePath": "root/body/face/eyes",
+      "channel": "rotation.z",
+      "phaseOffset": 0.0,
+      "gain": 1.0
+    }
+  }
+}
