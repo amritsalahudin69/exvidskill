@@ -4,7 +4,7 @@
   "repository_path": "C:\\Users\\HWI-ADMIN\\Documents\\amritsalahudin\\hehehe\\exvidskill",
   "created_at": "2026-12-30T06:00:09+00:00",
   "current_session_id": null,
-  "revision": 31,
+  "revision": 42,
   "sessions": [
     {
       "session_id": "exvid-cvr01r1",
@@ -27,6 +27,17 @@
       "closed_at": "2026-12-30T08:03:58+00:00",
       "task_ids": [
         "cvr01r1b-constructive"
+      ]
+    },
+    {
+      "session_id": "exvid-cvr01r1c",
+      "title": "EXVID-CVR-01R.1C constructive anatomy intelligence",
+      "status": "closed",
+      "created_at": "2026-12-30T08:42:59+00:00",
+      "updated_at": "2026-12-30T08:57:59+00:00",
+      "closed_at": "2026-12-30T08:57:59+00:00",
+      "task_ids": [
+        "cvr01r1c-anatomy"
       ]
     }
   ],
@@ -191,6 +202,65 @@
           "revision": 4,
           "status": "done",
           "timestamp": "2026-12-30T08:03:42+00:00",
+          "summary": "Task updated"
+        }
+      ]
+    },
+    {
+      "task_id": "cvr01r1c-anatomy",
+      "project_id": "72edbcfe-3033-4bbd-beb0-a9e822a23d1a",
+      "title": "CVR-01R.1C constructive anatomy intelligence",
+      "goal": "Build an independent 2D procedural head construction and explicit anatomy/coordinate/volume-preparation data from CVR-01R.1 and R1B, without a full character mesh.",
+      "status": "blocked",
+      "responsible_session_id": "exvid-cvr01r1c",
+      "acceptance_criteria": [
+        "Preserve R1/R1B baseline files and source references; produce independent procedural construction images without source image backgrounds.",
+        "Represent anatomy relationships, coordinate transforms, parent-dependent landmark updates, and hair flow numerically.",
+        "Separate OBSERVED, INFERRED, and UNKNOWN; keep depth bounded as labeled hypotheses, never facts.",
+        "Visual review of the standalone reconstruction is the primary evidence; stop before CVR-01R.2."
+      ],
+      "changed_files": [
+        "development/cvr01r/anatomy/build_anatomy.py",
+        "development/cvr01r/anatomy/procedural_anatomy.py",
+        "development/cvr01r/anatomy/render_anatomy.py",
+        "development/cvr01r/anatomy/data/pilot_head_profile.v1.json",
+        "development/cvr01r/anatomy/tests/test_procedural_anatomy.py",
+        "development/cvr01r/anatomy/TSA_EXVID_CVR01R1C_ANATOMY_REPORT.md",
+        "development/cvr01r/anatomy/results/independent_head_reconstruction.png",
+        "development/cvr01r/anatomy/results/reference_comparison.png",
+        "development/cvr01r/anatomy/results/construction_contact_sheet.png"
+      ],
+      "validation_evidence": [
+        "Five focused anatomy tests passed.",
+        "Generator produced 15 components, 32 relationships, six hair profiles, 15 cross-sections, 29 front regions and 28 front landmarks; parent-transform probe passed.",
+        "Two consecutive full generations produced identical artifact manifests; CVR-01, R1, and R1B source trees are unchanged."
+      ],
+      "decisions": [
+        "0b8c956b-d87c-4771-90ec-e187cf42a267"
+      ],
+      "blockers": [
+        "Visual acceptance NOT PASS: source-free reconstruction remains a simplified vector study with substantial likeness/detail gaps. Stop for user visual review; do not begin CVR-01R.2."
+      ],
+      "created_at": "2026-12-30T08:42:59+00:00",
+      "updated_at": "2026-12-30T08:57:50+00:00",
+      "revision": 3,
+      "history": [
+        {
+          "revision": 1,
+          "status": "todo",
+          "timestamp": "2026-12-30T08:42:59+00:00",
+          "summary": "Task created"
+        },
+        {
+          "revision": 2,
+          "status": "in_progress",
+          "timestamp": "2026-12-30T08:45:47+00:00",
+          "summary": "Task updated"
+        },
+        {
+          "revision": 3,
+          "status": "blocked",
+          "timestamp": "2026-12-30T08:57:50+00:00",
           "summary": "Task updated"
         }
       ]
@@ -398,6 +468,73 @@
           "summary": "Decision accepted"
         }
       ]
+    },
+    {
+      "brainstorm_id": "cvr01r1c-anatomy-design",
+      "project_id": "72edbcfe-3033-4bbd-beb0-a9e822a23d1a",
+      "title": "CVR-01R.1C constructive anatomy and independent drawing",
+      "problem": "CVR-01R.1 is manually annotated and still trial-level; CVR-01R.1B provides measured image-space shapes but not anatomical dependency, coordinate reconciliation, hair-flow profiles, or an independent construction drawing.",
+      "goals": [
+        "Translate the bound image evidence into a parameterized 2D anatomy graph and reviewable standalone head construction; make bounded volume hypotheses explicit without creating a full mesh."
+      ],
+      "constraints": [
+        "Preserve R1/R1B artifacts and verify source/manifest bindings before consuming them.",
+        "Never use the original reference as a background or texture in the independent construction output.",
+        "Transform legacy CVR-01 profile positions into R1B coordinates using the documented mixed horizontal-bounds and character-height units; do not copy it untransformed.",
+        "Separate OBSERVED, INFERRED, UNKNOWN; stop before CVR-01R.2, no Blender, no commit/push."
+      ],
+      "known_facts": [
+        "R1 perception contours/landmarks are manually authored; front is primary, side/back are unaligned inferred references.",
+        "CVR-01 profile positions use normalized front-width X and character-height Y; R1B uses source-pixel offset divided by 1470 and Y-up."
+      ],
+      "assumptions": [
+        "Landmark-bound parent transforms can provide inspectable local deformation dependencies without implying a rig or 3D surface."
+      ],
+      "candidates": [
+        "Continue tracing masks only: rejected because the objective requires constructive anatomy and relationships.",
+        "Build the full head mesh: excluded by the explicit no-full-mesh and stop constraints.",
+        "Independent procedural illustration with face/cranial primitives and planes, mask-bound refinement, parent transform graph, explicit frame conversion, and bounded depth hypotheses."
+      ],
+      "risks": [
+        "Manual segmentation and inferred hair-root anchors can propagate visual errors into the independent drawing.",
+        "No calibrated second view or depth ground truth exists; candidate volume ranges cannot establish accuracy."
+      ],
+      "tradeoffs": [
+        "The anatomy drawing may use manual masks as measured evidence, but must also add relational planes, scaffolds, and parametric primitives so it is not mask tracing alone."
+      ],
+      "feasibility": "Existing CVR-01R.1/R1B JSON and Python imaging stack provide the required inputs; implementation and visual review remain pending.",
+      "status": "APPROVED",
+      "selected_solution": "Independent procedural illustration with face/cranial primitives and planes, mask-bound refinement, parent transform graph, explicit frame conversion, and bounded depth hypotheses.",
+      "decision_id": "0b8c956b-d87c-4771-90ec-e187cf42a267",
+      "revision": 4,
+      "created_at": "2026-12-30T08:45:47+00:00",
+      "updated_at": "2026-12-30T08:46:07+00:00",
+      "history": [
+        {
+          "revision": 1,
+          "status": "DRAFT",
+          "timestamp": "2026-12-30T08:45:47+00:00",
+          "summary": "Brainstorm created"
+        },
+        {
+          "revision": 2,
+          "status": "EVALUATED",
+          "timestamp": "2026-12-30T08:46:06+00:00",
+          "summary": "Brainstorm evaluated"
+        },
+        {
+          "revision": 3,
+          "status": "APPROVED",
+          "timestamp": "2026-12-30T08:46:07+00:00",
+          "summary": "Brainstorm evaluated"
+        },
+        {
+          "revision": 4,
+          "status": "APPROVED",
+          "timestamp": "2026-12-30T08:46:07+00:00",
+          "summary": "Decision accepted"
+        }
+      ]
     }
   ],
   "decisions": [
@@ -489,6 +626,33 @@
           "revision": 1,
           "approval_state": "APPROVED",
           "timestamp": "2026-12-30T08:01:11+00:00",
+          "summary": "Decision authorized"
+        }
+      ]
+    },
+    {
+      "decision_id": "0b8c956b-d87c-4771-90ec-e187cf42a267",
+      "project_id": "72edbcfe-3033-4bbd-beb0-a9e822a23d1a",
+      "brainstorm_id": "cvr01r1c-anatomy-design",
+      "owner": "TSA CVR-01R.1C implementation",
+      "reason": "Use an image-space anatomical graph plus independent procedural drawing, because this directly addresses the missing anatomy and coordinates while retaining the explicit no-mesh and no-background constraints. Depth hypotheses remain bounded and tagged rather than treated as measurements.",
+      "supporting_evidence": [],
+      "alternatives_considered": [
+        "3D mesh, Blender, source image as texture/background, or tracing-only output are out of scope."
+      ],
+      "approval_state": "APPROVED",
+      "authorized": true,
+      "expected_outputs": [
+        "Six standalone construction drawings, independent head reconstruction, comparison image, anatomy and coordinate/volume JSON, tests, and report; no full mesh."
+      ],
+      "revision": 1,
+      "created_at": "2026-12-30T08:46:07+00:00",
+      "updated_at": "2026-12-30T08:46:07+00:00",
+      "history": [
+        {
+          "revision": 1,
+          "approval_state": "APPROVED",
+          "timestamp": "2026-12-30T08:46:07+00:00",
           "summary": "Decision authorized"
         }
       ]
@@ -673,6 +837,74 @@
           "revision": 4,
           "status": "TRIAL",
           "timestamp": "2026-12-30T08:01:30+00:00",
+          "summary": "Knowledge lifecycle changed"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "cvr01r1c-constructive-anatomy-trial",
+      "title": "Source-bound constructive anatomy candidate",
+      "category": "character visual construction",
+      "source": "development/cvr01r/anatomy/TSA_EXVID_CVR01R1C_ANATOMY_REPORT.md",
+      "source_version": "CVR-01R.1C",
+      "content_sha256": null,
+      "origin_project_id": "72edbcfe-3033-4bbd-beb0-a9e822a23d1a",
+      "evidence_class": "PRACTICE",
+      "applicability": [
+        "Image-space anatomy studies when provisional source-bound masks and landmarks exist.",
+        "Coordinate reconciliation, dependency mapping, and bounded depth preparation before volumetric work."
+      ],
+      "exclusions": [
+        "Does not establish semantic accuracy, anatomical truth, 3D likeness, or hidden depth."
+      ],
+      "dependencies": [
+        "cvr01r1-manual-head-perception",
+        "cvr01r1b-source-bound-2d-construction"
+      ],
+      "assumptions": [
+        "Manual CVR-01R.1 annotations remain provisional pending user acceptance."
+      ],
+      "verification_evidence": [
+        "15 components, 32 relationships, six hair profiles, 15 cross-sections generated.",
+        "Five focused tests passed; parent-transform probe passed.",
+        "Two consecutive full artifact generations produced identical manifests.",
+        "Report: development/cvr01r/anatomy/TSA_EXVID_CVR01R1C_ANATOMY_REPORT.md; visual acceptance explicitly NOT PASS."
+      ],
+      "limitations": [
+        "Independent drawing remains simplified and did not pass visual acceptance.",
+        "No semantic perception provider or calibrated depth source was available."
+      ],
+      "lifecycle_status": "TRIAL",
+      "revision": 4,
+      "sharing_scope": "PROJECT",
+      "authorization": "explicit-authorization",
+      "related_knowledge": [],
+      "supersedes": null,
+      "created_at": "2026-12-30T08:57:36+00:00",
+      "updated_at": "2026-12-30T08:57:42+00:00",
+      "history": [
+        {
+          "revision": 1,
+          "status": "CAPTURED",
+          "timestamp": "2026-12-30T08:57:36+00:00",
+          "summary": "Knowledge captured"
+        },
+        {
+          "revision": 2,
+          "status": "CLASSIFIED",
+          "timestamp": "2026-12-30T08:57:42+00:00",
+          "summary": "Knowledge lifecycle changed"
+        },
+        {
+          "revision": 3,
+          "status": "VERIFIED",
+          "timestamp": "2026-12-30T08:57:42+00:00",
+          "summary": "Knowledge lifecycle changed"
+        },
+        {
+          "revision": 4,
+          "status": "TRIAL",
+          "timestamp": "2026-12-30T08:57:42+00:00",
           "summary": "Knowledge lifecycle changed"
         }
       ]

@@ -1,0 +1,900 @@
+{
+  "attachments": [
+    {
+      "anchor": "visible forehead/face region",
+      "child": "face_surface",
+      "evidenceStatus": "INFERRED",
+      "parent": "cranial_vault"
+    },
+    {
+      "anchor": "chin_lowest and visible face mask",
+      "child": "jaw_mandible",
+      "evidenceStatus": "MIXED_OBSERVED_INFERRED",
+      "parent": "face_surface"
+    },
+    {
+      "anchor": "left_eye_center",
+      "child": "eye_left",
+      "evidenceStatus": "OBSERVED_2D_INFERRED_DEPTH",
+      "parent": "eye_socket_left"
+    },
+    {
+      "anchor": "right_eye_center",
+      "child": "eye_right",
+      "evidenceStatus": "OBSERVED_2D_INFERRED_DEPTH",
+      "parent": "eye_socket_right"
+    },
+    {
+      "anchor": "nose_bridge_center to nose_tip",
+      "child": "nose_tip",
+      "evidenceStatus": "OBSERVED_2D_INFERRED_RELIEF",
+      "parent": "nose_root"
+    },
+    {
+      "anchor": "mask endpoint nearest attachment landmark",
+      "child": "secondary_hair_locks",
+      "evidenceStatus": "INFERRED_FLOW",
+      "parent": "primary_hair_mass"
+    },
+    {
+      "anchor": "neck_visible_top",
+      "child": "neck",
+      "evidenceStatus": "PARTLY_OBSERVED",
+      "parent": "jaw_mandible"
+    }
+  ],
+  "centerline": {
+    "depth": null,
+    "evidenceStatus": "OBSERVED_DERIVED_2D__DEPTH_UNKNOWN",
+    "landmarkIds": [
+      "forehead_center",
+      "nose_bridge_center",
+      "nose_tip",
+      "cupid_bow",
+      "chin_lowest"
+    ],
+    "pointsR1BCharacterHeightXY": [
+      [
+        0.0027211,
+        0.9517007
+      ],
+      [
+        0.0,
+        0.9197279
+      ],
+      [
+        0.0,
+        0.9102041
+      ],
+      [
+        0.0,
+        0.8938776
+      ],
+      [
+        0.0020408,
+        0.8632653
+      ]
+    ],
+    "pointsSourcePixels": [
+      [
+        516.0,
+        111.0
+      ],
+      [
+        512.0,
+        158.0
+      ],
+      [
+        512.0,
+        172.0
+      ],
+      [
+        512.0,
+        196.0
+      ],
+      [
+        515.0,
+        241.0
+      ]
+    ]
+  },
+  "componentDimensions": {
+    "cheekbones": {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D_WIDTH_HEIGHT__DEPTH_UNKNOWN",
+      "heightCharacterHeight": 0.1020408,
+      "sourceRegions": [
+        "front_face_skin"
+      ],
+      "widthCharacterHeight": 0.1054422
+    },
+    "cranial_vault": {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D_WIDTH_HEIGHT__DEPTH_UNKNOWN",
+      "heightCharacterHeight": 0.147619,
+      "sourceRegions": [
+        "front_hair_silhouette",
+        "front_face_skin"
+      ],
+      "widthCharacterHeight": 0.1741497
+    },
+    "ears": {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D_WIDTH_HEIGHT__DEPTH_UNKNOWN",
+      "heightCharacterHeight": 0.0340136,
+      "sourceRegions": [
+        "front_ear_left",
+        "front_ear_right"
+      ],
+      "widthCharacterHeight": 0.0170068
+    },
+    "eye_sockets": {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D_WIDTH_HEIGHT__DEPTH_UNKNOWN",
+      "heightCharacterHeight": 0.0190476,
+      "sourceRegions": [
+        "front_eye_lid_left",
+        "front_eye_lid_right"
+      ],
+      "widthCharacterHeight": 0.0340136
+    },
+    "eyeballs_and_lids": {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D_WIDTH_HEIGHT__DEPTH_UNKNOWN",
+      "heightCharacterHeight": 0.0190476,
+      "sourceRegions": [
+        "front_eye_lid_left",
+        "front_eye_lid_right",
+        "front_eye_white_left",
+        "front_eye_white_right",
+        "front_iris_left",
+        "front_iris_right",
+        "front_pupil_left",
+        "front_pupil_right"
+      ],
+      "widthCharacterHeight": 0.0340136
+    },
+    "forehead": {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D_WIDTH_HEIGHT__DEPTH_UNKNOWN",
+      "heightCharacterHeight": 0.1020408,
+      "sourceRegions": [
+        "front_face_skin",
+        "front_hair_swept_fringe"
+      ],
+      "widthCharacterHeight": 0.1190476
+    },
+    "jaw_mandible": {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D_WIDTH_HEIGHT__DEPTH_UNKNOWN",
+      "heightCharacterHeight": 0.1020408,
+      "sourceRegions": [
+        "front_face_skin"
+      ],
+      "widthCharacterHeight": 0.1054422
+    },
+    "mouth_and_lips": {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D_WIDTH_HEIGHT__DEPTH_UNKNOWN",
+      "heightCharacterHeight": 0.0102041,
+      "sourceRegions": [
+        "front_lip_upper",
+        "front_lip_lower"
+      ],
+      "widthCharacterHeight": 0.0462585
+    },
+    "neck": {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D_WIDTH_HEIGHT__DEPTH_UNKNOWN",
+      "heightCharacterHeight": 0.0346939,
+      "sourceRegions": [
+        "front_neck_visible"
+      ],
+      "widthCharacterHeight": 0.0748299
+    },
+    "nose_root_bridge_tip": {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D_WIDTH_HEIGHT__DEPTH_UNKNOWN",
+      "heightCharacterHeight": 0.0238095,
+      "sourceRegions": [
+        "front_nose_bridge",
+        "front_nose_tip"
+      ],
+      "widthCharacterHeight": 0.0204082
+    },
+    "nose_wings": {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D_WIDTH_HEIGHT__DEPTH_UNKNOWN",
+      "heightCharacterHeight": 0.0034014,
+      "sourceRegions": [
+        "front_nostril_left",
+        "front_nostril_right"
+      ],
+      "widthCharacterHeight": 0.0054422
+    },
+    "primary_hair_mass": {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D_WIDTH_HEIGHT__DEPTH_UNKNOWN",
+      "heightCharacterHeight": 0.147619,
+      "sourceRegions": [
+        "front_hair_silhouette"
+      ],
+      "widthCharacterHeight": 0.1741497
+    },
+    "scalp_coverage": {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D_WIDTH_HEIGHT__DEPTH_UNKNOWN",
+      "heightCharacterHeight": 0.147619,
+      "sourceRegions": [
+        "front_hair_silhouette"
+      ],
+      "widthCharacterHeight": 0.1741497
+    },
+    "secondary_hair_locks": {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D_WIDTH_HEIGHT__DEPTH_UNKNOWN",
+      "heightCharacterHeight": 0.0972789,
+      "sourceRegions": [
+        "front_hair_crown_lock",
+        "front_hair_swept_fringe",
+        "front_hair_left_wave",
+        "front_hair_right_temple_wave",
+        "front_hair_left_side_lock",
+        "front_hair_right_side_lock"
+      ],
+      "widthCharacterHeight": 0.1190476
+    },
+    "temples": {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D_WIDTH_HEIGHT__DEPTH_UNKNOWN",
+      "heightCharacterHeight": 0.147619,
+      "sourceRegions": [
+        "front_hair_silhouette",
+        "front_face_skin"
+      ],
+      "widthCharacterHeight": 0.1741497
+    }
+  },
+  "coordinateReconciliation": "coordinate_reconciliation.json#transformedCVR01HeadProfile",
+  "depthHypotheses": {
+    "basis": {
+      "cranialFullDepthCharacterHeightRange": [
+        0.09,
+        0.11
+      ],
+      "cranialHalfDepthCharacterHeightRange": [
+        0.045,
+        0.055
+      ],
+      "status": "INFERRED_HIGH_UNCERTAINTY_CVR01_CANDIDATE"
+    },
+    "componentBounds": {
+      "cheek": {
+        "fractionOfCranialHalfDepth": [
+          0.1,
+          0.55
+        ],
+        "provenance": "Explicit candidate parameter bounds applied to transformed CVR-01 high-uncertainty cranial depth interval [0.09,0.11]; not a source measurement or accepted anatomy.",
+        "sourceStatus": "INFERRED_BOUNDED_CANDIDATE_NOT_MEASURED",
+        "uncertainty": "HIGH",
+        "zOffsetCharacterHeightRange": [
+          0.0045,
+          0.03025
+        ]
+      },
+      "ear": {
+        "fractionOfCranialHalfDepth": [
+          -0.25,
+          0.2
+        ],
+        "provenance": "Explicit candidate parameter bounds applied to transformed CVR-01 high-uncertainty cranial depth interval [0.09,0.11]; not a source measurement or accepted anatomy.",
+        "sourceStatus": "INFERRED_BOUNDED_CANDIDATE_NOT_MEASURED",
+        "uncertainty": "HIGH",
+        "zOffsetCharacterHeightRange": [
+          -0.01375,
+          0.011
+        ]
+      },
+      "eyeSocket": {
+        "fractionOfCranialHalfDepth": [
+          0.1,
+          0.45
+        ],
+        "provenance": "Explicit candidate parameter bounds applied to transformed CVR-01 high-uncertainty cranial depth interval [0.09,0.11]; not a source measurement or accepted anatomy.",
+        "sourceStatus": "INFERRED_BOUNDED_CANDIDATE_NOT_MEASURED",
+        "uncertainty": "HIGH",
+        "zOffsetCharacterHeightRange": [
+          0.0045,
+          0.02475
+        ]
+      },
+      "eyeball": {
+        "fractionOfCranialHalfDepth": [
+          0.25,
+          0.65
+        ],
+        "provenance": "Explicit candidate parameter bounds applied to transformed CVR-01 high-uncertainty cranial depth interval [0.09,0.11]; not a source measurement or accepted anatomy.",
+        "sourceStatus": "INFERRED_BOUNDED_CANDIDATE_NOT_MEASURED",
+        "uncertainty": "HIGH",
+        "zOffsetCharacterHeightRange": [
+          0.01125,
+          0.03575
+        ]
+      },
+      "forehead": {
+        "fractionOfCranialHalfDepth": [
+          0.1,
+          0.45
+        ],
+        "provenance": "Explicit candidate parameter bounds applied to transformed CVR-01 high-uncertainty cranial depth interval [0.09,0.11]; not a source measurement or accepted anatomy.",
+        "sourceStatus": "INFERRED_BOUNDED_CANDIDATE_NOT_MEASURED",
+        "uncertainty": "HIGH",
+        "zOffsetCharacterHeightRange": [
+          0.0045,
+          0.02475
+        ]
+      },
+      "jaw": {
+        "fractionOfCranialHalfDepth": [
+          0.0,
+          0.5
+        ],
+        "provenance": "Explicit candidate parameter bounds applied to transformed CVR-01 high-uncertainty cranial depth interval [0.09,0.11]; not a source measurement or accepted anatomy.",
+        "sourceStatus": "INFERRED_BOUNDED_CANDIDATE_NOT_MEASURED",
+        "uncertainty": "HIGH",
+        "zOffsetCharacterHeightRange": [
+          0.0,
+          0.0275
+        ]
+      },
+      "lowerLip": {
+        "fractionOfCranialHalfDepth": [
+          0.25,
+          0.65
+        ],
+        "provenance": "Explicit candidate parameter bounds applied to transformed CVR-01 high-uncertainty cranial depth interval [0.09,0.11]; not a source measurement or accepted anatomy.",
+        "sourceStatus": "INFERRED_BOUNDED_CANDIDATE_NOT_MEASURED",
+        "uncertainty": "HIGH",
+        "zOffsetCharacterHeightRange": [
+          0.01125,
+          0.03575
+        ]
+      },
+      "neck": {
+        "fractionOfCranialHalfDepth": [
+          -0.15,
+          0.25
+        ],
+        "provenance": "Explicit candidate parameter bounds applied to transformed CVR-01 high-uncertainty cranial depth interval [0.09,0.11]; not a source measurement or accepted anatomy.",
+        "sourceStatus": "INFERRED_BOUNDED_CANDIDATE_NOT_MEASURED",
+        "uncertainty": "HIGH",
+        "zOffsetCharacterHeightRange": [
+          -0.00825,
+          0.01375
+        ]
+      },
+      "noseBridge": {
+        "fractionOfCranialHalfDepth": [
+          0.35,
+          0.7
+        ],
+        "provenance": "Explicit candidate parameter bounds applied to transformed CVR-01 high-uncertainty cranial depth interval [0.09,0.11]; not a source measurement or accepted anatomy.",
+        "sourceStatus": "INFERRED_BOUNDED_CANDIDATE_NOT_MEASURED",
+        "uncertainty": "HIGH",
+        "zOffsetCharacterHeightRange": [
+          0.01575,
+          0.0385
+        ]
+      },
+      "noseRoot": {
+        "fractionOfCranialHalfDepth": [
+          0.2,
+          0.5
+        ],
+        "provenance": "Explicit candidate parameter bounds applied to transformed CVR-01 high-uncertainty cranial depth interval [0.09,0.11]; not a source measurement or accepted anatomy.",
+        "sourceStatus": "INFERRED_BOUNDED_CANDIDATE_NOT_MEASURED",
+        "uncertainty": "HIGH",
+        "zOffsetCharacterHeightRange": [
+          0.009,
+          0.0275
+        ]
+      },
+      "noseTip": {
+        "fractionOfCranialHalfDepth": [
+          0.65,
+          1.0
+        ],
+        "provenance": "Explicit candidate parameter bounds applied to transformed CVR-01 high-uncertainty cranial depth interval [0.09,0.11]; not a source measurement or accepted anatomy.",
+        "sourceStatus": "INFERRED_BOUNDED_CANDIDATE_NOT_MEASURED",
+        "uncertainty": "HIGH",
+        "zOffsetCharacterHeightRange": [
+          0.02925,
+          0.055
+        ]
+      },
+      "noseWings": {
+        "fractionOfCranialHalfDepth": [
+          0.35,
+          0.75
+        ],
+        "provenance": "Explicit candidate parameter bounds applied to transformed CVR-01 high-uncertainty cranial depth interval [0.09,0.11]; not a source measurement or accepted anatomy.",
+        "sourceStatus": "INFERRED_BOUNDED_CANDIDATE_NOT_MEASURED",
+        "uncertainty": "HIGH",
+        "zOffsetCharacterHeightRange": [
+          0.01575,
+          0.04125
+        ]
+      },
+      "scalp": {
+        "fractionOfCranialHalfDepth": [
+          0.45,
+          1.0
+        ],
+        "provenance": "Explicit candidate parameter bounds applied to transformed CVR-01 high-uncertainty cranial depth interval [0.09,0.11]; not a source measurement or accepted anatomy.",
+        "sourceStatus": "INFERRED_BOUNDED_CANDIDATE_NOT_MEASURED",
+        "uncertainty": "HIGH",
+        "zOffsetCharacterHeightRange": [
+          0.02025,
+          0.055
+        ]
+      },
+      "temple": {
+        "fractionOfCranialHalfDepth": [
+          0.0,
+          0.35
+        ],
+        "provenance": "Explicit candidate parameter bounds applied to transformed CVR-01 high-uncertainty cranial depth interval [0.09,0.11]; not a source measurement or accepted anatomy.",
+        "sourceStatus": "INFERRED_BOUNDED_CANDIDATE_NOT_MEASURED",
+        "uncertainty": "HIGH",
+        "zOffsetCharacterHeightRange": [
+          0.0,
+          0.01925
+        ]
+      },
+      "upperLip": {
+        "fractionOfCranialHalfDepth": [
+          0.3,
+          0.65
+        ],
+        "provenance": "Explicit candidate parameter bounds applied to transformed CVR-01 high-uncertainty cranial depth interval [0.09,0.11]; not a source measurement or accepted anatomy.",
+        "sourceStatus": "INFERRED_BOUNDED_CANDIDATE_NOT_MEASURED",
+        "uncertainty": "HIGH",
+        "zOffsetCharacterHeightRange": [
+          0.0135,
+          0.03575
+        ]
+      }
+    },
+    "unknownsRemainUnknown": [
+      "absolute front-camera calibration",
+      "jaw hinge depth",
+      "orbital cavity depth",
+      "facial surface relief ground truth",
+      "rear cranium and scalp geometry"
+    ]
+  },
+  "observedFaceCrossSections": [
+    {
+      "centerR1BCharacterHeightXY": [
+        -0.0057823,
+        0.9591837
+      ],
+      "centerSourcePixels": [
+        503.5,
+        100.0
+      ],
+      "depth": null,
+      "evidenceStatus": "OBSERVED_DERIVED_FROM_R1_MANUAL_FACE_MASK",
+      "heightPositionCharacterHeight": 0.9591837,
+      "sourceImageY": 100,
+      "widthCharacterHeight": 0.0503401,
+      "widthPixels": 74.0
+    },
+    {
+      "centerR1BCharacterHeightXY": [
+        -0.0054422,
+        0.952381
+      ],
+      "centerSourcePixels": [
+        504.0,
+        110.0
+      ],
+      "depth": null,
+      "evidenceStatus": "OBSERVED_DERIVED_FROM_R1_MANUAL_FACE_MASK",
+      "heightPositionCharacterHeight": 0.952381,
+      "sourceImageY": 110,
+      "widthCharacterHeight": 0.0741497,
+      "widthPixels": 109.0
+    },
+    {
+      "centerR1BCharacterHeightXY": [
+        -0.002381,
+        0.9455782
+      ],
+      "centerSourcePixels": [
+        508.5,
+        120.0
+      ],
+      "depth": null,
+      "evidenceStatus": "OBSERVED_DERIVED_FROM_R1_MANUAL_FACE_MASK",
+      "heightPositionCharacterHeight": 0.9455782,
+      "sourceImageY": 120,
+      "widthCharacterHeight": 0.0843537,
+      "widthPixels": 124.0
+    },
+    {
+      "centerR1BCharacterHeightXY": [
+        -0.0013605,
+        0.9387755
+      ],
+      "centerSourcePixels": [
+        510.0,
+        130.0
+      ],
+      "depth": null,
+      "evidenceStatus": "OBSERVED_DERIVED_FROM_R1_MANUAL_FACE_MASK",
+      "heightPositionCharacterHeight": 0.9387755,
+      "sourceImageY": 130,
+      "widthCharacterHeight": 0.0904762,
+      "widthPixels": 133.0
+    },
+    {
+      "centerR1BCharacterHeightXY": [
+        -0.0003401,
+        0.9319728
+      ],
+      "centerSourcePixels": [
+        511.5,
+        140.0
+      ],
+      "depth": null,
+      "evidenceStatus": "OBSERVED_DERIVED_FROM_R1_MANUAL_FACE_MASK",
+      "heightPositionCharacterHeight": 0.9319728,
+      "sourceImageY": 140,
+      "widthCharacterHeight": 0.0952381,
+      "widthPixels": 140.0
+    },
+    {
+      "centerR1BCharacterHeightXY": [
+        0.0,
+        0.9251701
+      ],
+      "centerSourcePixels": [
+        512.0,
+        150.0
+      ],
+      "depth": null,
+      "evidenceStatus": "OBSERVED_DERIVED_FROM_R1_MANUAL_FACE_MASK",
+      "heightPositionCharacterHeight": 0.9251701,
+      "sourceImageY": 150,
+      "widthCharacterHeight": 0.1,
+      "widthPixels": 147.0
+    },
+    {
+      "centerR1BCharacterHeightXY": [
+        -0.0006803,
+        0.9183673
+      ],
+      "centerSourcePixels": [
+        511.0,
+        160.0
+      ],
+      "depth": null,
+      "evidenceStatus": "OBSERVED_DERIVED_FROM_R1_MANUAL_FACE_MASK",
+      "heightPositionCharacterHeight": 0.9183673,
+      "sourceImageY": 160,
+      "widthCharacterHeight": 0.1027211,
+      "widthPixels": 151.0
+    },
+    {
+      "centerR1BCharacterHeightXY": [
+        -0.0010204,
+        0.9115646
+      ],
+      "centerSourcePixels": [
+        510.5,
+        170.0
+      ],
+      "depth": null,
+      "evidenceStatus": "OBSERVED_DERIVED_FROM_R1_MANUAL_FACE_MASK",
+      "heightPositionCharacterHeight": 0.9115646,
+      "sourceImageY": 170,
+      "widthCharacterHeight": 0.1047619,
+      "widthPixels": 154.0
+    },
+    {
+      "centerR1BCharacterHeightXY": [
+        -0.0013605,
+        0.9047619
+      ],
+      "centerSourcePixels": [
+        510.0,
+        180.0
+      ],
+      "depth": null,
+      "evidenceStatus": "OBSERVED_DERIVED_FROM_R1_MANUAL_FACE_MASK",
+      "heightPositionCharacterHeight": 0.9047619,
+      "sourceImageY": 180,
+      "widthCharacterHeight": 0.1054422,
+      "widthPixels": 155.0
+    },
+    {
+      "centerR1BCharacterHeightXY": [
+        -0.0010204,
+        0.8979592
+      ],
+      "centerSourcePixels": [
+        510.5,
+        190.0
+      ],
+      "depth": null,
+      "evidenceStatus": "OBSERVED_DERIVED_FROM_R1_MANUAL_FACE_MASK",
+      "heightPositionCharacterHeight": 0.8979592,
+      "sourceImageY": 190,
+      "widthCharacterHeight": 0.1034014,
+      "widthPixels": 152.0
+    },
+    {
+      "centerR1BCharacterHeightXY": [
+        -0.0006803,
+        0.8911565
+      ],
+      "centerSourcePixels": [
+        511.0,
+        200.0
+      ],
+      "depth": null,
+      "evidenceStatus": "OBSERVED_DERIVED_FROM_R1_MANUAL_FACE_MASK",
+      "heightPositionCharacterHeight": 0.8911565,
+      "sourceImageY": 200,
+      "widthCharacterHeight": 0.1,
+      "widthPixels": 147.0
+    },
+    {
+      "centerR1BCharacterHeightXY": [
+        -0.0006803,
+        0.8843537
+      ],
+      "centerSourcePixels": [
+        511.0,
+        210.0
+      ],
+      "depth": null,
+      "evidenceStatus": "OBSERVED_DERIVED_FROM_R1_MANUAL_FACE_MASK",
+      "heightPositionCharacterHeight": 0.8843537,
+      "sourceImageY": 210,
+      "widthCharacterHeight": 0.0931973,
+      "widthPixels": 137.0
+    },
+    {
+      "centerR1BCharacterHeightXY": [
+        0.0003401,
+        0.877551
+      ],
+      "centerSourcePixels": [
+        512.5,
+        220.0
+      ],
+      "depth": null,
+      "evidenceStatus": "OBSERVED_DERIVED_FROM_R1_MANUAL_FACE_MASK",
+      "heightPositionCharacterHeight": 0.877551,
+      "sourceImageY": 220,
+      "widthCharacterHeight": 0.0829932,
+      "widthPixels": 122.0
+    },
+    {
+      "centerR1BCharacterHeightXY": [
+        0.0020408,
+        0.8707483
+      ],
+      "centerSourcePixels": [
+        515.0,
+        230.0
+      ],
+      "depth": null,
+      "evidenceStatus": "OBSERVED_DERIVED_FROM_R1_MANUAL_FACE_MASK",
+      "heightPositionCharacterHeight": 0.8707483,
+      "sourceImageY": 230,
+      "widthCharacterHeight": 0.0659864,
+      "widthPixels": 97.0
+    },
+    {
+      "centerR1BCharacterHeightXY": [
+        0.0044218,
+        0.8639456
+      ],
+      "centerSourcePixels": [
+        518.5,
+        240.0
+      ],
+      "depth": null,
+      "evidenceStatus": "OBSERVED_DERIVED_FROM_R1_MANUAL_FACE_MASK",
+      "heightPositionCharacterHeight": 0.8639456,
+      "sourceImageY": 240,
+      "widthCharacterHeight": 0.0204082,
+      "widthPixels": 30.0
+    }
+  ],
+  "schema": "TSA-EXVID-CVR01R1C-VOLUME-CONSTRAINTS/v1.0",
+  "semanticRelationships": [
+    "Face midline links forehead, nose bridge/tip, cupid bow, and chin landmarks.",
+    "Eye components remain independent left/right nodes to preserve measured asymmetry.",
+    "Jaw-parent transforms drive mouth/lip and neck landmarks; cranial parent drives scalp and hair locks.",
+    "Observed surface masks and inferred attachments/depths remain separately tagged."
+  ],
+  "sourceNonMeasurements": [
+    {
+      "reason": "Single front image has no calibrated depth or stereo data.",
+      "subject": "head_depth",
+      "view": "front"
+    },
+    {
+      "reason": "Generated side illustration is an inferred reference, not a calibrated view.",
+      "subject": "side_depth",
+      "view": "side_hypothesis"
+    },
+    {
+      "reason": "Generated back illustration is an inferred reference, not verified ground truth.",
+      "subject": "back_geometry",
+      "view": "back_hypothesis"
+    },
+    {
+      "reason": "Painted strand highlights do not identify physically separable hair strands.",
+      "subject": "hair_strand_topology",
+      "view": "front"
+    }
+  ],
+  "status": "PREPARATION_ONLY_NO_MESH",
+  "surfaceCurvature": {
+    "2dBoundaryCurvature": {
+      "cheekbones": {
+        "maxInverseCharacterHeight": 32130.614713,
+        "meanInverseCharacterHeight": 1535.95161
+      },
+      "cranial_vault": {
+        "maxInverseCharacterHeight": 62240.877715,
+        "meanInverseCharacterHeight": 1627.120358
+      },
+      "ears": {
+        "maxInverseCharacterHeight": 1374.517063,
+        "meanInverseCharacterHeight": 128.530429
+      },
+      "eye_sockets": {
+        "maxInverseCharacterHeight": 422.642824,
+        "meanInverseCharacterHeight": 102.677688
+      },
+      "eyeballs_and_lids": {
+        "maxInverseCharacterHeight": 422.642824,
+        "meanInverseCharacterHeight": 102.677688
+      },
+      "forehead": {
+        "maxInverseCharacterHeight": 32130.614713,
+        "meanInverseCharacterHeight": 1535.95161
+      },
+      "jaw_mandible": {
+        "maxInverseCharacterHeight": 32130.614713,
+        "meanInverseCharacterHeight": 1535.95161
+      },
+      "mouth_and_lips": {
+        "maxInverseCharacterHeight": 21192.314927,
+        "meanInverseCharacterHeight": 1472.336028
+      },
+      "neck": {
+        "maxInverseCharacterHeight": 18260.076805,
+        "meanInverseCharacterHeight": 1400.319847
+      },
+      "nose_root_bridge_tip": {
+        "maxInverseCharacterHeight": 10847.870697,
+        "meanInverseCharacterHeight": 1343.659326
+      },
+      "nose_wings": {
+        "maxInverseCharacterHeight": 3685.108751,
+        "meanInverseCharacterHeight": 656.536823
+      },
+      "primary_hair_mass": {
+        "maxInverseCharacterHeight": 62240.877715,
+        "meanInverseCharacterHeight": 1627.120358
+      },
+      "scalp_coverage": {
+        "maxInverseCharacterHeight": 62240.877715,
+        "meanInverseCharacterHeight": 1627.120358
+      },
+      "secondary_hair_locks": {
+        "maxInverseCharacterHeight": 32366.942126,
+        "meanInverseCharacterHeight": 1722.785553
+      },
+      "temples": {
+        "maxInverseCharacterHeight": 62240.877715,
+        "meanInverseCharacterHeight": 1627.120358
+      }
+    },
+    "3dPrincipalCurvature": "UNKNOWN",
+    "candidateRadiusEvidenceStatus": "INFERRED_BOUNDED_ENGINEERING_PARAMETER_NOT_OBSERVED",
+    "candidateRadiusFractionOfLocalWidth": [
+      0.4,
+      1.5
+    ]
+  },
+  "transformedLegacyCranialSections": [
+    {
+      "center": [
+        0.012244897959183673,
+        0.815,
+        0.0
+      ],
+      "depth": 0.09,
+      "depthR1BCharacterHeight": 0.09,
+      "fitShape": "ellipse",
+      "position": 0.815,
+      "positionR1BCharacterHeight": 0.815,
+      "sectionFrame": "yx_cross_section",
+      "sourceCenterCVR01": [
+        0.5,
+        0.815,
+        0
+      ],
+      "width": 0.112,
+      "widthR1BCharacterHeight": 0.112
+    },
+    {
+      "center": [
+        0.012244897959183673,
+        0.865,
+        0.0
+      ],
+      "depth": 0.1,
+      "depthR1BCharacterHeight": 0.1,
+      "fitShape": "ellipse",
+      "position": 0.865,
+      "positionR1BCharacterHeight": 0.865,
+      "sectionFrame": "yx_cross_section",
+      "sourceCenterCVR01": [
+        0.5,
+        0.865,
+        0
+      ],
+      "width": 0.118,
+      "widthR1BCharacterHeight": 0.118
+    },
+    {
+      "center": [
+        0.012244897959183673,
+        0.917,
+        0.0
+      ],
+      "depth": 0.11,
+      "depthR1BCharacterHeight": 0.11,
+      "fitShape": "ellipse",
+      "position": 0.917,
+      "positionR1BCharacterHeight": 0.917,
+      "sectionFrame": "yx_cross_section",
+      "sourceCenterCVR01": [
+        0.5,
+        0.917,
+        0
+      ],
+      "width": 0.112,
+      "widthR1BCharacterHeight": 0.112
+    },
+    {
+      "center": [
+        0.012244897959183673,
+        0.968,
+        0.0
+      ],
+      "depth": 0.102,
+      "depthR1BCharacterHeight": 0.102,
+      "fitShape": "ellipse",
+      "position": 0.968,
+      "positionR1BCharacterHeight": 0.968,
+      "sectionFrame": "yx_cross_section",
+      "sourceCenterCVR01": [
+        0.5,
+        0.968,
+        0
+      ],
+      "width": 0.104,
+      "widthR1BCharacterHeight": 0.104
+    }
+  ]
+}

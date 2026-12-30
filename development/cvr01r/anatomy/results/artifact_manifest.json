@@ -1,0 +1,23 @@
+{
+  "files": {
+    "TSA_EXVID_CVR01R1C_ANATOMY_REPORT.md": "3652c67974ad16cd31f8c2a0c5dc5363993713fcd4446317fcc3a49d4102b1f8",
+    "anatomical_relationships.json": "9f16f864b605edc3b85433417c90cf713fc3e6fa825d2d237b0fe29fdd1593b3",
+    "anatomical_structure.json": "695ea08c04c726379478def0e47282babe84c722a0c30de6948ebf5649fb39ae",
+    "build_anatomy.py": "210c102fb91219ae63eda4596f65f058b042aab0b66debe04415c9bfb2e8be5b",
+    "coordinate_reconciliation.json": "117a7145b08e53080dc5408ad1cb828576a9889606bc2a7696bd11c7e79aad10",
+    "hair_flow_profiles.json": "6cd89dca734a6b9ed70bb11e2a44b4f09cae828a8b395429f6ca288cff72444c",
+    "procedural_anatomy.py": "fccb6226ee79eb2f142c9d9fbe1780bf839a05eda75921600afe5a10f95fb895",
+    "render_anatomy.py": "93469b958b3218e4789913fd678f42aeac015bb2bb90dffcbe53b6342630a41e",
+    "results/construction_contact_sheet.png": "d21dd599ca7104d697fbb3bc0c7c3fff508026a867aa8fc45c19ec12e2840302",
+    "results/construction_stage_01.png": "30fac4ae2f5d2baddf64a2c50a984ff502b54da753c98a7972d3c1d6803e8f6a",
+    "results/construction_stage_02.png": "5d30b25a4b6df5f2951bfac96f0cea25daeb9fe4532140bbe5b00421db429a25",
+    "results/construction_stage_03.png": "395fc689eda228b51a64abe6c49b88847ea71d738d0bf97d9acdd9c0bf5fb00f",
+    "results/construction_stage_04.png": "559da3e8389e2934a6f8eb0cd3d117aaeba9fda13ad4510d0f877cf0fd55fef8",
+    "results/construction_stage_05.png": "e0ed112de6c38494a7f7295c1937454a5dfff414ed4683165d3a14f95d3b9cdc",
+    "results/construction_stage_06.png": "aab25161725918e14827b80639534560fb548f7aaa48146a3c543ea4a612bb6d",
+    "results/independent_head_reconstruction.png": "aab25161725918e14827b80639534560fb548f7aaa48146a3c543ea4a612bb6d",
+    "results/reference_comparison.png": "f571dd19f64860f1e073515c984ee499c2bafc4b7f3f0b708dcb4bf7af8a9632",
+    "volume_constraints.json": "c4dd957568b6c83ad5b1183a3a4d1bdd335eda621d2f8361ad13c90841bb46f6"
+  },
+  "schema": "TSA-EXVID-CVR01R1C-ARTIFACTS/v1.0"
+}

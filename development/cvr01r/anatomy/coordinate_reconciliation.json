@@ -1,0 +1,174 @@
+{
+  "centerCheck": {
+    "expectedR1BHeadLocalX": 0.012244898,
+    "sourceCenterCVR01": [
+      0.5,
+      0.875,
+      0
+    ],
+    "status": "PASS",
+    "transformedCenterR1B": [
+      0.012244898,
+      0.875,
+      0.0
+    ]
+  },
+  "schema": "TSA-EXVID-CVR01R1C-COORDINATE-RECONCILIATION/v1.0",
+  "sourceFrames": {
+    "CVR01_profile": {
+      "characterBounds": [
+        280.0,
+        40.0,
+        780.0,
+        1510.0
+      ],
+      "horizontalPositionUnit": "fraction_of_front_character_bounds_width",
+      "pivotPixels": [
+        512.0,
+        1510.0
+      ],
+      "positiveZ": "toward_front_camera",
+      "sectionWidthDepthUnit": "characterHeight",
+      "verticalPositionUnit": "characterHeight_from_foot_plane"
+    },
+    "R1B_headLocal": {
+      "pixelsPerCharacterHeight": 1470.0,
+      "positiveZ": "toward_front_camera",
+      "sourcePivotPixels": [
+        512.0,
+        1510.0
+      ],
+      "xUnit": "characterHeight_from_source_pivot_x",
+      "yUnit": "characterHeight_from_foot_plane"
+    }
+  },
+  "sourcePixelMapping": {
+    "R1BToPixel": "sourceX=512+x*1470; sourceY=1510-y*1470",
+    "pixelToR1B": "x=(sourceX-512)/1470; y=(1510-sourceY)/1470"
+  },
+  "transform": {
+    "equation": "x_R1B=(left+x_CVR01*(right-left)-pivotX)/H; y_R1B=y_CVR01; z_R1B=z_CVR01",
+    "evidenceStatus": "TRANSFORM_DERIVED_FROM_DOCUMENTED_SOURCE_BOUNDS_AND_UNITS",
+    "matrixForPositionXYZ": [
+      [
+        0.3401360544217687,
+        0.0,
+        0.0,
+        -0.15782312925170067
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "profileDimensionPolicy": "Apply the X position transform only to section centers. Width and depth are already expressed in characterHeight and retain their numerical magnitudes; do not apply the X-position scale to section widths.",
+    "widthDepthTransform": "identity_in_characterHeight_units"
+  },
+  "transformedCVR01HeadProfile": {
+    "center": [
+      0.012244897959183673,
+      0.875,
+      0.0
+    ],
+    "coordinateTransformApplied": true,
+    "sections": [
+      {
+        "center": [
+          0.012244897959183673,
+          0.815,
+          0.0
+        ],
+        "depth": 0.09,
+        "depthR1BCharacterHeight": 0.09,
+        "fitShape": "ellipse",
+        "position": 0.815,
+        "positionR1BCharacterHeight": 0.815,
+        "sectionFrame": "yx_cross_section",
+        "sourceCenterCVR01": [
+          0.5,
+          0.815,
+          0
+        ],
+        "width": 0.112,
+        "widthR1BCharacterHeight": 0.112
+      },
+      {
+        "center": [
+          0.012244897959183673,
+          0.865,
+          0.0
+        ],
+        "depth": 0.1,
+        "depthR1BCharacterHeight": 0.1,
+        "fitShape": "ellipse",
+        "position": 0.865,
+        "positionR1BCharacterHeight": 0.865,
+        "sectionFrame": "yx_cross_section",
+        "sourceCenterCVR01": [
+          0.5,
+          0.865,
+          0
+        ],
+        "width": 0.118,
+        "widthR1BCharacterHeight": 0.118
+      },
+      {
+        "center": [
+          0.012244897959183673,
+          0.917,
+          0.0
+        ],
+        "depth": 0.11,
+        "depthR1BCharacterHeight": 0.11,
+        "fitShape": "ellipse",
+        "position": 0.917,
+        "positionR1BCharacterHeight": 0.917,
+        "sectionFrame": "yx_cross_section",
+        "sourceCenterCVR01": [
+          0.5,
+          0.917,
+          0
+        ],
+        "width": 0.112,
+        "widthR1BCharacterHeight": 0.112
+      },
+      {
+        "center": [
+          0.012244897959183673,
+          0.968,
+          0.0
+        ],
+        "depth": 0.102,
+        "depthR1BCharacterHeight": 0.102,
+        "fitShape": "ellipse",
+        "position": 0.968,
+        "positionR1BCharacterHeight": 0.968,
+        "sectionFrame": "yx_cross_section",
+        "sourceCenterCVR01": [
+          0.5,
+          0.968,
+          0
+        ],
+        "width": 0.104,
+        "widthR1BCharacterHeight": 0.104
+      }
+    ],
+    "shape": "elliptic_loft",
+    "sourceUnitProvenance": "CVR-01 x center is normalized across front character bounds; y, section width and depth use characterHeight.",
+    "uncertainty": "HIGH"
+  }
+}

@@ -1,0 +1,1164 @@
+{
+  "characterId": "cvr01_stylized_adult_pilot",
+  "components": [
+    {
+      "boundLandmarksSourcePixels": {
+        "forehead_center": [
+          516.0,
+          111.0
+        ],
+        "hair_crown_front": [
+          493.0,
+          13.0
+        ]
+      },
+      "boundRegionMeasurements": [
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 62240.877715,
+            "meanInverseCharacterHeight": 1627.120358
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 40786,
+          "heightCharacterHeight": 0.147619,
+          "manualContourConfidence": "high",
+          "regionId": "front_hair_silhouette",
+          "sourcePixelBoundsXYWH": [
+            367,
+            13,
+            256,
+            217
+          ],
+          "widthCharacterHeight": 0.1741497
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 32130.614713,
+            "meanInverseCharacterHeight": 1535.95161
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 18781,
+          "heightCharacterHeight": 0.1020408,
+          "manualContourConfidence": "medium",
+          "regionId": "front_face_skin",
+          "sourcePixelBoundsXYWH": [
+            433,
+            92,
+            155,
+            150
+          ],
+          "widthCharacterHeight": 0.1054422
+        }
+      ],
+      "evidenceStatus": "INFERRED",
+      "id": "cranial_vault",
+      "label": "Cranial vault",
+      "landmarkIds": [
+        "hair_crown_front",
+        "forehead_center"
+      ],
+      "note": "Upper skull boundary is covered by hair; face/hair outlines do not reveal the full cranium.",
+      "regionIds": [
+        "front_hair_silhouette",
+        "front_face_skin"
+      ]
+    },
+    {
+      "boundLandmarksSourcePixels": {
+        "chin_lowest": [
+          515.0,
+          241.0
+        ],
+        "left_cheek_apex": [
+          434.0,
+          181.0
+        ],
+        "right_cheek_apex": [
+          589.0,
+          178.0
+        ]
+      },
+      "boundRegionMeasurements": [
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 32130.614713,
+            "meanInverseCharacterHeight": 1535.95161
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 18781,
+          "heightCharacterHeight": 0.1020408,
+          "manualContourConfidence": "medium",
+          "regionId": "front_face_skin",
+          "sourcePixelBoundsXYWH": [
+            433,
+            92,
+            155,
+            150
+          ],
+          "widthCharacterHeight": 0.1054422
+        }
+      ],
+      "evidenceStatus": "OBSERVED_WITH_INFERRED_HINGES",
+      "id": "jaw_mandible",
+      "label": "Mandible and chin",
+      "landmarkIds": [
+        "chin_lowest",
+        "left_cheek_apex",
+        "right_cheek_apex"
+      ],
+      "note": "Visible lower-face mask constrains the 2D boundary; mandibular hinge locations are inferred.",
+      "regionIds": [
+        "front_face_skin"
+      ]
+    },
+    {
+      "boundLandmarksSourcePixels": {
+        "left_brow_peak": [
+          472.0,
+          108.0
+        ],
+        "right_brow_peak": [
+          555.0,
+          109.0
+        ]
+      },
+      "boundRegionMeasurements": [
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 62240.877715,
+            "meanInverseCharacterHeight": 1627.120358
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 40786,
+          "heightCharacterHeight": 0.147619,
+          "manualContourConfidence": "high",
+          "regionId": "front_hair_silhouette",
+          "sourcePixelBoundsXYWH": [
+            367,
+            13,
+            256,
+            217
+          ],
+          "widthCharacterHeight": 0.1741497
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 32130.614713,
+            "meanInverseCharacterHeight": 1535.95161
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 18781,
+          "heightCharacterHeight": 0.1020408,
+          "manualContourConfidence": "medium",
+          "regionId": "front_face_skin",
+          "sourcePixelBoundsXYWH": [
+            433,
+            92,
+            155,
+            150
+          ],
+          "widthCharacterHeight": 0.1054422
+        }
+      ],
+      "evidenceStatus": "INFERRED",
+      "id": "temples",
+      "label": "Temporal planes",
+      "landmarkIds": [
+        "left_brow_peak",
+        "right_brow_peak"
+      ],
+      "note": "Hair hides the outer forehead/temple boundary.",
+      "regionIds": [
+        "front_hair_silhouette",
+        "front_face_skin"
+      ]
+    },
+    {
+      "boundLandmarksSourcePixels": {
+        "forehead_center": [
+          516.0,
+          111.0
+        ]
+      },
+      "boundRegionMeasurements": [
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 32130.614713,
+            "meanInverseCharacterHeight": 1535.95161
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 18781,
+          "heightCharacterHeight": 0.1020408,
+          "manualContourConfidence": "medium",
+          "regionId": "front_face_skin",
+          "sourcePixelBoundsXYWH": [
+            433,
+            92,
+            155,
+            150
+          ],
+          "widthCharacterHeight": 0.1054422
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 39037.198162,
+            "meanInverseCharacterHeight": 1739.064619
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 11321,
+          "heightCharacterHeight": 0.0972789,
+          "manualContourConfidence": "medium",
+          "regionId": "front_hair_swept_fringe",
+          "sourcePixelBoundsXYWH": [
+            374,
+            42,
+            175,
+            143
+          ],
+          "widthCharacterHeight": 0.1190476
+        }
+      ],
+      "evidenceStatus": "PARTLY_OBSERVED",
+      "id": "forehead",
+      "label": "Forehead plane",
+      "landmarkIds": [
+        "forehead_center"
+      ],
+      "note": "Visible forehead is partially bounded by the fringe; the hairline is not fully segmented.",
+      "regionIds": [
+        "front_face_skin",
+        "front_hair_swept_fringe"
+      ]
+    },
+    {
+      "boundLandmarksSourcePixels": {
+        "left_eye_center": [
+          473.0,
+          141.0
+        ],
+        "right_eye_center": [
+          553.0,
+          141.0
+        ]
+      },
+      "boundRegionMeasurements": [
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 422.642824,
+            "meanInverseCharacterHeight": 102.677688
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 855,
+          "heightCharacterHeight": 0.0183673,
+          "manualContourConfidence": "high",
+          "regionId": "front_eye_lid_left",
+          "sourcePixelBoundsXYWH": [
+            449,
+            129,
+            47,
+            27
+          ],
+          "widthCharacterHeight": 0.0319728
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 877.084088,
+            "meanInverseCharacterHeight": 96.869301
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 975,
+          "heightCharacterHeight": 0.0190476,
+          "manualContourConfidence": "high",
+          "regionId": "front_eye_lid_right",
+          "sourcePixelBoundsXYWH": [
+            526,
+            129,
+            50,
+            28
+          ],
+          "widthCharacterHeight": 0.0340136
+        }
+      ],
+      "evidenceStatus": "INFERRED",
+      "id": "eye_sockets",
+      "label": "Orbital sockets",
+      "landmarkIds": [
+        "left_eye_center",
+        "right_eye_center"
+      ],
+      "note": "Lid contours are observed; socket depth and bony orbit are not.",
+      "regionIds": [
+        "front_eye_lid_left",
+        "front_eye_lid_right"
+      ]
+    },
+    {
+      "boundLandmarksSourcePixels": {
+        "left_eye_inner_canthus": [
+          494.0,
+          143.0
+        ],
+        "left_eye_outer_canthus": [
+          450.0,
+          140.0
+        ],
+        "right_eye_inner_canthus": [
+          528.0,
+          144.0
+        ],
+        "right_eye_outer_canthus": [
+          574.0,
+          141.0
+        ]
+      },
+      "boundRegionMeasurements": [
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 422.642824,
+            "meanInverseCharacterHeight": 102.677688
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 855,
+          "heightCharacterHeight": 0.0183673,
+          "manualContourConfidence": "high",
+          "regionId": "front_eye_lid_left",
+          "sourcePixelBoundsXYWH": [
+            449,
+            129,
+            47,
+            27
+          ],
+          "widthCharacterHeight": 0.0319728
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 877.084088,
+            "meanInverseCharacterHeight": 96.869301
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 975,
+          "heightCharacterHeight": 0.0190476,
+          "manualContourConfidence": "high",
+          "regionId": "front_eye_lid_right",
+          "sourcePixelBoundsXYWH": [
+            526,
+            129,
+            50,
+            28
+          ],
+          "widthCharacterHeight": 0.0340136
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 838.640407,
+            "meanInverseCharacterHeight": 138.807738
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 466,
+          "heightCharacterHeight": 0.0129252,
+          "manualContourConfidence": "high",
+          "regionId": "front_eye_white_left",
+          "sourcePixelBoundsXYWH": [
+            455,
+            133,
+            36,
+            19
+          ],
+          "widthCharacterHeight": 0.0244898
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 482.402236,
+            "meanInverseCharacterHeight": 111.999674
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 570,
+          "heightCharacterHeight": 0.014966,
+          "manualContourConfidence": "high",
+          "regionId": "front_eye_white_right",
+          "sourcePixelBoundsXYWH": [
+            532,
+            132,
+            39,
+            22
+          ],
+          "widthCharacterHeight": 0.0265306
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 305.450835,
+            "meanInverseCharacterHeight": 159.240399
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 288,
+          "heightCharacterHeight": 0.014966,
+          "manualContourConfidence": "high",
+          "regionId": "front_iris_left",
+          "sourcePixelBoundsXYWH": [
+            464,
+            130,
+            17,
+            22
+          ],
+          "widthCharacterHeight": 0.0115646
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 542.694865,
+            "meanInverseCharacterHeight": 157.090095
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 345,
+          "heightCharacterHeight": 0.0156463,
+          "manualContourConfidence": "high",
+          "regionId": "front_iris_right",
+          "sourcePixelBoundsXYWH": [
+            543,
+            130,
+            20,
+            23
+          ],
+          "widthCharacterHeight": 0.0136054
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 1246.233333,
+            "meanInverseCharacterHeight": 284.540582
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 115,
+          "heightCharacterHeight": 0.0108844,
+          "manualContourConfidence": "high",
+          "regionId": "front_pupil_left",
+          "sourcePixelBoundsXYWH": [
+            469,
+            133,
+            10,
+            16
+          ],
+          "widthCharacterHeight": 0.0068027
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 7028.16568,
+            "meanInverseCharacterHeight": 1380.233437
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 144,
+          "heightCharacterHeight": 0.0122449,
+          "manualContourConfidence": "high",
+          "regionId": "front_pupil_right",
+          "sourcePixelBoundsXYWH": [
+            549,
+            132,
+            11,
+            18
+          ],
+          "widthCharacterHeight": 0.007483
+        }
+      ],
+      "evidenceStatus": "OBSERVED_2D_WITH_INFERRED_DEPTH",
+      "id": "eyeballs_and_lids",
+      "label": "Eyeballs and eyelids",
+      "landmarkIds": [
+        "left_eye_outer_canthus",
+        "left_eye_inner_canthus",
+        "right_eye_inner_canthus",
+        "right_eye_outer_canthus"
+      ],
+      "note": "Nested visible masks are retained separately; 3D globe curvature is a bounded hypothesis.",
+      "regionIds": [
+        "front_eye_lid_left",
+        "front_eye_lid_right",
+        "front_eye_white_left",
+        "front_eye_white_right",
+        "front_iris_left",
+        "front_iris_right",
+        "front_pupil_left",
+        "front_pupil_right"
+      ]
+    },
+    {
+      "boundLandmarksSourcePixels": {
+        "left_cheek_apex": [
+          434.0,
+          181.0
+        ],
+        "right_cheek_apex": [
+          589.0,
+          178.0
+        ]
+      },
+      "boundRegionMeasurements": [
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 32130.614713,
+            "meanInverseCharacterHeight": 1535.95161
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 18781,
+          "heightCharacterHeight": 0.1020408,
+          "manualContourConfidence": "medium",
+          "regionId": "front_face_skin",
+          "sourcePixelBoundsXYWH": [
+            433,
+            92,
+            155,
+            150
+          ],
+          "widthCharacterHeight": 0.1054422
+        }
+      ],
+      "evidenceStatus": "INFERRED_FROM_OBSERVED_APICES",
+      "id": "cheekbones",
+      "label": "Zygomatic/cheek planes",
+      "landmarkIds": [
+        "left_cheek_apex",
+        "right_cheek_apex"
+      ],
+      "note": "Surface planes and depth are inferred from 2D cheek landmarks.",
+      "regionIds": [
+        "front_face_skin"
+      ]
+    },
+    {
+      "boundLandmarksSourcePixels": {
+        "nose_bridge_center": [
+          512.0,
+          158.0
+        ],
+        "nose_tip": [
+          512.0,
+          172.0
+        ]
+      },
+      "boundRegionMeasurements": [
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 10847.870697,
+            "meanInverseCharacterHeight": 1343.659326
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 618,
+          "heightCharacterHeight": 0.0238095,
+          "manualContourConfidence": "medium",
+          "regionId": "front_nose_bridge",
+          "sourcePixelBoundsXYWH": [
+            501,
+            142,
+            23,
+            35
+          ],
+          "widthCharacterHeight": 0.0156463
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 582.532438,
+            "meanInverseCharacterHeight": 134.163647
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 448,
+          "heightCharacterHeight": 0.0129252,
+          "manualContourConfidence": "medium",
+          "regionId": "front_nose_tip",
+          "sourcePixelBoundsXYWH": [
+            497,
+            162,
+            30,
+            19
+          ],
+          "widthCharacterHeight": 0.0204082
+        }
+      ],
+      "evidenceStatus": "OBSERVED_2D_WITH_INFERRED_RELIEF",
+      "id": "nose_root_bridge_tip",
+      "label": "Nose root, bridge and tip",
+      "landmarkIds": [
+        "nose_bridge_center",
+        "nose_tip"
+      ],
+      "note": "Front contours constrain image-space shape; protrusion and underside are hypotheses.",
+      "regionIds": [
+        "front_nose_bridge",
+        "front_nose_tip"
+      ]
+    },
+    {
+      "boundLandmarksSourcePixels": {
+        "left_nostril": [
+          504.0,
+          174.0
+        ],
+        "right_nostril": [
+          520.0,
+          174.0
+        ]
+      },
+      "boundRegionMeasurements": [
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 3685.108751,
+            "meanInverseCharacterHeight": 656.536823
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 23,
+          "heightCharacterHeight": 0.0034014,
+          "manualContourConfidence": "low",
+          "regionId": "front_nostril_left",
+          "sourcePixelBoundsXYWH": [
+            501,
+            172,
+            7,
+            5
+          ],
+          "widthCharacterHeight": 0.0047619
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 3092.052446,
+            "meanInverseCharacterHeight": 589.089596
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 26,
+          "heightCharacterHeight": 0.0034014,
+          "manualContourConfidence": "low",
+          "regionId": "front_nostril_right",
+          "sourcePixelBoundsXYWH": [
+            516,
+            172,
+            8,
+            5
+          ],
+          "widthCharacterHeight": 0.0054422
+        }
+      ],
+      "evidenceStatus": "PARTLY_OBSERVED",
+      "id": "nose_wings",
+      "label": "Nasal wings and nostrils",
+      "landmarkIds": [
+        "left_nostril",
+        "right_nostril"
+      ],
+      "note": "Left nostril is low-contrast; wing boundaries are not separately segmented.",
+      "regionIds": [
+        "front_nostril_left",
+        "front_nostril_right"
+      ]
+    },
+    {
+      "boundLandmarksSourcePixels": {
+        "cupid_bow": [
+          512.0,
+          196.0
+        ],
+        "lower_lip_center": [
+          512.0,
+          208.0
+        ],
+        "mouth_left_corner": [
+          479.0,
+          197.0
+        ],
+        "mouth_right_corner": [
+          542.0,
+          197.0
+        ]
+      },
+      "boundRegionMeasurements": [
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 21192.314927,
+            "meanInverseCharacterHeight": 1472.336028
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 521,
+          "heightCharacterHeight": 0.0088435,
+          "manualContourConfidence": "high",
+          "regionId": "front_lip_upper",
+          "sourcePixelBoundsXYWH": [
+            477,
+            192,
+            68,
+            13
+          ],
+          "widthCharacterHeight": 0.0462585
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 2863.455632,
+            "meanInverseCharacterHeight": 180.076562
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 440,
+          "heightCharacterHeight": 0.0102041,
+          "manualContourConfidence": "high",
+          "regionId": "front_lip_lower",
+          "sourcePixelBoundsXYWH": [
+            484,
+            199,
+            56,
+            15
+          ],
+          "widthCharacterHeight": 0.0380952
+        }
+      ],
+      "evidenceStatus": "OBSERVED_2D_WITH_INFERRED_CAVITY",
+      "id": "mouth_and_lips",
+      "label": "Mouth and lips",
+      "landmarkIds": [
+        "mouth_left_corner",
+        "cupid_bow",
+        "mouth_right_corner",
+        "lower_lip_center"
+      ],
+      "note": "Lip masks and landmarks are visible; oral cavity depth and teeth are unknown.",
+      "regionIds": [
+        "front_lip_upper",
+        "front_lip_lower"
+      ]
+    },
+    {
+      "boundLandmarksSourcePixels": {
+        "left_ear_top": [
+          424.0,
+          148.0
+        ],
+        "right_ear_lobe": [
+          595.0,
+          186.0
+        ],
+        "right_ear_top": [
+          593.0,
+          143.0
+        ]
+      },
+      "boundRegionMeasurements": [
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 1374.517063,
+            "meanInverseCharacterHeight": 128.530429
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 806,
+          "heightCharacterHeight": 0.0306122,
+          "manualContourConfidence": "low",
+          "regionId": "front_ear_left",
+          "sourcePixelBoundsXYWH": [
+            419,
+            143,
+            23,
+            45
+          ],
+          "widthCharacterHeight": 0.0156463
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 15115.64488,
+            "meanInverseCharacterHeight": 1509.037466
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 951,
+          "heightCharacterHeight": 0.0340136,
+          "manualContourConfidence": "medium",
+          "regionId": "front_ear_right",
+          "sourcePixelBoundsXYWH": [
+            583,
+            140,
+            25,
+            50
+          ],
+          "widthCharacterHeight": 0.0170068
+        }
+      ],
+      "evidenceStatus": "PARTLY_OBSERVED",
+      "id": "ears",
+      "label": "Visible ear portions",
+      "landmarkIds": [
+        "left_ear_top",
+        "right_ear_top",
+        "right_ear_lobe"
+      ],
+      "note": "Screen-left ear is occluded by hair; rear ear geometry is unknown.",
+      "regionIds": [
+        "front_ear_left",
+        "front_ear_right"
+      ]
+    },
+    {
+      "boundLandmarksSourcePixels": {
+        "neck_scarf_occlusion": [
+          514.0,
+          258.0
+        ],
+        "neck_visible_top": [
+          514.0,
+          239.0
+        ]
+      },
+      "boundRegionMeasurements": [
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 18260.076805,
+            "meanInverseCharacterHeight": 1400.319847
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 3142,
+          "heightCharacterHeight": 0.0346939,
+          "manualContourConfidence": "medium",
+          "regionId": "front_neck_visible",
+          "sourcePixelBoundsXYWH": [
+            461,
+            225,
+            110,
+            51
+          ],
+          "widthCharacterHeight": 0.0748299
+        }
+      ],
+      "evidenceStatus": "PARTLY_OBSERVED",
+      "id": "neck",
+      "label": "Visible neck",
+      "landmarkIds": [
+        "neck_visible_top",
+        "neck_scarf_occlusion"
+      ],
+      "note": "Lower neck is occluded by scarf.",
+      "regionIds": [
+        "front_neck_visible"
+      ]
+    },
+    {
+      "boundLandmarksSourcePixels": {
+        "forehead_center": [
+          516.0,
+          111.0
+        ],
+        "hair_crown_front": [
+          493.0,
+          13.0
+        ]
+      },
+      "boundRegionMeasurements": [
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 62240.877715,
+            "meanInverseCharacterHeight": 1627.120358
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 40786,
+          "heightCharacterHeight": 0.147619,
+          "manualContourConfidence": "high",
+          "regionId": "front_hair_silhouette",
+          "sourcePixelBoundsXYWH": [
+            367,
+            13,
+            256,
+            217
+          ],
+          "widthCharacterHeight": 0.1741497
+        }
+      ],
+      "evidenceStatus": "INFERRED",
+      "id": "scalp_coverage",
+      "label": "Scalp coverage",
+      "landmarkIds": [
+        "hair_crown_front",
+        "forehead_center"
+      ],
+      "note": "Scalp boundary and coverage beneath locks are not directly measured.",
+      "regionIds": [
+        "front_hair_silhouette"
+      ]
+    },
+    {
+      "boundLandmarksSourcePixels": {
+        "hair_crown_front": [
+          493.0,
+          13.0
+        ],
+        "hair_sweep_tip_left": [
+          367.0,
+          154.0
+        ],
+        "hair_tip_right": [
+          622.0,
+          109.0
+        ]
+      },
+      "boundRegionMeasurements": [
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 62240.877715,
+            "meanInverseCharacterHeight": 1627.120358
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 40786,
+          "heightCharacterHeight": 0.147619,
+          "manualContourConfidence": "high",
+          "regionId": "front_hair_silhouette",
+          "sourcePixelBoundsXYWH": [
+            367,
+            13,
+            256,
+            217
+          ],
+          "widthCharacterHeight": 0.1741497
+        }
+      ],
+      "evidenceStatus": "OBSERVED_2D_SILHOUETTE",
+      "id": "primary_hair_mass",
+      "label": "Primary hair mass",
+      "landmarkIds": [
+        "hair_crown_front",
+        "hair_sweep_tip_left",
+        "hair_tip_right"
+      ],
+      "note": "Outer front silhouette is observed; rear depth and strand topology are unknown.",
+      "regionIds": [
+        "front_hair_silhouette"
+      ]
+    },
+    {
+      "boundLandmarksSourcePixels": {
+        "hair_crown_front": [
+          493.0,
+          13.0
+        ],
+        "hair_sweep_tip_left": [
+          367.0,
+          154.0
+        ],
+        "hair_tip_right": [
+          622.0,
+          109.0
+        ]
+      },
+      "boundRegionMeasurements": [
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 32366.942126,
+            "meanInverseCharacterHeight": 1722.785553
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 4208,
+          "heightCharacterHeight": 0.044898,
+          "manualContourConfidence": "medium",
+          "regionId": "front_hair_crown_lock",
+          "sourcePixelBoundsXYWH": [
+            432,
+            14,
+            128,
+            66
+          ],
+          "widthCharacterHeight": 0.0870748
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 39037.198162,
+            "meanInverseCharacterHeight": 1739.064619
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 11321,
+          "heightCharacterHeight": 0.0972789,
+          "manualContourConfidence": "medium",
+          "regionId": "front_hair_swept_fringe",
+          "sourcePixelBoundsXYWH": [
+            374,
+            42,
+            175,
+            143
+          ],
+          "widthCharacterHeight": 0.1190476
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 31241.522421,
+            "meanInverseCharacterHeight": 1744.832628
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 3461,
+          "heightCharacterHeight": 0.0802721,
+          "manualContourConfidence": "medium",
+          "regionId": "front_hair_left_wave",
+          "sourcePixelBoundsXYWH": [
+            366,
+            86,
+            70,
+            118
+          ],
+          "widthCharacterHeight": 0.047619
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 27453.296675,
+            "meanInverseCharacterHeight": 1910.065899
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 2824,
+          "heightCharacterHeight": 0.0537415,
+          "manualContourConfidence": "medium",
+          "regionId": "front_hair_right_temple_wave",
+          "sourcePixelBoundsXYWH": [
+            551,
+            54,
+            70,
+            79
+          ],
+          "widthCharacterHeight": 0.047619
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 12960.601224,
+            "meanInverseCharacterHeight": 1451.054012
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 1375,
+          "heightCharacterHeight": 0.0346939,
+          "manualContourConfidence": "medium",
+          "regionId": "front_hair_left_side_lock",
+          "sourcePixelBoundsXYWH": [
+            393,
+            148,
+            36,
+            51
+          ],
+          "widthCharacterHeight": 0.0244898
+        },
+        {
+          "2dBoundaryCurvatureInverseCharacterHeight": {
+            "maxInverseCharacterHeight": 17473.668306,
+            "meanInverseCharacterHeight": 1518.727223
+          },
+          "3dSurfaceCurvatureStatus": "UNKNOWN",
+          "areaPixels": 1063,
+          "heightCharacterHeight": 0.037415,
+          "manualContourConfidence": "medium",
+          "regionId": "front_hair_right_side_lock",
+          "sourcePixelBoundsXYWH": [
+            580,
+            139,
+            26,
+            55
+          ],
+          "widthCharacterHeight": 0.0176871
+        }
+      ],
+      "evidenceStatus": "OBSERVED_2D_GROUPS_WITH_INFERRED_FLOW",
+      "id": "secondary_hair_locks",
+      "label": "Secondary hair locks",
+      "landmarkIds": [
+        "hair_crown_front",
+        "hair_sweep_tip_left",
+        "hair_tip_right"
+      ],
+      "note": "Manual lock group masks are reused; centerlines, attachment direction and thickness remain candidate hypotheses.",
+      "regionIds": [
+        "front_hair_crown_lock",
+        "front_hair_swept_fringe",
+        "front_hair_left_wave",
+        "front_hair_right_temple_wave",
+        "front_hair_left_side_lock",
+        "front_hair_right_side_lock"
+      ]
+    }
+  ],
+  "coordinateFrame": {
+    "headLocal": "R1B character-height coordinates; x=(sourceX-512)/1470; y=(1510-sourceY)/1470; +Y up; +Z toward front",
+    "localFaceFrame": {
+      "originSourcePixels": [
+        513.0,
+        141.0
+      ],
+      "status": "OBSERVED_DERIVED_FROM_EYE_CENTERS",
+      "uAxisImagePixels": [
+        1.0,
+        0.0
+      ],
+      "vAxisImagePixels": [
+        -0.0,
+        1.0
+      ]
+    },
+    "sourceImage": "1024x1536 original front pixels; origin top-left; +Y down"
+  },
+  "evidenceTaxonomy": {
+    "INFERRED": "Scaffold anatomy, occluded attachments, curve direction, depth intervals and deformation candidates.",
+    "OBSERVED": "Supplied manual front mask/landmark coordinates and image-space measurements only.",
+    "UNKNOWN": "Hidden surface, unmeasured depth, physical strand topology, 3D curvature and unaligned multi-view registration."
+  },
+  "prohibitedClaims": [
+    "Manual semantic polygons are not ground-truth anatomy.",
+    "A procedural independent drawing is not evidence of 3D shape accuracy.",
+    "Side/back hypotheses are not aligned to the observed front."
+  ],
+  "schema": "TSA-EXVID-CVR01R1C-ANATOMICAL-STRUCTURE/v1.0",
+  "semanticEvidenceStatus": "MANUAL_R1_TRIAL_INPUT_NOT_USER_ACCEPTED",
+  "sourceBindings": {
+    "frontSha256": "08fc94c82bb0322e21d611b19a2acc75a41ffddecc20d965ff6dcc5bc92bbccc",
+    "r1AnnotationSha256": "540ce6d71596598df167bb719855afa542767cc0d7dec0193dec083c32655d0e",
+    "r1MeasurementSha256": "3a1b8eb70ac9518b0bd5bc65492136dcb862a9997d96f1100247f17fc76975cf",
+    "r1bConstructionSequence": "development/cvr01r/constructive/results/construction_sequence.json",
+    "r1bVolumetricPreparation": "development/cvr01r/constructive/results/volumetric_preparation.json",
+    "sideBackHypothesesSha256": "1097a20a08914a77a6d0bbabc0e548e3c2a5b0ca14cb11817b77e0f911c14235"
+  },
+  "sourceDeclaredOcclusions": [
+    {
+      "hiddenBy": "front_hair_silhouette",
+      "note": "Forehead/hairline and part of the screen-left temple are covered by hair.",
+      "region": "front_face_skin",
+      "view": "front"
+    },
+    {
+      "hiddenBy": "scarf",
+      "note": "Lower neck is covered; the scarf-to-neck boundary is not measurable.",
+      "region": "front_neck_visible",
+      "view": "front"
+    },
+    {
+      "hiddenBy": "front_hair_silhouette",
+      "note": "Only a small portion of the screen-left ear is visible.",
+      "region": "front_ear_left",
+      "view": "front"
+    },
+    {
+      "hiddenBy": "nose_tip_lighting",
+      "note": "Nostril boundary is low contrast and only approximately traceable.",
+      "region": "front_nostril_left",
+      "view": "front"
+    },
+    {
+      "hiddenBy": "side_hair_silhouette",
+      "note": "Hair hides the upper forehead and part of the temple.",
+      "region": "side_face_profile",
+      "view": "side_hypothesis"
+    },
+    {
+      "hiddenBy": "hair_and_collar",
+      "note": "Most of the back of the neck is hidden by the hair and raised collar.",
+      "region": "back_neck_visible",
+      "view": "back_hypothesis"
+    }
+  ],
+  "sourceNonMeasurements": [
+    {
+      "reason": "Single front image has no calibrated depth or stereo data.",
+      "subject": "head_depth",
+      "view": "front"
+    },
+    {
+      "reason": "Generated side illustration is an inferred reference, not a calibrated view.",
+      "subject": "side_depth",
+      "view": "side_hypothesis"
+    },
+    {
+      "reason": "Generated back illustration is an inferred reference, not verified ground truth.",
+      "subject": "back_geometry",
+      "view": "back_hypothesis"
+    },
+    {
+      "reason": "Painted strand highlights do not identify physically separable hair strands.",
+      "subject": "hair_strand_topology",
+      "view": "front"
+    }
+  ]
+}

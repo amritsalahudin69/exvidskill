@@ -1,0 +1,389 @@
+{
+  "deformationDependencies": [
+    {
+      "child": "cranial_vault",
+      "parent": "head_root",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "face_surface",
+      "parent": "cranial_vault",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "jaw_mandible",
+      "parent": "face_surface",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "forehead_plane",
+      "parent": "cranial_vault",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "temple_left",
+      "parent": "cranial_vault",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "temple_right",
+      "parent": "cranial_vault",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "cheek_left",
+      "parent": "face_surface",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "cheek_right",
+      "parent": "face_surface",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "eye_socket_left",
+      "parent": "face_surface",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "eye_socket_right",
+      "parent": "face_surface",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "eye_left",
+      "parent": "eye_socket_left",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "eye_right",
+      "parent": "eye_socket_right",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "eyelid_left",
+      "parent": "eye_socket_left",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "eyelid_right",
+      "parent": "eye_socket_right",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "nose_root",
+      "parent": "face_surface",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "nose_bridge",
+      "parent": "nose_root",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "nose_tip",
+      "parent": "nose_bridge",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "nose_wings",
+      "parent": "nose_tip",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "mouth",
+      "parent": "jaw_mandible",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "upper_lip",
+      "parent": "mouth",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "lower_lip",
+      "parent": "mouth",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "ear_left",
+      "parent": "cranial_vault",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "ear_right",
+      "parent": "cranial_vault",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "neck",
+      "parent": "jaw_mandible",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "scalp",
+      "parent": "cranial_vault",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "primary_hair_mass",
+      "parent": "scalp",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "crown_lock",
+      "parent": "primary_hair_mass",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "swept_fringe",
+      "parent": "primary_hair_mass",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "left_wave",
+      "parent": "primary_hair_mass",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "right_temple_wave",
+      "parent": "primary_hair_mass",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "left_side_lock",
+      "parent": "primary_hair_mass",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    },
+    {
+      "child": "right_side_lock",
+      "parent": "primary_hair_mass",
+      "relation": "DEFORMATION_DEPENDENCY",
+      "status": "INFERRED_CONSTRUCTIVE_ATTACHMENT"
+    }
+  ],
+  "landmarkBindings": {
+    "chin_lowest": "jaw_mandible",
+    "cupid_bow": "upper_lip",
+    "forehead_center": "forehead_plane",
+    "hair_crown_front": "crown_lock",
+    "hair_sweep_tip_left": "swept_fringe",
+    "hair_tip_right": "right_temple_wave",
+    "left_brow_peak": "temple_left",
+    "left_cheek_apex": "cheek_left",
+    "left_ear_top": "ear_left",
+    "left_eye_center": "eye_left",
+    "left_eye_inner_canthus": "eyelid_left",
+    "left_eye_outer_canthus": "eyelid_left",
+    "left_nostril": "nose_wings",
+    "lower_lip_center": "lower_lip",
+    "mouth_left_corner": "mouth",
+    "mouth_right_corner": "mouth",
+    "neck_scarf_occlusion": "neck",
+    "neck_visible_top": "neck",
+    "nose_bridge_center": "nose_bridge",
+    "nose_tip": "nose_tip",
+    "right_brow_peak": "temple_right",
+    "right_cheek_apex": "cheek_right",
+    "right_ear_lobe": "ear_right",
+    "right_ear_top": "ear_right",
+    "right_eye_center": "eye_right",
+    "right_eye_inner_canthus": "eyelid_right",
+    "right_eye_outer_canthus": "eyelid_right",
+    "right_nostril": "nose_wings"
+  },
+  "measuredRelationships": {
+    "eyeCenterSeparationPixels": 80.0,
+    "eyeCentersYDifferencePixels": 0.0,
+    "eyeMaskWidthLeftOverRight": 0.94,
+    "facialMidlineEvidence": "OBSERVED_DERIVED_FROM_MANUAL_LANDMARKS",
+    "facialMidlineSlopeImageXPerY": -0.0067688,
+    "facialMidlineSourcePoints": [
+      {
+        "fittedCenterlineX": 513.8373,
+        "landmarkId": "forehead_center",
+        "residualPixels": 2.1627,
+        "sourcePixels": [
+          516.0,
+          111.0
+        ]
+      },
+      {
+        "fittedCenterlineX": 513.5191,
+        "landmarkId": "nose_bridge_center",
+        "residualPixels": -1.5191,
+        "sourcePixels": [
+          512.0,
+          158.0
+        ]
+      },
+      {
+        "fittedCenterlineX": 513.4244,
+        "landmarkId": "nose_tip",
+        "residualPixels": -1.4244,
+        "sourcePixels": [
+          512.0,
+          172.0
+        ]
+      },
+      {
+        "fittedCenterlineX": 513.2619,
+        "landmarkId": "cupid_bow",
+        "residualPixels": -1.2619,
+        "sourcePixels": [
+          512.0,
+          196.0
+        ]
+      },
+      {
+        "fittedCenterlineX": 512.9573,
+        "landmarkId": "chin_lowest",
+        "residualPixels": 2.0427,
+        "sourcePixels": [
+          515.0,
+          241.0
+        ]
+      }
+    ]
+  },
+  "parentTransformProbe": {
+    "changedLandmarks": [
+      "chin_lowest",
+      "cupid_bow",
+      "left_cheek_apex",
+      "left_eye_center",
+      "left_eye_inner_canthus",
+      "left_eye_outer_canthus",
+      "left_nostril",
+      "lower_lip_center",
+      "mouth_left_corner",
+      "mouth_right_corner",
+      "neck_scarf_occlusion",
+      "neck_visible_top",
+      "nose_bridge_center",
+      "nose_tip",
+      "right_cheek_apex",
+      "right_eye_center",
+      "right_eye_inner_canthus",
+      "right_eye_outer_canthus",
+      "right_nostril"
+    ],
+    "override": {
+      "nodeId": "face_surface",
+      "translationPixels": [
+        8.0,
+        -3.0
+      ]
+    },
+    "sourceDataMutated": false,
+    "unchangedHairLandmark": "hair_crown_front",
+    "validation": "PASS"
+  },
+  "relationships": [
+    {
+      "constraint": "Face surface remains attached to cranial scaffold under parent transforms.",
+      "from": "cranial_vault",
+      "id": "cranial_face_attachment",
+      "status": "INFERRED",
+      "to": "face_surface",
+      "type": "parent_surface"
+    },
+    {
+      "constraint": "Visible jaw contour follows face mask; bilateral hinge pivots remain inferred near ears.",
+      "from": "jaw_mandible",
+      "id": "mandible_attachment",
+      "status": "MIXED_OBSERVED_INFERRED",
+      "to": "face_surface",
+      "type": "lower_boundary_and_hinge_hypothesis"
+    },
+    {
+      "constraint": "Use measured eye centers and preserve measured asymmetry; do not force mirror symmetry.",
+      "from": "eye_socket_left",
+      "id": "orbital_pair",
+      "status": "OBSERVED_2D_INFERRED_3D",
+      "to": "eye_socket_right",
+      "type": "paired_lateral_features"
+    },
+    {
+      "constraint": "Nose bridge/tip landmarks anchor to fitted face centerline; nose projection depth is hypothesis.",
+      "from": "nose_root",
+      "id": "nose_midline",
+      "status": "OBSERVED_2D_INFERRED_RELIEF",
+      "to": "nose_tip",
+      "type": "centerline_attachment"
+    },
+    {
+      "constraint": "Jaw-parent changes propagate to mouth and lip landmarks.",
+      "from": "mouth",
+      "id": "mouth_jaw",
+      "status": "INFERRED_CONSTRUCTIVE_DEPENDENCY",
+      "to": "jaw_mandible",
+      "type": "lower_face_dependency"
+    },
+    {
+      "constraint": "Visible ear masks bind to lateral frame; hidden left ear and both rear contours remain unknown.",
+      "from": "ear_left",
+      "id": "ear_temporal_attachment",
+      "status": "PARTLY_OBSERVED_INFERRED",
+      "to": "cranial_vault",
+      "type": "lateral_attachment"
+    },
+    {
+      "constraint": "Visible neck-top landmark follows jaw transform; scarf hides lower neck.",
+      "from": "neck",
+      "id": "neck_jaw_attachment",
+      "status": "PARTLY_OBSERVED",
+      "to": "jaw_mandible",
+      "type": "inferior_attachment"
+    },
+    {
+      "constraint": "Scalp coverage is a candidate beneath observed hair silhouette; no scalp mesh is emitted.",
+      "from": "scalp",
+      "id": "hair_scalp_coverage",
+      "status": "INFERRED",
+      "to": "cranial_vault",
+      "type": "coverage_attachment"
+    },
+    {
+      "constraint": "Each lock has a source-bound region, inferred root/tip direction, measured 2D width profile, and bounded thickness hypothesis.",
+      "from": "secondary_hair_locks",
+      "id": "hair_lock_flow",
+      "status": "OBSERVED_MASKS_INFERRED_FLOW",
+      "to": "primary_hair_mass",
+      "type": "flow_and_attachment"
+    }
+  ],
+  "schema": "TSA-EXVID-CVR01R1C-ANATOMICAL-RELATIONSHIPS/v1.0",
+  "sourceFrame": "Observed front image pixels; no cross-view alignment"
+}
