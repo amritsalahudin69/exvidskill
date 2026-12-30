@@ -1,0 +1,16 @@
+{
+  "files": {
+    "construction_contact_sheet.png": "343b5fa6182c84032affbd7e3c2485151633bab64b39997f5d6aede21bbb10b4",
+    "construction_overlay.png": "33a767c11e01f6d8b24a2d019f49b14c400defac4ce6156a6ae945895269059e",
+    "construction_overlay_full_reference.png": "3d15ed6f106c4cec4a1ae683f26760f7cbe36ccabd883f17889702ce3627c796",
+    "construction_sequence.json": "bc7adad7147a6f99aa04be26291d088a40c778ce35edcc10ecae4475175a99cf",
+    "stage_01.png": "88dc51b9b02a2eef2f9833ceae1ce194411e06dc8587356fab4a537bf525f60b",
+    "stage_02.png": "2d2a0c9f6149feb80320c778dd37a7ef2c9afd60e01034235c29cde96322bc07",
+    "stage_03.png": "fe5ddeaff6428171215fbf7d9bb7d81eab82ab89374fce6f87daf8aadf268d17",
+    "stage_04.png": "f580844fc265f8a188a75200002f56999e9f714fab110d676c96a21ef8551d14",
+    "stage_05.png": "9cb46e75d1996f9261168f2022c8b42fb2014e55c9c232575cf0d53371f9440e",
+    "stage_06.png": "0c58e2b9c8c5c9bc74ac480b0d6894d719edb4f15f31105ecc8c4df0b25e9255",
+    "volumetric_preparation.json": "69bd69f7dc06119b5767e93ff4fdbc0ded3877e562753933eb73031c52cc1eab"
+  },
+  "schema": "TSA-EXVID-CVR01R1B-OUTPUTS/v1.0"
+}

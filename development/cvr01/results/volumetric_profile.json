@@ -1,0 +1,489 @@
+{
+  "schema": "TSA-EXVID-CVR01/v1.0",
+  "characterId": "cvr01_stylized_adult_pilot",
+  "referenceBinding": {
+    "front": "08fc94c82bb0322e21d611b19a2acc75a41ffddecc20d965ff6dcc5bc92bbccc",
+    "sideBackHypotheses": "1097a20a08914a77a6d0bbabc0e548e3c2a5b0ca14cb11817b77e0f911c14235",
+    "annotationSchema": "1.0"
+  },
+  "coordinateSystem": {
+    "units": "characterHeight",
+    "origin": "[character front-center at character foot plane]",
+    "axes": {
+      "x": "front left to right",
+      "y": "foot to crown",
+      "z": "camera depth; positive is toward camera and negative is rearward"
+    }
+  },
+  "profiles": {
+    "head": {
+      "shape": "elliptic_loft",
+      "uncertainty": "HIGH",
+      "center": [
+        0.5,
+        0.875,
+        0
+      ],
+      "sections": [
+        {
+          "position": 0.815,
+          "width": 0.112,
+          "depth": 0.09,
+          "center": [
+            0.5,
+            0.815,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        },
+        {
+          "position": 0.865,
+          "width": 0.118,
+          "depth": 0.1,
+          "center": [
+            0.5,
+            0.865,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        },
+        {
+          "position": 0.917,
+          "width": 0.112,
+          "depth": 0.11,
+          "center": [
+            0.5,
+            0.917,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        },
+        {
+          "position": 0.968,
+          "width": 0.104,
+          "depth": 0.102,
+          "center": [
+            0.5,
+            0.968,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        }
+      ]
+    },
+    "neck": {
+      "shape": "elliptic_loft",
+      "uncertainty": "MEDIUM",
+      "center": [
+        0.5,
+        0.795,
+        0
+      ],
+      "sections": [
+        {
+          "position": 0.775,
+          "width": 0.078,
+          "depth": 0.06,
+          "center": [
+            0.5,
+            0.775,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        },
+        {
+          "position": 0.81,
+          "width": 0.08,
+          "depth": 0.064,
+          "center": [
+            0.5,
+            0.81,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        }
+      ]
+    },
+    "torso": {
+      "shape": "elliptic_loft",
+      "uncertainty": "MEDIUM",
+      "center": [
+        0.5,
+        0.68,
+        0
+      ],
+      "sections": [
+        {
+          "position": 0.58,
+          "width": 0.18,
+          "depth": 0.1,
+          "center": [
+            0.5,
+            0.58,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        },
+        {
+          "position": 0.67,
+          "width": 0.205,
+          "depth": 0.12,
+          "center": [
+            0.5,
+            0.67,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        },
+        {
+          "position": 0.76,
+          "width": 0.22,
+          "depth": 0.135,
+          "center": [
+            0.5,
+            0.76,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        }
+      ]
+    },
+    "pelvis": {
+      "shape": "elliptic_loft",
+      "uncertainty": "MEDIUM",
+      "center": [
+        0.5,
+        0.53,
+        0
+      ],
+      "sections": [
+        {
+          "position": 0.48,
+          "width": 0.22,
+          "depth": 0.15,
+          "center": [
+            0.5,
+            0.48,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        },
+        {
+          "position": 0.57,
+          "width": 0.21,
+          "depth": 0.145,
+          "center": [
+            0.5,
+            0.57,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        }
+      ]
+    },
+    "left_leg": {
+      "shape": "tapered_sweep",
+      "uncertainty": "MEDIUM",
+      "center": [
+        0.405,
+        0.32,
+        0
+      ],
+      "sections": [
+        {
+          "position": 0.1,
+          "width": 0.08,
+          "depth": 0.09,
+          "center": [
+            0.405,
+            0.1,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        },
+        {
+          "position": 0.15,
+          "width": 0.072,
+          "depth": 0.085,
+          "center": [
+            0.405,
+            0.15,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        },
+        {
+          "position": 0.32,
+          "width": 0.068,
+          "depth": 0.08,
+          "center": [
+            0.405,
+            0.32,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        },
+        {
+          "position": 0.47,
+          "width": 0.055,
+          "depth": 0.055,
+          "center": [
+            0.405,
+            0.47,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        }
+      ]
+    },
+    "right_leg": {
+      "shape": "tapered_sweep",
+      "uncertainty": "MEDIUM",
+      "center": [
+        0.595,
+        0.32,
+        0
+      ],
+      "sections": [
+        {
+          "position": 0.1,
+          "width": 0.08,
+          "depth": 0.09,
+          "center": [
+            0.595,
+            0.1,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        },
+        {
+          "position": 0.15,
+          "width": 0.072,
+          "depth": 0.085,
+          "center": [
+            0.595,
+            0.15,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        },
+        {
+          "position": 0.32,
+          "width": 0.068,
+          "depth": 0.08,
+          "center": [
+            0.595,
+            0.32,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        },
+        {
+          "position": 0.47,
+          "width": 0.055,
+          "depth": 0.055,
+          "center": [
+            0.595,
+            0.47,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        }
+      ]
+    },
+    "left_boot": {
+      "shape": "lofted_box_round",
+      "uncertainty": "MEDIUM",
+      "center": [
+        0.33,
+        0.05,
+        0
+      ],
+      "sections": [
+        {
+          "position": 0.015,
+          "width": 0.08,
+          "depth": 0.06,
+          "center": [
+            0.33,
+            0.015,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        },
+        {
+          "position": 0.13,
+          "width": 0.095,
+          "depth": 0.1,
+          "center": [
+            0.33,
+            0.13,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        }
+      ]
+    },
+    "right_boot": {
+      "shape": "lofted_box_round",
+      "uncertainty": "MEDIUM",
+      "center": [
+        0.67,
+        0.05,
+        0
+      ],
+      "sections": [
+        {
+          "position": 0.015,
+          "width": 0.08,
+          "depth": 0.06,
+          "center": [
+            0.67,
+            0.015,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        },
+        {
+          "position": 0.13,
+          "width": 0.095,
+          "depth": 0.1,
+          "center": [
+            0.67,
+            0.13,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        }
+      ]
+    },
+    "bag": {
+      "shape": "rounded_loft",
+      "uncertainty": "HIGH",
+      "center": [
+        0.34,
+        0.53,
+        -0.035
+      ],
+      "sections": [
+        {
+          "position": 0.48,
+          "width": 0.11,
+          "depth": 0.04,
+          "center": [
+            0.34,
+            0.48,
+            -0.035
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        },
+        {
+          "position": 0.58,
+          "width": 0.105,
+          "depth": 0.05,
+          "center": [
+            0.34,
+            0.58,
+            -0.035
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        }
+      ]
+    },
+    "scarf": {
+      "shape": "thin_cloth_loft",
+      "uncertainty": "MEDIUM",
+      "center": [
+        0.5,
+        0.785,
+        -0.02
+      ],
+      "sections": [
+        {
+          "position": 0.71,
+          "width": 0.15,
+          "depth": 0.025,
+          "center": [
+            0.5,
+            0.71,
+            -0.02
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        },
+        {
+          "position": 0.825,
+          "width": 0.13,
+          "depth": 0.035,
+          "center": [
+            0.5,
+            0.825,
+            -0.02
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        }
+      ]
+    },
+    "strap": {
+      "shape": "curved_strip",
+      "uncertainty": "HIGH",
+      "center": [
+        0.48,
+        0.58,
+        0
+      ],
+      "sections": [
+        {
+          "position": 0.52,
+          "width": 0.025,
+          "depth": 0.01,
+          "center": [
+            0.48,
+            0.52,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        },
+        {
+          "position": 0.69,
+          "width": 0.025,
+          "depth": 0.01,
+          "center": [
+            0.48,
+            0.69,
+            0
+          ],
+          "sectionFrame": "yx_cross_section",
+          "fitShape": "ellipse"
+        }
+      ]
+    }
+  }
+}

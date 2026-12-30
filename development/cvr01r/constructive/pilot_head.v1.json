@@ -1,0 +1,69 @@
+{
+  "schema": "TSA-EXVID-CVR01R1B-PILOT-HEAD/v1.0",
+  "characterId": "cvr01_stylized_adult_pilot",
+  "sourceBindings": {
+    "front": "08fc94c82bb0322e21d611b19a2acc75a41ffddecc20d965ff6dcc5bc92bbccc",
+    "sideBackHypotheses": "1097a20a08914a77a6d0bbabc0e548e3c2a5b0ca14cb11817b77e0f911c14235",
+    "perceptionAnnotation": "development/cvr01r/perception/annotations.v1.json",
+    "perceptionMeasurements": "development/cvr01r/perception/results/measurements.json"
+  },
+  "units": {
+    "2d": "original source-image pixels; origin top-left; +Y down",
+    "normalized3d": "characterHeight; origin foot plane; +Y up; +Z toward observed front",
+    "pixelsPerCharacterHeight": 1470,
+    "pixelsPerCharacterHeightProvenance": "CVR-01 front character bounds [280,40,780,1510]; scale only, not a head-depth measurement"
+  },
+  "constructionStages": [
+    {"id":"01_basic_shapes","title":"01 - Basic form scaffold","dependsOn":[],"adds":["cranium_oval","jaw_wedge","hair_mass_oval","ear_anchors"]},
+    {"id":"02_structural_proportions","title":"02 - Measured silhouette and proportions","dependsOn":["01_basic_shapes"],"adds":["face_contour","face_bounds","eye_pair","chin_anchor","feature_spacings"]},
+    {"id":"03_local_axes_and_guides","title":"03 - Local frame and construction guides","dependsOn":["02_structural_proportions"],"adds":["eye_axis","facial_centerline","local_frame_axes","landmark_guides"]},
+    {"id":"04_facial_relationships","title":"04 - Facial planes and feature relationships","dependsOn":["03_local_axes_and_guides"],"adds":["brows","eye_sockets","eyelids","sclera_iris_pupil","cheeks","nose","lips","ears","neck_attachment"]},
+    {"id":"05_detailed_contours","title":"05 - Hair locks and fitted contours","dependsOn":["04_facial_relationships"],"adds":["hair_outer_contour","crown_lock","swept_fringe","side_waves","feature_bezier_fits"]},
+    {"id":"06_refined_composition","title":"06 - Refined 2D composition against source","dependsOn":["05_detailed_contours"],"adds":["all_source_bound_masks","all_landmarks","occlusion_notes","reprojection_checks"]}
+  ],
+  "shapeParameters": {
+    "contourFitEpsilonPixels": 1.5,
+    "bezierSamplesPerEdge": 8,
+    "scaffoldColor": "#53d6c5",
+    "structureColor": "#efc45c",
+    "guideColor": "#42c5f5",
+    "featureColor": "#ff7c91",
+    "contourColor": "#b894ff",
+    "finalColor": "#ffcc55",
+    "eyeLineLocalOverridePixels": 0.0
+  },
+  "featureRegions": {
+    "face":"front_face_skin",
+    "hair":"front_hair_silhouette",
+    "hairLocks":["front_hair_crown_lock","front_hair_swept_fringe","front_hair_left_wave","front_hair_right_temple_wave","front_hair_left_side_lock","front_hair_right_side_lock"],
+    "eyes":["front_eye_lid_left","front_eye_lid_right"],
+    "eyeNested":["front_eye_white_left","front_iris_left","front_pupil_left","front_eye_white_right","front_iris_right","front_pupil_right"],
+    "brows":["front_brow_left","front_brow_right"],
+    "nose":["front_nose_bridge","front_nose_tip","front_nostril_left","front_nostril_right"],
+    "lips":["front_lip_upper","front_lip_lower"],
+    "ears":["front_ear_left","front_ear_right"],
+    "neck":"front_neck_visible"
+  },
+  "projectionModel": {
+    "referenceProjection":"orthographic",
+    "orthographicPixelsPerUnit":1470,
+    "perspectiveCameraDistanceCharacterHeights":2.8,
+    "perspectiveFocalLengthPixels":4116,
+    "cameraModelProvenance":"Perspective parameters are an initial, adjustable projection scaffold calibrated only to the 1470px full-character height scale; they are not camera calibration from the illustration.",
+    "nominalFrontPoseDegrees":{"yaw":0.0,"pitch":0.0,"roll":0.0},
+    "poseStatus":"Nominal frontal registration pose only. Front-image roll can be derived from the two eye centers. Yaw and pitch are not identifiable from the uncalibrated single front view; side/back panels are unaligned hypotheses."
+  },
+  "volumetricPreparation": {
+    "status":"PREPARATION_ONLY_NO_MESH",
+    "frontWidthSectionsFromMaskRows":[100,110,120,130,140,150,160,170,180,190,200,210,220,230,240],
+    "depthPolicy":"Use the existing CVR-01 head sections as high-uncertainty cranial depth hypotheses without fitting or promoting them. Face/jaw/nose/eye/hair depths are not measured by the front mask. Keep depth values null unless an explicitly labeled hypothesis is accepted.",
+    "componentPlans":[
+      {"id":"cranium","shape":"CVR01 elliptic loft sections","centerOrientation":"CVR01 head profile frame; local X across face, Y up, Z front","crossSections":"Reuse bound CVR-01 head sections unchanged","surfaceDeformation":"Section-local refinement is a future candidate only; preserve inherited profile uncertainty","depthSource":"existing CVR-01 profile; HIGH uncertainty hypothesis","attachment":"neck at visible lower head boundary"},
+      {"id":"jaw_chin","shape":"front-mask contour with horizontal width samples","centerOrientation":"R1B face-local frame","crossSections":"Measured 2D mask spans by source-image row; depth null","surfaceDeformation":"Future variable-depth contour surface; no depth or displacement values selected","depthSource":"UNMEASURED; side panel is not aligned or calibrated","attachment":"lower cranium contour; chin landmark"},
+      {"id":"cheeks_eye_sockets","shape":"contour-derived patches and almond/crescent construction guides","centerOrientation":"R1B eye axis and facial centerline","crossSections":"2D source contours; depth null","surfaceDeformation":"Future local contour displacement only after depth evidence; no offsets supplied","depthSource":"UNMEASURED","attachment":"front face mask and measured eye/canthus landmarks"},
+      {"id":"nose_lips","shape":"contour-derived curves and nested feature masks","centerOrientation":"R1B facial centerline","crossSections":"2D masks only; depth null","surfaceDeformation":"Future feature relief candidate; depth and relief amplitudes remain null","depthSource":"UNMEASURED","attachment":"nose bridge/tip, nostril, cupid-bow, lip and mouth landmarks"},
+      {"id":"hair_volume_locks","shape":"observed outer silhouette plus individually traced 2D lock groups","centerOrientation":"front scalp contour; rear extent remains inferred","crossSections":"front silhouette only; no invented rear sections","surfaceDeformation":"Future lock-local surface shaping requires accepted side/rear evidence","depthSource":"UNMEASURED","attachment":"scalp boundary and visible side-lock contours"},
+      {"id":"neck","shape":"visible neck contour","centerOrientation":"front face-local frame","crossSections":"visible 2D boundary only","surfaceDeformation":"Future swept surface requires depth evidence and scarf boundary handling","depthSource":"UNMEASURED","attachment":"jaw/chin above; scarf occlusion below"}
+    ]
+  }
+}

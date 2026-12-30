@@ -1,0 +1,682 @@
+{
+  "schema_version": 4,
+  "project_id": "72edbcfe-3033-4bbd-beb0-a9e822a23d1a",
+  "repository_path": "C:\\Users\\HWI-ADMIN\\Documents\\amritsalahudin\\hehehe\\exvidskill",
+  "created_at": "2026-12-30T06:00:09+00:00",
+  "current_session_id": null,
+  "revision": 31,
+  "sessions": [
+    {
+      "session_id": "exvid-cvr01r1",
+      "title": "EXVID-CVR-01R.1 visual perception",
+      "status": "closed",
+      "created_at": "2026-12-30T07:34:46+00:00",
+      "updated_at": "2026-12-30T07:42:02+00:00",
+      "closed_at": "2026-12-30T07:42:02+00:00",
+      "task_ids": [
+        "exvid-cvr01r1-visual-perception",
+        "cvr01r1-perception"
+      ]
+    },
+    {
+      "session_id": "exvid-cvr01r1b",
+      "title": "EXVID-CVR-01R.1B constructive shape intelligence",
+      "status": "closed",
+      "created_at": "2026-12-30T07:52:25+00:00",
+      "updated_at": "2026-12-30T08:03:58+00:00",
+      "closed_at": "2026-12-30T08:03:58+00:00",
+      "task_ids": [
+        "cvr01r1b-constructive"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "exvid-cvr01r1-visual-perception",
+      "project_id": "72edbcfe-3033-4bbd-beb0-a9e822a23d1a",
+      "title": "CVR-01R.1 head visual perception",
+      "goal": "Produce traceable manual head-region segmentation, landmarks, pixel measurements, overlays, and limitations without geometry reconstruction.",
+      "status": "cancelled",
+      "responsible_session_id": "exvid-cvr01r1",
+      "acceptance_criteria": [
+        "All front-view mask contours map to original 1024x1536 pixel coordinates and reference hash.",
+        "Side and back are recorded separately as inferred views with no coordinate alignment.",
+        "Measurement utility deterministically derives area, perimeter, centroid, bounds, and normalized coordinates from masks.",
+        "Visual overlays are inspected; no 3D geometry is generated."
+      ],
+      "changed_files": [],
+      "validation_evidence": [],
+      "decisions": [],
+      "blockers": [
+        "Superseded before changes because initial task record used a mistyped folder path; replacement task points to development/cvr01r/perception."
+      ],
+      "created_at": "2026-12-30T07:34:46+00:00",
+      "updated_at": "2026-12-30T07:41:45+00:00",
+      "revision": 2,
+      "history": [
+        {
+          "revision": 1,
+          "status": "todo",
+          "timestamp": "2026-12-30T07:34:46+00:00",
+          "summary": "Task created"
+        },
+        {
+          "revision": 2,
+          "status": "cancelled",
+          "timestamp": "2026-12-30T07:41:45+00:00",
+          "summary": "Task updated"
+        }
+      ]
+    },
+    {
+      "task_id": "cvr01r1-perception",
+      "project_id": "72edbcfe-3033-4bbd-beb0-a9e822a23d1a",
+      "title": "CVR-01R.1 head visual perception",
+      "goal": "Produce traceable manual head-region segmentation, landmarks, pixel measurements, overlays, and limitations without geometry reconstruction.",
+      "status": "done",
+      "responsible_session_id": "exvid-cvr01r1",
+      "acceptance_criteria": [
+        "All front-view mask contours map to original 1024x1536 pixel coordinates and verified source hash.",
+        "Side and back remain separate inferred frames with no coordinate alignment.",
+        "Reusable measurement utility deterministically derives area, perimeter, centroid, bounds, contours, and normalized coordinates.",
+        "Generated overlays are visually inspected; no 3D geometry is generated."
+      ],
+      "changed_files": [
+        "development/cvr01r/perception/annotations.v1.json",
+        "development/cvr01r/perception/measure_perception.py",
+        "development/cvr01r/perception/tests/test_measure_perception.py",
+        "development/cvr01r/perception/TSA_EXVID_CVR01R1_PERCEPTION_REPORT.md",
+        "development/cvr01r/perception/results/measurements.json",
+        "development/cvr01r/perception/results/artifact_manifest.json",
+        "development/cvr01r/perception/results/head_detail_contact_sheet.png",
+        "development/cvr01r/perception/results/front_segmentation_overlay.png"
+      ],
+      "validation_evidence": [
+        "3/3 targeted measurement tests passed.",
+        "Full source run produced 38 masks and 33 landmarks; reference, annotation, utility and artifact hashes verified.",
+        "Front/contact sheet and separate inferred-view overlays visually inspected; user acceptance remains pending."
+      ],
+      "decisions": [
+        "d06f2c66-550c-4868-bce9-8fe34457e1bb"
+      ],
+      "blockers": [
+        "Do not proceed to volumetric reconstruction until the user accepts the image-space perception candidate."
+      ],
+      "created_at": "2026-12-30T07:41:45+00:00",
+      "updated_at": "2026-12-30T07:42:01+00:00",
+      "revision": 2,
+      "history": [
+        {
+          "revision": 1,
+          "status": "todo",
+          "timestamp": "2026-12-30T07:41:45+00:00",
+          "summary": "Task created"
+        },
+        {
+          "revision": 2,
+          "status": "done",
+          "timestamp": "2026-12-30T07:42:01+00:00",
+          "summary": "Task updated"
+        }
+      ]
+    },
+    {
+      "task_id": "cvr01r1b-constructive",
+      "project_id": "72edbcfe-3033-4bbd-beb0-a9e822a23d1a",
+      "title": "CVR-01R.1B constructive shape analysis",
+      "goal": "Build a reusable source-bound 2D constructive analysis from the supplied provisional CVR-01R.1 candidate data and prepare hypothesis-only volumetric inputs, without creating a 3D mesh.",
+      "status": "done",
+      "responsible_session_id": "exvid-cvr01r1b",
+      "acceptance_criteria": [
+        "All visual inputs remain bound to the existing CVR-01R.1 annotations, masks and original source hashes.",
+        "Six cumulative construction steps are generated and visually compared to the original head.",
+        "Reusable shape/projection operations and local parameter isolation are executable and tested.",
+        "Depth and multi-view orientation remain labeled as hypotheses; no full 3D mesh is emitted."
+      ],
+      "changed_files": [
+        "development/cvr01r/constructive/pilot_head.v1.json",
+        "development/cvr01r/constructive/shape_library.py",
+        "development/cvr01r/constructive/build_constructive.py",
+        "development/cvr01r/constructive/tests/test_shape_library.py",
+        "development/cvr01r/constructive/TSA_EXVID_CVR01R1B_CONSTRUCTIVE_REPORT.md",
+        "development/cvr01r/constructive/results/construction_contact_sheet.png",
+        "development/cvr01r/constructive/results/construction_overlay.png",
+        "development/cvr01r/constructive/results/construction_overlay_full_reference.png",
+        "development/cvr01r/constructive/results/construction_sequence.json",
+        "development/cvr01r/constructive/results/volumetric_preparation.json",
+        "development/cvr01r/constructive/results/artifact_manifest.json",
+        "development/cvr01r/constructive/results/stage_01.png",
+        "development/cvr01r/constructive/results/stage_02.png",
+        "development/cvr01r/constructive/results/stage_03.png",
+        "development/cvr01r/constructive/results/stage_04.png",
+        "development/cvr01r/constructive/results/stage_05.png",
+        "development/cvr01r/constructive/results/stage_06.png"
+      ],
+      "validation_evidence": [
+        "python -m unittest discover -s tests -v: 6 focused tests passed.",
+        "Generator produced 6 cumulative stages, 29 front regions and 28 front landmarks; contour fit max bidirectional residual 1.4573 px under 1.5 px tolerance.",
+        "Orthographic and nominal perspective registration reprojection maximum: 0.0 px; depth remains explicitly unknown.",
+        "Repeated generation produced identical artifact hash manifest.",
+        "Manual visual inspection of contact sheet and overlay performed; this is not semantic-perception acceptance.",
+        "All 28 front landmarks include source pixels, orthographic/perspective projected pixels, and camera-plane visibility state; true surface occlusion is explicitly not computed.",
+        "Component-specific surface-deformation methods are listed as future candidates with unmeasured depth/displacement left unspecified."
+      ],
+      "decisions": [
+        "8df9f8ad-6257-4612-9a8d-f3e144215969"
+      ],
+      "blockers": [],
+      "created_at": "2026-12-30T07:52:26+00:00",
+      "updated_at": "2026-12-30T08:03:42+00:00",
+      "revision": 4,
+      "history": [
+        {
+          "revision": 1,
+          "status": "todo",
+          "timestamp": "2026-12-30T07:52:26+00:00",
+          "summary": "Task created"
+        },
+        {
+          "revision": 2,
+          "status": "in_progress",
+          "timestamp": "2026-12-30T07:59:50+00:00",
+          "summary": "Task updated"
+        },
+        {
+          "revision": 3,
+          "status": "done",
+          "timestamp": "2026-12-30T08:01:52+00:00",
+          "summary": "Task updated"
+        },
+        {
+          "revision": 4,
+          "status": "done",
+          "timestamp": "2026-12-30T08:03:42+00:00",
+          "summary": "Task updated"
+        }
+      ]
+    }
+  ],
+  "brainstorms": [
+    {
+      "brainstorm_id": "cvr02-character-construction",
+      "project_id": "72edbcfe-3033-4bbd-beb0-a9e822a23d1a",
+      "title": "CVR-02 procedural character construction",
+      "problem": "CVR-01 volume and segment data must become native reusable mesh geometry",
+      "goals": [
+        "Build and validate one native character without rigging or scene production"
+      ],
+      "constraints": [
+        "Preserve immutable CVR-01 image hashes and source data",
+        "Keep canonical skills and Stable runtime unchanged"
+      ],
+      "known_facts": [
+        "CVR-01 contains 21 segments and 11 volume profiles",
+        "The 21 CVR-01 segment inputs plus two derived forearms produce 23 mesh nodes"
+      ],
+      "assumptions": [
+        "Manual contour refinement may improve visible silhouette but remains hypothesis"
+      ],
+      "candidates": [
+        "Use loft and sweep for organic body volumes",
+        "Use contour extrusion and curved ribbons for clothing and accessories",
+        "Manual contour refinement"
+      ],
+      "risks": [
+        "Visual fidelity remains unverified without user visual acceptance",
+        "Hidden anatomy and rear geometry remain inferred",
+        "Visual fidelity not accepted by user"
+      ],
+      "tradeoffs": [
+        "The proof is geometry-native and reusable but visual fidelity remains partial",
+        "Mesh validity and visual fidelity are separate gates"
+      ],
+      "feasibility": "Native proof complete; visual acceptance remains outside CVR-02",
+      "status": "APPROVED",
+      "selected_solution": "Use loft and sweep for organic body volumes",
+      "decision_id": "6e074c70-93d6-47d6-b279-b4fe104b805a",
+      "revision": 4,
+      "created_at": "2026-12-30T07:03:42+00:00",
+      "updated_at": "2026-12-30T07:05:11+00:00",
+      "history": [
+        {
+          "revision": 1,
+          "status": "DRAFT",
+          "timestamp": "2026-12-30T07:03:42+00:00",
+          "summary": "Brainstorm created"
+        },
+        {
+          "revision": 2,
+          "status": "EVALUATED",
+          "timestamp": "2026-12-30T07:04:35+00:00",
+          "summary": "Brainstorm evaluated"
+        },
+        {
+          "revision": 3,
+          "status": "APPROVED",
+          "timestamp": "2026-12-30T07:04:57+00:00",
+          "summary": "Brainstorm evaluated"
+        },
+        {
+          "revision": 4,
+          "status": "APPROVED",
+          "timestamp": "2026-12-30T07:05:11+00:00",
+          "summary": "Decision accepted"
+        }
+      ]
+    },
+    {
+      "brainstorm_id": "cvr01r1-head-perception",
+      "project_id": "72edbcfe-3033-4bbd-beb0-a9e822a23d1a",
+      "title": "CVR-01R.1 manual head perception",
+      "problem": "CVR-01 annotations contain head-feature locations that appear displaced from the supplied source image; an auditable perception stage is needed before any further reconstruction.",
+      "goals": [
+        "Separate visible semantic interpretation from deterministic mask measurement for the pilot head.",
+        "Keep front observation and side/back hypotheses in separate coordinate frames."
+      ],
+      "constraints": [
+        "No mesh, volume reconstruction, scene, canonical skill change, or cross-view alignment.",
+        "Preserve the accepted source image bytes and original pixel coordinates."
+      ],
+      "known_facts": [
+        "Front source SHA-256 is 08fc94c82bb0322e21d611b19a2acc75a41ffddecc20d965ff6dcc5bc92bbccc.",
+        "No local semantic perception model/provider was available; OpenCV and Pillow are installed.",
+        "The user rejected CVR-02 and CVR-02R construction attempts for visual failure."
+      ],
+      "assumptions": [
+        "Manually traced polygons are useful as reviewable candidate segmentation, but require user acceptance."
+      ],
+      "candidates": [
+        "Use installed semantic vision provider if available and authorized.",
+        "Use manually traced source-coordinate polygons and let a deterministic utility rasterize and measure them.",
+        "Automated semantic segmentation is not currently available locally and was not fetched or introduced as a dependency."
+      ],
+      "risks": [
+        "Manual contour placement can be visually plausible but inaccurate; do not treat it as provider-grade or ground truth.",
+        "Side/back are inferred panels without proven alignment to front.",
+        "Do not treat contour metrics as proof of semantic accuracy or as ground truth."
+      ],
+      "tradeoffs": [
+        "Manual contours are inspectable and repeatable but carry subjective boundary uncertainty; side/back remain separate hypotheses.",
+        "No provider capability is claimed; review remains required before reconstruction."
+      ],
+      "feasibility": "Bounded manual perception and deterministic raster measurement are implemented; uncertainty and acceptance gate remain explicit.",
+      "status": "APPROVED",
+      "selected_solution": "Use manually traced source-coordinate polygons and let a deterministic utility rasterize and measure them.",
+      "decision_id": "d06f2c66-550c-4868-bce9-8fe34457e1bb",
+      "revision": 4,
+      "created_at": "2026-12-30T07:40:08+00:00",
+      "updated_at": "2026-12-30T07:41:17+00:00",
+      "history": [
+        {
+          "revision": 1,
+          "status": "DRAFT",
+          "timestamp": "2026-12-30T07:40:08+00:00",
+          "summary": "Brainstorm created"
+        },
+        {
+          "revision": 2,
+          "status": "EVALUATED",
+          "timestamp": "2026-12-30T07:40:51+00:00",
+          "summary": "Brainstorm evaluated"
+        },
+        {
+          "revision": 3,
+          "status": "APPROVED",
+          "timestamp": "2026-12-30T07:41:09+00:00",
+          "summary": "Brainstorm evaluated"
+        },
+        {
+          "revision": 4,
+          "status": "APPROVED",
+          "timestamp": "2026-12-30T07:41:17+00:00",
+          "summary": "Decision accepted"
+        }
+      ]
+    },
+    {
+      "brainstorm_id": "cvr01r1b-constructive-shape",
+      "project_id": "72edbcfe-3033-4bbd-beb0-a9e822a23d1a",
+      "title": "CVR-01R.1B source-bound constructive head analysis",
+      "problem": "CVR-02 and CVR-02R visual failures show that valid meshes do not establish correct visual perception; CVR-01R.1 is manually annotated and remains awaiting visual review.",
+      "goals": [
+        "Provide a reusable, inspectable 2D constructive sequence and prepare explicit, provenance-bound shape/depth data without creating a mesh."
+      ],
+      "constraints": [
+        "Use only CVR-01R.1 manual masks, landmarks, and original source bindings; do not infer semantic accuracy.",
+        "Keep side/back panels unaligned and depth unknown unless explicitly sourced as a high-uncertainty CVR-01 hypothesis.",
+        "Stop before CVR-01R.2 and do not alter canonical skills or Stable runtime."
+      ],
+      "known_facts": [
+        "The front view contains 29 manual regions and 28 landmarks; the full perception package has 38 masks and 33 landmarks across views.",
+        "The CVR-01 head profile has four sections and HIGH uncertainty."
+      ],
+      "assumptions": [
+        "A measured eye-line local frame and a bounded contour residual can make 2D construction relationships inspectable without claiming 3D fidelity."
+      ],
+      "candidates": [
+        "Continue directly to 3D reconstruction: rejected because the requested milestone is perception/construction intelligence and prior 3D candidates were visually rejected.",
+        "Use a learned semantic vision model: not used because no provider is established by the bound CVR-01R.1 source evidence.",
+        "Source-bound 2D constructive sequence with reusable shape/projection operations and hypothesis-only volumetric preparation."
+      ],
+      "risks": [
+        "Manual source masks may be perceptually wrong; downstream shapes inherit that uncertainty.",
+        "Manual CVR-01R.1 semantics remain unaccepted and may be incorrect; depth, yaw and pitch remain unresolved."
+      ],
+      "tradeoffs": [
+        "The simplified cubic is adaptively refined to observed contour vertices, or falls back to the exact observed polyline, to preserve the stated tolerance; intricate contours can retain more points."
+      ],
+      "feasibility": "Implemented and verified: six deterministic source-bound stages; 29 front regions and 28 front landmarks; contour residual bounded by 1.5 px; 6 focused tests pass. No 3D geometry is emitted.",
+      "status": "APPROVED",
+      "selected_solution": "Source-bound 2D constructive sequence with reusable shape/projection operations and hypothesis-only volumetric preparation.",
+      "decision_id": "8df9f8ad-6257-4612-9a8d-f3e144215969",
+      "revision": 4,
+      "created_at": "2026-12-30T07:59:51+00:00",
+      "updated_at": "2026-12-30T08:01:11+00:00",
+      "history": [
+        {
+          "revision": 1,
+          "status": "DRAFT",
+          "timestamp": "2026-12-30T07:59:51+00:00",
+          "summary": "Brainstorm created"
+        },
+        {
+          "revision": 2,
+          "status": "EVALUATED",
+          "timestamp": "2026-12-30T08:00:43+00:00",
+          "summary": "Brainstorm evaluated"
+        },
+        {
+          "revision": 3,
+          "status": "APPROVED",
+          "timestamp": "2026-12-30T08:00:58+00:00",
+          "summary": "Brainstorm evaluated"
+        },
+        {
+          "revision": 4,
+          "status": "APPROVED",
+          "timestamp": "2026-12-30T08:01:11+00:00",
+          "summary": "Decision accepted"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "6e074c70-93d6-47d6-b279-b4fe104b805a",
+      "project_id": "72edbcfe-3033-4bbd-beb0-a9e822a23d1a",
+      "brainstorm_id": "cvr02-character-construction",
+      "owner": "Copilot CLI",
+      "reason": "CVR-02 produced native executable geometry and targeted validation while explicitly preserving hidden-geometry uncertainty",
+      "supporting_evidence": [
+        "5/5 targeted tests passed",
+        "23 mesh nodes, 6703 vertices, 12596 faces, 0 non-manifold meshes"
+      ],
+      "alternatives_considered": [
+        "Manual contour refinement"
+      ],
+      "approval_state": "APPROVED",
+      "authorized": true,
+      "expected_outputs": [
+        "development/cvr02/output/character.glb"
+      ],
+      "revision": 1,
+      "created_at": "2026-12-30T07:05:11+00:00",
+      "updated_at": "2026-12-30T07:05:11+00:00",
+      "history": [
+        {
+          "revision": 1,
+          "approval_state": "APPROVED",
+          "timestamp": "2026-12-30T07:05:11+00:00",
+          "summary": "Decision authorized"
+        }
+      ]
+    },
+    {
+      "decision_id": "d06f2c66-550c-4868-bce9-8fe34457e1bb",
+      "project_id": "72edbcfe-3033-4bbd-beb0-a9e822a23d1a",
+      "brainstorm_id": "cvr01r1-head-perception",
+      "owner": "EXVIDSkill project",
+      "reason": "Use an explicitly manual, source-bound perception dataset followed by deterministic raster-mask measurement; no perception provider is installed, and inferred views are not aligned.",
+      "supporting_evidence": [
+        "development/cvr01r/perception/TSA_EXVID_CVR01R1_PERCEPTION_REPORT.md",
+        "development/cvr01r/perception/results/head_detail_contact_sheet.png",
+        "3/3 targeted measurement tests passed; source and artifact hashes verified."
+      ],
+      "alternatives_considered": [
+        "Automated semantic segmentation requires a provider that is not available locally; defer it rather than substitute undocumented inference."
+      ],
+      "approval_state": "APPROVED",
+      "authorized": true,
+      "expected_outputs": [
+        "development/cvr01r/perception/annotations.v1.json and measurement utility/results; no geometry."
+      ],
+      "revision": 1,
+      "created_at": "2026-12-30T07:41:17+00:00",
+      "updated_at": "2026-12-30T07:41:17+00:00",
+      "history": [
+        {
+          "revision": 1,
+          "approval_state": "APPROVED",
+          "timestamp": "2026-12-30T07:41:17+00:00",
+          "summary": "Decision authorized"
+        }
+      ]
+    },
+    {
+      "decision_id": "8df9f8ad-6257-4612-9a8d-f3e144215969",
+      "project_id": "72edbcfe-3033-4bbd-beb0-a9e822a23d1a",
+      "brainstorm_id": "cvr01r1b-constructive-shape",
+      "owner": "TSA CVR-01R.1B implementation",
+      "reason": "Keep the milestone strictly image-space: consume the supplied manual CVR-01R.1 candidate, make every construction stage source-bound and cumulative, test projection/parameter isolation, bound curve fit residual, and preserve unknown depth as null. This implements the requested reusable constructive-shape capability without repeating rejected 3D work.",
+      "supporting_evidence": [
+        "development/cvr01r/constructive/TSA_EXVID_CVR01R1B_CONSTRUCTIVE_REPORT.md",
+        "development/cvr01r/constructive/results/construction_sequence.json",
+        "development/cvr01r/constructive/results/volumetric_preparation.json"
+      ],
+      "alternatives_considered": [
+        "Continue to volumetric reconstruction: deferred by the explicit stop before CVR-01R.2."
+      ],
+      "approval_state": "APPROVED",
+      "authorized": true,
+      "expected_outputs": [
+        "Six-step image-space head construction contact sheet, measured overlay, reusable shape/projection code, and null-preserving volumetric preparation; no mesh."
+      ],
+      "revision": 1,
+      "created_at": "2026-12-30T08:01:11+00:00",
+      "updated_at": "2026-12-30T08:01:11+00:00",
+      "history": [
+        {
+          "revision": 1,
+          "approval_state": "APPROVED",
+          "timestamp": "2026-12-30T08:01:11+00:00",
+          "summary": "Decision authorized"
+        }
+      ]
+    }
+  ],
+  "plans": [],
+  "generation_outcomes": [],
+  "knowledge_records": [
+    {
+      "knowledge_id": "cvr02-native-procedural-construction",
+      "title": "CVR-02 reusable procedural construction proof",
+      "category": "character-reconstruction",
+      "source": "development/cvr02/TSA_EXVID_CVR02_CONSTRUCTION_REPORT.md",
+      "source_version": "1.0",
+      "content_sha256": "dca871e5020a6e6e279bc52e4d1b8d77564cd87daf09520ba616831f3e11cd18",
+      "origin_project_id": "72edbcfe-3033-4bbd-beb0-a9e822a23d1a",
+      "evidence_class": "PRACTICE",
+      "applicability": [
+        "CVR-02 procedural mesh construction from CVR-01 segment and volume data"
+      ],
+      "exclusions": [
+        "Rigging, animation, scene production and visual-fidelity acceptance"
+      ],
+      "dependencies": [
+        "development/cvr01/results/volumetric_profile.json"
+      ],
+      "assumptions": [],
+      "verification_evidence": [
+        "5/5 targeted tests passed",
+        "23 mesh nodes, 6703 vertices, 12596 faces, 0 non-manifold meshes"
+      ],
+      "limitations": [
+        "Hidden and rear anatomy remains inferred and visual fidelity is PARTIAL"
+      ],
+      "lifecycle_status": "CAPTURED",
+      "revision": 1,
+      "sharing_scope": "PROJECT",
+      "authorization": "explicit-authorization",
+      "related_knowledge": [],
+      "supersedes": null,
+      "created_at": "2026-12-30T07:05:19+00:00",
+      "updated_at": "2026-12-30T07:05:19+00:00",
+      "history": [
+        {
+          "revision": 1,
+          "status": "CAPTURED",
+          "timestamp": "2026-12-30T07:05:19+00:00",
+          "summary": "Knowledge captured"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "cvr01r1-manual-head-perception",
+      "title": "CVR-01R.1 manual head perception and pixel measurement",
+      "category": "image-perception-measurement",
+      "source": "development/cvr01r/perception/TSA_EXVID_CVR01R1_PERCEPTION_REPORT.md",
+      "source_version": "1.0",
+      "content_sha256": "540ce6d71596598df167bb719855afa542767cc0d7dec0193dec083c32655d0e",
+      "origin_project_id": "72edbcfe-3033-4bbd-beb0-a9e822a23d1a",
+      "evidence_class": "PRACTICE",
+      "applicability": [
+        "Manual source-image head segmentation with traceable original-pixel coordinates.",
+        "Deterministic area, perimeter, centroid, bounds, contour and normalized-coordinate measurement from polygon masks."
+      ],
+      "exclusions": [
+        "Automated semantic perception; no local model/provider available.",
+        "3D volume reconstruction, mesh generation, depth inference, and scene production."
+      ],
+      "dependencies": [
+        "development/cvr01/references/front.png sha256:08fc94c82bb0322e21d611b19a2acc75a41ffddecc20d965ff6dcc5bc92bbccc",
+        "development/cvr01/references/side-back-hypotheses.png sha256:1097a20a08914a77a6d0bbabc0e548e3c2a5b0ca14cb11817b77e0f911c14235"
+      ],
+      "assumptions": [
+        "Manual contour placement is a reviewable candidate, not accuracy-certified segmentation."
+      ],
+      "verification_evidence": [
+        "38 pixel masks and 33 landmarks generated; source image hashes verified.",
+        "3/3 focused measurement tests passed, including repeated deterministic outputs.",
+        "Front/contact-sheet, side-hypothesis, and back-hypothesis overlays were visually inspected.",
+        "Trial-level evidence only; user visual acceptance remains pending.",
+        "CVR-01R.1 perception report and exact-source artifact manifest available under development/cvr01r/perception/."
+      ],
+      "limitations": [
+        "Human-traced polygons remain uncertain at fine hair boundaries, partly hidden left ear, nostril edges, and jaw/neck occlusions.",
+        "Side/back are inferred source panels and are not aligned to the observed front view."
+      ],
+      "lifecycle_status": "TRIAL",
+      "revision": 4,
+      "sharing_scope": "PROJECT",
+      "authorization": "explicit-authorization",
+      "related_knowledge": [],
+      "supersedes": null,
+      "created_at": "2026-12-30T07:41:29+00:00",
+      "updated_at": "2026-12-30T07:41:29+00:00",
+      "history": [
+        {
+          "revision": 1,
+          "status": "CAPTURED",
+          "timestamp": "2026-12-30T07:41:29+00:00",
+          "summary": "Knowledge captured"
+        },
+        {
+          "revision": 2,
+          "status": "CLASSIFIED",
+          "timestamp": "2026-12-30T07:41:29+00:00",
+          "summary": "Knowledge lifecycle changed"
+        },
+        {
+          "revision": 3,
+          "status": "VERIFIED",
+          "timestamp": "2026-12-30T07:41:29+00:00",
+          "summary": "Knowledge lifecycle changed"
+        },
+        {
+          "revision": 4,
+          "status": "TRIAL",
+          "timestamp": "2026-12-30T07:41:29+00:00",
+          "summary": "Knowledge lifecycle changed"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "cvr01r1b-source-bound-2d-construction",
+      "title": "Source-bound 2D constructive head analysis",
+      "category": "character visual construction",
+      "source": "development/cvr01r/constructive/TSA_EXVID_CVR01R1B_CONSTRUCTIVE_REPORT.md",
+      "source_version": "CVR-01R.1B",
+      "content_sha256": "4be5d205d6ec0f676391c84de14efe306f1a9072728e555e104ab189fdd9d58a",
+      "origin_project_id": "72edbcfe-3033-4bbd-beb0-a9e822a23d1a",
+      "evidence_class": "PRACTICE",
+      "applicability": [
+        "Image-space construction when source-bound masks and landmarks exist and volumetric reconstruction is not yet authorized.",
+        "Keeping measured 2D evidence distinct from orientation and depth hypotheses."
+      ],
+      "exclusions": [
+        "Does not establish correct semantic perception, 3D visual fidelity, hidden anatomy, or camera calibration."
+      ],
+      "dependencies": [
+        "cvr01r1-manual-head-perception"
+      ],
+      "assumptions": [
+        "The supplied manual CVR-01R.1 contours and landmarks are provisional visual evidence, not accepted ground truth."
+      ],
+      "verification_evidence": [
+        "Six cumulative stage images generated from the source-bound CVR-01R.1 data.",
+        "29 front contours have bidirectional fit residual <= 1.5 source pixels; max 1.4573 px.",
+        "6 focused tests passed; output hashes matched on repeat generation.",
+        "development/cvr01r/constructive/TSA_EXVID_CVR01R1B_CONSTRUCTIVE_REPORT.md",
+        "development/cvr01r/constructive/results/artifact_manifest.json"
+      ],
+      "limitations": [
+        "Manual segmentation semantics remain pending user acceptance; side/back hypotheses are unaligned and depth is unresolved."
+      ],
+      "lifecycle_status": "TRIAL",
+      "revision": 4,
+      "sharing_scope": "PROJECT",
+      "authorization": "explicit-authorization",
+      "related_knowledge": [],
+      "supersedes": null,
+      "created_at": "2026-12-30T08:01:22+00:00",
+      "updated_at": "2026-12-30T08:01:30+00:00",
+      "history": [
+        {
+          "revision": 1,
+          "status": "CAPTURED",
+          "timestamp": "2026-12-30T08:01:22+00:00",
+          "summary": "Knowledge captured"
+        },
+        {
+          "revision": 2,
+          "status": "CLASSIFIED",
+          "timestamp": "2026-12-30T08:01:30+00:00",
+          "summary": "Knowledge lifecycle changed"
+        },
+        {
+          "revision": 3,
+          "status": "VERIFIED",
+          "timestamp": "2026-12-30T08:01:30+00:00",
+          "summary": "Knowledge lifecycle changed"
+        },
+        {
+          "revision": 4,
+          "status": "TRIAL",
+          "timestamp": "2026-12-30T08:01:30+00:00",
+          "summary": "Knowledge lifecycle changed"
+        }
+      ]
+    }
+  ],
+  "knowledge_reuses": []
+}

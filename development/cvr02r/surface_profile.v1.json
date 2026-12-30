@@ -1,0 +1,80 @@
+{
+  "schema": "TSA-EXVID-CVR02R-SURFACE/v1.0",
+  "characterId": "cvr01_stylized_adult_pilot",
+  "sourceBinding": {
+    "front": "08fc94c82bb0322e21d611b19a2acc75a41ffddecc20d965ff6dcc5bc92bbccc",
+    "sideBackHypotheses": "1097a20a08914a77a6d0bbabc0e548e3c2a5b0ca14cb11817b77e0f911c14235",
+    "source": "CVR-01 only; inferred depth is not ground truth"
+  },
+  "units": "characterHeight",
+  "axis": {"x":"character left-to-right","y":"foot-to-crown up","z":"rear-to-front; front camera is +Z"},
+  "resolution": {"body":0.011,"head":0.006,"detail":0.0048,"clothing":0.009,"accessory":0.006},
+  "materials": {
+    "skin":{"color":"#c88d70","roughness":0.78,"metallic":0.0},
+    "skin_light":{"color":"#dda889","roughness":0.68,"metallic":0.0},
+    "hair":{"color":"#55291f","roughness":0.56,"metallic":0.0},
+    "hair_light":{"color":"#7d4335","roughness":0.5,"metallic":0.0},
+    "jacket":{"color":"#53656a","roughness":0.84,"metallic":0.0},
+    "shirt":{"color":"#ded9cc","roughness":0.86,"metallic":0.0},
+    "scarf":{"color":"#d29a43","roughness":0.91,"metallic":0.0},
+    "trousers":{"color":"#52382b","roughness":0.9,"metallic":0.0},
+    "leather":{"color":"#593a2d","roughness":0.68,"metallic":0.0},
+    "bag":{"color":"#a87538","roughness":0.73,"metallic":0.0},
+    "strap":{"color":"#785133","roughness":0.7,"metallic":0.0},
+    "stitch":{"color":"#b99767","roughness":0.82,"metallic":0.0},
+    "metal":{"color":"#b18a52","roughness":0.34,"metallic":0.6},
+    "eye_white":{"color":"#f0e5d7","roughness":0.32,"metallic":0.0},
+    "iris":{"color":"#70451f","roughness":0.28,"metallic":0.0},
+    "pupil":{"color":"#211a17","roughness":0.22,"metallic":0.0},
+    "lip":{"color":"#995d52","roughness":0.55,"metallic":0.0},
+    "sole":{"color":"#34251f","roughness":0.8,"metallic":0.0}
+  },
+  "components": [
+    {"id":"torso","type":"profile","profile":"torso","material":"skin","expand":0.0,"resolution":"body","provenance":"CVR01_VOLUME"},
+    {"id":"pelvis","type":"profile","profile":"pelvis","material":"skin","expand":0.0,"resolution":"body","provenance":"CVR01_VOLUME"},
+    {"id":"neck","type":"profile","profile":"neck","material":"skin","expand":0.0,"resolution":"body","provenance":"CVR01_VOLUME"},
+    {"id":"head","type":"head_surface","profile":"head","material":"skin","resolution":"head","provenance":"CVR01_SECTIONS_PLUS_MANUAL_FACIAL_REFINEMENT"},
+    {"id":"left_leg","type":"profile","profile":"left_leg","material":"trousers","expand":0.011,"resolution":"body","provenance":"CVR01_PROFILE_OFFSET_CLOTHING_HYPOTHESIS"},
+    {"id":"right_leg","type":"profile","profile":"right_leg","material":"trousers","expand":0.011,"resolution":"body","provenance":"CVR01_PROFILE_OFFSET_CLOTHING_HYPOTHESIS"},
+    {"id":"left_boot","type":"boot","center":[-0.114,0.07,-0.005],"radii":[0.052,0.062,0.095],"frontToe":[0.0,0.005,0.035],"material":"leather","resolution":"clothing","provenance":"FRONT_CONTOUR_WITH_INFERRED_DEPTH"},
+    {"id":"right_boot","type":"boot","center":[0.114,0.07,-0.005],"radii":[0.052,0.062,0.095],"frontToe":[0.0,0.005,0.035],"material":"leather","resolution":"clothing","provenance":"FRONT_CONTOUR_WITH_INFERRED_DEPTH"},
+    {"id":"left_upper_arm","type":"capsules","paths":[{"points":[[-0.083,0.755,0.0],[-0.112,0.695,0.0],[-0.147,0.62,0.0]],"radii":[0.038,0.034,0.029]}],"material":"jacket","resolution":"body","provenance":"CVR01_FRONT_LANDMARKS_WITH_INFERRED_DEPTH"},
+    {"id":"right_upper_arm","type":"capsules","paths":[{"points":[[0.083,0.755,0.0],[0.112,0.695,0.0],[0.147,0.62,0.0]],"radii":[0.038,0.034,0.029]}],"material":"jacket","resolution":"body","provenance":"CVR01_FRONT_LANDMARKS_WITH_INFERRED_DEPTH"},
+    {"id":"left_forearm","type":"capsules","paths":[{"points":[[-0.147,0.62,0.015],[-0.177,0.54,0.018],[-0.204,0.455,0.02]],"radii":[0.027,0.022,0.019]}],"material":"skin","resolution":"body","provenance":"INFERRED_FRONT_SILHOUETTE"},
+    {"id":"right_forearm","type":"capsules","paths":[{"points":[[0.147,0.62,0.015],[0.177,0.54,0.018],[0.204,0.455,0.02]],"radii":[0.027,0.022,0.019]}],"material":"skin","resolution":"body","provenance":"INFERRED_FRONT_SILHOUETTE"},
+    {"id":"left_hand","type":"hand","center":[-0.208,0.457,0.027],"palmRadii":[0.017,0.032,0.018],"material":"skin_light","resolution":"detail","provenance":"FRONT_CONTOUR_AND_INFERRED_DIGIT_DEPTH"},
+    {"id":"right_hand","type":"hand","center":[0.208,0.457,0.027],"palmRadii":[0.017,0.032,0.018],"material":"skin_light","resolution":"detail","provenance":"FRONT_CONTOUR_AND_INFERRED_DIGIT_DEPTH"},
+    {"id":"jacket","type":"body_shell","source":"torso","offset":0.012,"thickness":0.027,"material":"jacket","resolution":"clothing","provenance":"BODY_FOLLOWING_SHELL"},
+    {"id":"shirt","type":"front_shell","source":"torso","offset":0.017,"thickness":0.012,"width":0.077,"yRange":[0.59,0.755],"material":"shirt","resolution":"clothing","provenance":"SURFACE_RELATIVE_FRONT_PANEL"},
+    {"id":"trousers_torso","type":"body_shell","source":"pelvis","offset":0.010,"thickness":0.022,"material":"trousers","resolution":"clothing","provenance":"BODY_FOLLOWING_SHELL"},
+    {"id":"scarf","type":"scarf","center":[0.0,0.792,0.0],"majorRadius":[0.050,0.022],"tubeRadius":0.014,"frontTail":[[0.045,0.79,0.025],[0.067,0.73,0.04],[0.084,0.66,0.045],[0.095,0.615,0.035]],"tailRadius":[0.019,0.016,0.012,0.009],"material":"scarf","resolution":"clothing","provenance":"FRONT_OBSERVED_REAR_WRAP_INFERRED"},
+    {"id":"hair_cap","type":"hair_cap","center":[0.0,0.934,-0.003],"radii":[0.054,0.062,0.054],"material":"hair","resolution":"head","provenance":"FRONT_HAIR_SILHOUETTE_REAR_VOLUME_INFERRED"},
+    {"id":"hair_locks","type":"hair_locks","material":"hair_light","resolution":"head","provenance":"FRONT_OBSERVED_LOCK_PATHS_VOLUME_INFERRED"},
+    {"id":"face_features","type":"face_features","material":"skin_light","resolution":"detail","provenance":"CVR01_FRONT_LANDMARKS_SURFACE_ATTACHED"},
+    {"id":"bag","type":"ellipsoid","center":[-0.119,0.51,0.075],"radii":[0.040,0.058,0.060],"material":"bag","resolution":"clothing","provenance":"FRONT_OBSERVED_DEPTH_INFERRED"},
+    {"id":"bag_flap","type":"ellipsoid","center":[-0.119,0.548,0.128],"radii":[0.033,0.018,0.012],"material":"leather","resolution":"detail","provenance":"FRONT_OBSERVED_FLAP_SHAPE_DEPTH_INFERRED"},
+    {"id":"strap","type":"strap","material":"strap","width":0.010,"thickness":0.008,"resolution":"detail","provenance":"FRONT_PATH_ATTACHED_TO_CLOTHING_SURFACE"},
+    {"id":"garment_details","type":"garment_details","resolution":"detail","provenance":"CVR01_VISIBLE_SEAMS_FOLDS_AND_BUTTONS"}
+  ],
+  "attachments": {
+    "torso":null,"pelvis":"torso","neck":"torso","head":"neck","face_features":"head","hair_cap":"head","hair_locks":"hair_cap",
+    "jacket":"torso","shirt":"torso","scarf":"neck","left_upper_arm":"torso","right_upper_arm":"torso",
+    "left_forearm":"left_upper_arm","right_forearm":"right_upper_arm","left_hand":"left_forearm","right_hand":"right_forearm",
+    "left_leg":"pelvis","right_leg":"pelvis","trousers_torso":"pelvis","left_boot":"left_leg","right_boot":"right_leg",
+    "bag":"pelvis","bag_flap":"bag","strap":"bag","garment_details":"jacket"
+  },
+  "detailPaths": {
+    "hairLocks": [
+      [[-0.075,0.91,0.015],[-0.060,0.952,0.027],[-0.025,0.974,0.018],[0.005,0.963,0.005]],
+      [[-0.088,0.885,0.016],[-0.065,0.923,0.033],[-0.025,0.944,0.025],[0.018,0.935,0.008]],
+      [[-0.078,0.855,0.012],[-0.050,0.895,0.038],[-0.008,0.914,0.030],[0.035,0.902,0.012]],
+      [[-0.044,0.950,0.012],[-0.015,0.978,0.020],[0.023,0.974,0.012],[0.055,0.944,0.004]],
+      [[0.008,0.902,0.012],[0.042,0.921,0.024],[0.071,0.900,0.015],[0.082,0.872,0.006]]
+    ],
+    "strapPixels":[[584,455],[540,515],[493,585],[448,650],[410,710]],
+    "jacketSeams":[[[405,390],[418,470],[400,550]],[[620,390],[606,470],[622,550]],[[392,560],[440,584],[488,590]],[[610,560],[570,584],[535,590]]],
+    "trouserSeams":[[[435,690],[445,850],[420,1030],[430,1210]],[[590,690],[580,850],[605,1030],[594,1210]]],
+    "buttons":[[512,405],[512,438],[512,470],[570,478],[575,515],[580,550]],
+    "scarfFolds":[[[438,306],[478,325],[520,338],[564,335],[592,316]],[[439,321],[480,340],[523,349],[562,346],[587,332]]]
+  }
+}

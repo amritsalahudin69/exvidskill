@@ -1,0 +1,259 @@
+{
+  "schema": "TSA-EXVID-CVR02-OUTPUT/v1.0",
+  "sourceHashes": {
+    "C:\\Users\\HWI-ADMIN\\Documents\\amritsalahudin\\hehehe\\exvidskill\\development\\cvr01\\results\\source_annotations.json": "7e651faf6666a095f330e1821567b04c8e8259167ef88a04ec286458a914d208",
+    "C:\\Users\\HWI-ADMIN\\Documents\\amritsalahudin\\hehehe\\exvidskill\\development\\cvr01\\results\\segments.json": "5345ed27f78d40d971f9502253b4655926ca6e347df11be5fd1f7e0fa8433d00",
+    "C:\\Users\\HWI-ADMIN\\Documents\\amritsalahudin\\hehehe\\exvidskill\\development\\cvr01\\results\\reference_analysis.json": "49839f3d89a0b92d201fb7d2c49d5af1ebe8d9d77e70fd96c6b023933cd9351e",
+    "C:\\Users\\HWI-ADMIN\\Documents\\amritsalahudin\\hehehe\\exvidskill\\development\\cvr01\\results\\volumetric_profile.json": "36525fe4cd284877ba21de70133580a2974ef5607594bd521e6d389c89c2734a",
+    "C:\\Users\\HWI-ADMIN\\Documents\\amritsalahudin\\hehehe\\exvidskill\\development\\cvr02\\refinement.v1.json": "90fa1d9f1df4a2a3eca94778db45b5f11a85243a1f927c06925557c7eff1aa36"
+  },
+  "outputHashes": {
+    "character.glb": "860931572d089ed50464a08f722ba0db537b49fee9168184c2bc8946b0ce6f44",
+    "character.obj": "c4a221cc37ae84d431375652685dda55a4d457be8cf12cb465a6f4bbe2279bf4",
+    "character.mtl": "4154f52646f6c5fcf5f0a012040448accb7283a472c1f5c3dfd6861c579713eb",
+    "viewer.html": "4b953630e38804242a12a9be0b3092aa805131189100cfc0982f1cf05e15e4b1",
+    "front.png": "d5cc73e5e9ba0216c40fb348411f9d7f3309e6a82f36d5dfdd58b95188a9db59",
+    "three_quarter.png": "20bab95038c3e219866901f1437a479e0f5d79561e43e194c70025d387d6b84d",
+    "side.png": "8c543ff94029fc64762fb0b74a726290e34704efc02124818e1558fa0ac34186",
+    "back.png": "a63f7e51c4fc69646345d68319dd26ef3ce934e36142848f00c90c4d8063b91d",
+    "turntable.gif": "7aa69318a893d546e30bbc8deb751e75fbd61fad03fa5c5d6c83f00899be964c",
+    "reference_comparison.png": "f0329b17c249242d282f9352e8d84d27dbc238bd6f3046b27ade44f0251b5287"
+  },
+  "meshCount": 23,
+  "totalVertices": 6703,
+  "totalFaces": 12596,
+  "nonManifoldMeshCount": 0,
+  "durationSeconds": 31.534,
+  "meshes": [
+    {
+      "name": "torso",
+      "vertices": 74,
+      "faces": 144,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.003377297,
+      "method": "profile_loft",
+      "provenance": "HYPOTHESIS"
+    },
+    {
+      "name": "pelvis",
+      "vertices": 50,
+      "faces": 96,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.002216397,
+      "method": "profile_loft",
+      "provenance": "HYPOTHESIS"
+    },
+    {
+      "name": "left_leg",
+      "vertices": 98,
+      "faces": 192,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.001507453,
+      "method": "profile_sweep",
+      "provenance": "HYPOTHESIS"
+    },
+    {
+      "name": "right_leg",
+      "vertices": 98,
+      "faces": 192,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.001507453,
+      "method": "profile_sweep",
+      "provenance": "HYPOTHESIS"
+    },
+    {
+      "name": "hair",
+      "vertices": 956,
+      "faces": 1824,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.000505603,
+      "method": "rounded_contour_plus_lock_sweeps",
+      "provenance": "OBSERVED"
+    },
+    {
+      "name": "face",
+      "vertices": 2255,
+      "faces": 4412,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.000403549,
+      "method": "facial_surface_features",
+      "provenance": "OBSERVED"
+    },
+    {
+      "name": "head",
+      "vertices": 98,
+      "faces": 192,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.001365214,
+      "method": "profile_loft",
+      "provenance": "HYPOTHESIS"
+    },
+    {
+      "name": "neck",
+      "vertices": 50,
+      "faces": 96,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.000133126,
+      "method": "profile_loft",
+      "provenance": "OBSERVED"
+    },
+    {
+      "name": "scarf",
+      "vertices": 302,
+      "faces": 580,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.000371686,
+      "method": "layered_cloth_shell",
+      "provenance": "OBSERVED"
+    },
+    {
+      "name": "jacket",
+      "vertices": 348,
+      "faces": 644,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.000531261,
+      "method": "rounded_tailored_shell",
+      "provenance": "OBSERVED"
+    },
+    {
+      "name": "shirt",
+      "vertices": 278,
+      "faces": 530,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.000127428,
+      "method": "cloth_shell_plus_placket",
+      "provenance": "OBSERVED"
+    },
+    {
+      "name": "belt",
+      "vertices": 24,
+      "faces": 40,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 7.7468e-05,
+      "method": "leather_shell_plus_buckle",
+      "provenance": "OBSERVED"
+    },
+    {
+      "name": "trousers",
+      "vertices": 370,
+      "faces": 702,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.001473809,
+      "method": "split_tailored_leg_shells",
+      "provenance": "OBSERVED"
+    },
+    {
+      "name": "left_upper_arm",
+      "vertices": 20,
+      "faces": 36,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.000446515,
+      "method": "rounded_contour_shell",
+      "provenance": "OBSERVED"
+    },
+    {
+      "name": "right_upper_arm",
+      "vertices": 20,
+      "faces": 36,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.000154334,
+      "method": "rounded_contour_shell",
+      "provenance": "OBSERVED"
+    },
+    {
+      "name": "left_hand",
+      "vertices": 388,
+      "faces": 702,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 3.0421e-05,
+      "method": "palm_shell_plus_finger_sweeps",
+      "provenance": "OBSERVED"
+    },
+    {
+      "name": "right_hand",
+      "vertices": 388,
+      "faces": 702,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 2.7868e-05,
+      "method": "palm_shell_plus_finger_sweeps",
+      "provenance": "OBSERVED"
+    },
+    {
+      "name": "left_boot",
+      "vertices": 224,
+      "faces": 426,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.000984967,
+      "method": "rounded_boot_shell_plus_sole_lacing",
+      "provenance": "OBSERVED"
+    },
+    {
+      "name": "right_boot",
+      "vertices": 224,
+      "faces": 426,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.000994999,
+      "method": "rounded_boot_shell_plus_sole_lacing",
+      "provenance": "OBSERVED"
+    },
+    {
+      "name": "bag",
+      "vertices": 172,
+      "faces": 332,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.000415957,
+      "method": "rounded_leather_shell_plus_flap",
+      "provenance": "OBSERVED"
+    },
+    {
+      "name": "strap",
+      "vertices": 50,
+      "faces": 96,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 3.2999e-05,
+      "method": "curved_swept_strip",
+      "provenance": "OBSERVED"
+    },
+    {
+      "name": "left_forearm",
+      "vertices": 108,
+      "faces": 98,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.000142797,
+      "method": "tapered_skin_forearm_sweep",
+      "provenance": "INFERRED_FROM_FRONT_SILHOUETTE"
+    },
+    {
+      "name": "right_forearm",
+      "vertices": 108,
+      "faces": 98,
+      "degenerateTriangles": 0,
+      "nonManifoldEdges": 0,
+      "signedVolumeMagnitude": 0.000142797,
+      "method": "tapered_skin_forearm_sweep",
+      "provenance": "INFERRED_FROM_FRONT_SILHOUETTE"
+    }
+  ]
+}

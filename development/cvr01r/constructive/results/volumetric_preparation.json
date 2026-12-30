@@ -1,0 +1,798 @@
+{
+  "attachmentConstraints": [
+    {
+      "anchor": "chin_lowest",
+      "child": "jaw_chin",
+      "parent": "cranium",
+      "status": "2D visible relation; 3D joint/depth not measured"
+    },
+    {
+      "anchor": "measured source landmarks",
+      "child": "eyes_nose_lips",
+      "parent": "front_face_skin",
+      "status": "2D observed nesting; depth offsets not measured"
+    },
+    {
+      "anchor": "visible scalp/lock contours",
+      "child": "hair_locks",
+      "parent": "front_hair_silhouette",
+      "status": "2D visible attachment only; hidden scalp extent unknown"
+    },
+    {
+      "anchor": "neck_visible_top",
+      "child": "neck",
+      "parent": "jaw_chin",
+      "status": "visible front relation; lower neck occluded by scarf"
+    }
+  ],
+  "componentPlans": [
+    {
+      "attachment": "neck at visible lower head boundary",
+      "centerOrientation": "CVR01 head profile frame; local X across face, Y up, Z front",
+      "crossSections": "Reuse bound CVR-01 head sections unchanged",
+      "depthSource": "existing CVR-01 profile; HIGH uncertainty hypothesis",
+      "id": "cranium",
+      "shape": "CVR01 elliptic loft sections",
+      "surfaceDeformation": "Section-local refinement is a future candidate only; preserve inherited profile uncertainty"
+    },
+    {
+      "attachment": "lower cranium contour; chin landmark",
+      "centerOrientation": "R1B face-local frame",
+      "crossSections": "Measured 2D mask spans by source-image row; depth null",
+      "depthSource": "UNMEASURED; side panel is not aligned or calibrated",
+      "id": "jaw_chin",
+      "shape": "front-mask contour with horizontal width samples",
+      "surfaceDeformation": "Future variable-depth contour surface; no depth or displacement values selected"
+    },
+    {
+      "attachment": "front face mask and measured eye/canthus landmarks",
+      "centerOrientation": "R1B eye axis and facial centerline",
+      "crossSections": "2D source contours; depth null",
+      "depthSource": "UNMEASURED",
+      "id": "cheeks_eye_sockets",
+      "shape": "contour-derived patches and almond/crescent construction guides",
+      "surfaceDeformation": "Future local contour displacement only after depth evidence; no offsets supplied"
+    },
+    {
+      "attachment": "nose bridge/tip, nostril, cupid-bow, lip and mouth landmarks",
+      "centerOrientation": "R1B facial centerline",
+      "crossSections": "2D masks only; depth null",
+      "depthSource": "UNMEASURED",
+      "id": "nose_lips",
+      "shape": "contour-derived curves and nested feature masks",
+      "surfaceDeformation": "Future feature relief candidate; depth and relief amplitudes remain null"
+    },
+    {
+      "attachment": "scalp boundary and visible side-lock contours",
+      "centerOrientation": "front scalp contour; rear extent remains inferred",
+      "crossSections": "front silhouette only; no invented rear sections",
+      "depthSource": "UNMEASURED",
+      "id": "hair_volume_locks",
+      "shape": "observed outer silhouette plus individually traced 2D lock groups",
+      "surfaceDeformation": "Future lock-local surface shaping requires accepted side/rear evidence"
+    },
+    {
+      "attachment": "jaw/chin above; scarf occlusion below",
+      "centerOrientation": "front face-local frame",
+      "crossSections": "visible 2D boundary only",
+      "depthSource": "UNMEASURED",
+      "id": "neck",
+      "shape": "visible neck contour",
+      "surfaceDeformation": "Future swept surface requires depth evidence and scarf boundary handling"
+    }
+  ],
+  "coordinateSystem": {
+    "2d": "source pixels, origin top-left, +Y down",
+    "headLocal": "character-height units around face registration center x=512,y=1510; +Y up; +Z toward front",
+    "pixelToHeadLocal": "x=(sourceX-512)/1470; y=(1510-sourceY)/1470; z is unknown unless separately hypothesized"
+  },
+  "inheritedCranialDepthHypothesis": {
+    "interpretation": "Existing high-uncertainty CVR-01 hypothesis only; not validated depth and not extended to jaw, face features, ears, hair rear or neck.",
+    "sections": [
+      {
+        "center": [
+          0.5,
+          0.815,
+          0
+        ],
+        "depth": 0.09,
+        "fitShape": "ellipse",
+        "position": 0.815,
+        "sectionFrame": "yx_cross_section",
+        "width": 0.112
+      },
+      {
+        "center": [
+          0.5,
+          0.865,
+          0
+        ],
+        "depth": 0.1,
+        "fitShape": "ellipse",
+        "position": 0.865,
+        "sectionFrame": "yx_cross_section",
+        "width": 0.118
+      },
+      {
+        "center": [
+          0.5,
+          0.917,
+          0
+        ],
+        "depth": 0.11,
+        "fitShape": "ellipse",
+        "position": 0.917,
+        "sectionFrame": "yx_cross_section",
+        "width": 0.112
+      },
+      {
+        "center": [
+          0.5,
+          0.968,
+          0
+        ],
+        "depth": 0.102,
+        "fitShape": "ellipse",
+        "position": 0.968,
+        "sectionFrame": "yx_cross_section",
+        "width": 0.104
+      }
+    ],
+    "shape": "elliptic_loft",
+    "source": "development/cvr01/results/volumetric_profile.json#profiles.head",
+    "uncertainty": "HIGH",
+    "unchanged": true
+  },
+  "measuredLandmarks": [
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        -20.0,
+        -128.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        -0.0129252,
+        1.0183673
+      ],
+      "id": "hair_crown_front",
+      "sourceImagePixels": [
+        493.0,
+        13.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        -146.0,
+        13.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        -0.0986395,
+        0.922449
+      ],
+      "id": "hair_sweep_tip_left",
+      "sourceImagePixels": [
+        367.0,
+        154.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        109.0,
+        -32.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        0.0748299,
+        0.9530612
+      ],
+      "id": "hair_tip_right",
+      "sourceImagePixels": [
+        622.0,
+        109.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        3.0,
+        -30.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        0.0027211,
+        0.9517007
+      ],
+      "id": "forehead_center",
+      "sourceImagePixels": [
+        516.0,
+        111.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        -41.0,
+        -33.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        -0.0272109,
+        0.9537415
+      ],
+      "id": "left_brow_peak",
+      "sourceImagePixels": [
+        472.0,
+        108.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        42.0,
+        -32.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        0.0292517,
+        0.9530612
+      ],
+      "id": "right_brow_peak",
+      "sourceImagePixels": [
+        555.0,
+        109.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        -40.0,
+        0.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        -0.0265306,
+        0.9312925
+      ],
+      "id": "left_eye_center",
+      "sourceImagePixels": [
+        473.0,
+        141.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        40.0,
+        0.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        0.0278912,
+        0.9312925
+      ],
+      "id": "right_eye_center",
+      "sourceImagePixels": [
+        553.0,
+        141.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        -63.0,
+        -1.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        -0.0421769,
+        0.9319728
+      ],
+      "id": "left_eye_outer_canthus",
+      "sourceImagePixels": [
+        450.0,
+        140.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        -19.0,
+        2.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        -0.0122449,
+        0.929932
+      ],
+      "id": "left_eye_inner_canthus",
+      "sourceImagePixels": [
+        494.0,
+        143.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        15.0,
+        3.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        0.0108844,
+        0.9292517
+      ],
+      "id": "right_eye_inner_canthus",
+      "sourceImagePixels": [
+        528.0,
+        144.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        61.0,
+        0.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        0.0421769,
+        0.9312925
+      ],
+      "id": "right_eye_outer_canthus",
+      "sourceImagePixels": [
+        574.0,
+        141.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        -1.0,
+        17.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        0.0,
+        0.9197279
+      ],
+      "id": "nose_bridge_center",
+      "sourceImagePixels": [
+        512.0,
+        158.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        -1.0,
+        31.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        0.0,
+        0.9102041
+      ],
+      "id": "nose_tip",
+      "sourceImagePixels": [
+        512.0,
+        172.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        -9.0,
+        33.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        -0.0054422,
+        0.9088435
+      ],
+      "id": "left_nostril",
+      "sourceImagePixels": [
+        504.0,
+        174.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        7.0,
+        33.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        0.0054422,
+        0.9088435
+      ],
+      "id": "right_nostril",
+      "sourceImagePixels": [
+        520.0,
+        174.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        -34.0,
+        56.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        -0.022449,
+        0.8931973
+      ],
+      "id": "mouth_left_corner",
+      "sourceImagePixels": [
+        479.0,
+        197.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        -1.0,
+        55.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        0.0,
+        0.8938776
+      ],
+      "id": "cupid_bow",
+      "sourceImagePixels": [
+        512.0,
+        196.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        29.0,
+        56.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        0.0204082,
+        0.8931973
+      ],
+      "id": "mouth_right_corner",
+      "sourceImagePixels": [
+        542.0,
+        197.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        -1.0,
+        67.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        0.0,
+        0.8857143
+      ],
+      "id": "lower_lip_center",
+      "sourceImagePixels": [
+        512.0,
+        208.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        2.0,
+        100.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        0.0020408,
+        0.8632653
+      ],
+      "id": "chin_lowest",
+      "sourceImagePixels": [
+        515.0,
+        241.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        -79.0,
+        40.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        -0.0530612,
+        0.9040816
+      ],
+      "id": "left_cheek_apex",
+      "sourceImagePixels": [
+        434.0,
+        181.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        76.0,
+        37.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        0.052381,
+        0.9061224
+      ],
+      "id": "right_cheek_apex",
+      "sourceImagePixels": [
+        589.0,
+        178.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        -89.0,
+        7.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        -0.0598639,
+        0.9265306
+      ],
+      "id": "left_ear_top",
+      "sourceImagePixels": [
+        424.0,
+        148.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        80.0,
+        2.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        0.055102,
+        0.929932
+      ],
+      "id": "right_ear_top",
+      "sourceImagePixels": [
+        593.0,
+        143.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        82.0,
+        45.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        0.0564626,
+        0.9006803
+      ],
+      "id": "right_ear_lobe",
+      "sourceImagePixels": [
+        595.0,
+        186.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        1.0,
+        98.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        0.0013605,
+        0.8646259
+      ],
+      "id": "neck_visible_top",
+      "sourceImagePixels": [
+        514.0,
+        239.0
+      ]
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "OBSERVED_2D__DEPTH_UNMEASURED",
+      "faceLocalPixels": [
+        1.0,
+        117.0
+      ],
+      "headLocalCharacterHeightsXY": [
+        0.0013605,
+        0.8517007
+      ],
+      "id": "neck_scarf_occlusion",
+      "sourceImagePixels": [
+        514.0,
+        258.0
+      ]
+    }
+  ],
+  "observedFrontWidthSections": [
+    {
+      "depth": null,
+      "evidenceStatus": "MEASURED_FRONT_MASK_WIDTH__DEPTH_UNMEASURED",
+      "sourceImageY": 100,
+      "sourceLeftX": 467,
+      "sourceRightX": 540,
+      "widthPixels": 74
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "MEASURED_FRONT_MASK_WIDTH__DEPTH_UNMEASURED",
+      "sourceImageY": 110,
+      "sourceLeftX": 450,
+      "sourceRightX": 558,
+      "widthPixels": 109
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "MEASURED_FRONT_MASK_WIDTH__DEPTH_UNMEASURED",
+      "sourceImageY": 120,
+      "sourceLeftX": 447,
+      "sourceRightX": 570,
+      "widthPixels": 124
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "MEASURED_FRONT_MASK_WIDTH__DEPTH_UNMEASURED",
+      "sourceImageY": 130,
+      "sourceLeftX": 444,
+      "sourceRightX": 576,
+      "widthPixels": 133
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "MEASURED_FRONT_MASK_WIDTH__DEPTH_UNMEASURED",
+      "sourceImageY": 140,
+      "sourceLeftX": 442,
+      "sourceRightX": 581,
+      "widthPixels": 140
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "MEASURED_FRONT_MASK_WIDTH__DEPTH_UNMEASURED",
+      "sourceImageY": 150,
+      "sourceLeftX": 439,
+      "sourceRightX": 585,
+      "widthPixels": 147
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "MEASURED_FRONT_MASK_WIDTH__DEPTH_UNMEASURED",
+      "sourceImageY": 160,
+      "sourceLeftX": 436,
+      "sourceRightX": 586,
+      "widthPixels": 151
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "MEASURED_FRONT_MASK_WIDTH__DEPTH_UNMEASURED",
+      "sourceImageY": 170,
+      "sourceLeftX": 434,
+      "sourceRightX": 587,
+      "widthPixels": 154
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "MEASURED_FRONT_MASK_WIDTH__DEPTH_UNMEASURED",
+      "sourceImageY": 180,
+      "sourceLeftX": 433,
+      "sourceRightX": 587,
+      "widthPixels": 155
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "MEASURED_FRONT_MASK_WIDTH__DEPTH_UNMEASURED",
+      "sourceImageY": 190,
+      "sourceLeftX": 435,
+      "sourceRightX": 586,
+      "widthPixels": 152
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "MEASURED_FRONT_MASK_WIDTH__DEPTH_UNMEASURED",
+      "sourceImageY": 200,
+      "sourceLeftX": 438,
+      "sourceRightX": 584,
+      "widthPixels": 147
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "MEASURED_FRONT_MASK_WIDTH__DEPTH_UNMEASURED",
+      "sourceImageY": 210,
+      "sourceLeftX": 443,
+      "sourceRightX": 579,
+      "widthPixels": 137
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "MEASURED_FRONT_MASK_WIDTH__DEPTH_UNMEASURED",
+      "sourceImageY": 220,
+      "sourceLeftX": 452,
+      "sourceRightX": 573,
+      "widthPixels": 122
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "MEASURED_FRONT_MASK_WIDTH__DEPTH_UNMEASURED",
+      "sourceImageY": 230,
+      "sourceLeftX": 467,
+      "sourceRightX": 563,
+      "widthPixels": 97
+    },
+    {
+      "depth": null,
+      "evidenceStatus": "MEASURED_FRONT_MASK_WIDTH__DEPTH_UNMEASURED",
+      "sourceImageY": 240,
+      "sourceLeftX": 504,
+      "sourceRightX": 533,
+      "widthPixels": 30
+    }
+  ],
+  "prohibitedInference": [
+    "No side/back view alignment",
+    "No unobserved skull, jaw, nose, ear or hair-back depth",
+    "No 3D mesh, surface, or geometry output"
+  ],
+  "schema": "TSA-EXVID-CVR01R1B-VOLUMETRIC-PREPARATION/v1.0",
+  "sourceBindings": {
+    "front": "08fc94c82bb0322e21d611b19a2acc75a41ffddecc20d965ff6dcc5bc92bbccc",
+    "perceptionAnnotationSha256": "540ce6d71596598df167bb719855afa542767cc0d7dec0193dec083c32655d0e",
+    "perceptionMeasurementsSha256": "3a1b8eb70ac9518b0bd5bc65492136dcb862a9997d96f1100247f17fc76975cf",
+    "sideBackHypotheses": "1097a20a08914a77a6d0bbabc0e548e3c2a5b0ca14cb11817b77e0f911c14235"
+  },
+  "sourceDeclaredOcclusions": [
+    {
+      "hiddenBy": "front_hair_silhouette",
+      "note": "Forehead/hairline and part of the screen-left temple are covered by hair.",
+      "region": "front_face_skin",
+      "view": "front"
+    },
+    {
+      "hiddenBy": "scarf",
+      "note": "Lower neck is covered; the scarf-to-neck boundary is not measurable.",
+      "region": "front_neck_visible",
+      "view": "front"
+    },
+    {
+      "hiddenBy": "front_hair_silhouette",
+      "note": "Only a small portion of the screen-left ear is visible.",
+      "region": "front_ear_left",
+      "view": "front"
+    },
+    {
+      "hiddenBy": "nose_tip_lighting",
+      "note": "Nostril boundary is low contrast and only approximately traceable.",
+      "region": "front_nostril_left",
+      "view": "front"
+    },
+    {
+      "hiddenBy": "side_hair_silhouette",
+      "note": "Hair hides the upper forehead and part of the temple.",
+      "region": "side_face_profile",
+      "view": "side_hypothesis"
+    },
+    {
+      "hiddenBy": "hair_and_collar",
+      "note": "Most of the back of the neck is hidden by the hair and raised collar.",
+      "region": "back_neck_visible",
+      "view": "back_hypothesis"
+    }
+  ],
+  "sourceViewPolicy": "Front is the identity authority. Side/back composite remains an unaligned hypothesis and is not fused into coordinates.",
+  "status": "PREPARATION_ONLY_NO_MESH"
+}

@@ -1,0 +1,1474 @@
+{
+  "schema": "TSA-EXVID-CVR01/v1.0",
+  "characterId": "cvr01_stylized_adult_pilot",
+  "version": "1.0",
+  "segments": [
+    {
+      "id": "torso",
+      "parent": "neck",
+      "kind": "volumetric_aggregate",
+      "material": "combined_torso_jacket",
+      "provenance": "HYPOTHESIS",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            380,
+            330
+          ],
+          [
+            452,
+            300
+          ],
+          [
+            574,
+            300
+          ],
+          [
+            642,
+            360
+          ],
+          [
+            658,
+            590
+          ],
+          [
+            610,
+            640
+          ],
+          [
+            410,
+            640
+          ],
+          [
+            362,
+            590
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            0.2,
+            0.197279
+          ],
+          [
+            0.344,
+            0.176871
+          ],
+          [
+            0.588,
+            0.176871
+          ],
+          [
+            0.724,
+            0.217687
+          ],
+          [
+            0.756,
+            0.37415
+          ],
+          [
+            0.66,
+            0.408163
+          ],
+          [
+            0.26,
+            0.408163
+          ],
+          [
+            0.164,
+            0.37415
+          ]
+        ],
+        "notes": "Aggregated torso volume for construction; jacket, shirt and scarf remain separate surface/clothing segments."
+      }
+    },
+    {
+      "id": "pelvis",
+      "parent": "torso",
+      "kind": "volumetric_aggregate",
+      "material": "combined_hips_trousers",
+      "provenance": "HYPOTHESIS",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            350,
+            600
+          ],
+          [
+            678,
+            600
+          ],
+          [
+            700,
+            760
+          ],
+          [
+            646,
+            980
+          ],
+          [
+            390,
+            980
+          ],
+          [
+            330,
+            760
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            0.14,
+            0.380952
+          ],
+          [
+            0.796,
+            0.380952
+          ],
+          [
+            0.84,
+            0.489796
+          ],
+          [
+            0.732,
+            0.639456
+          ],
+          [
+            0.22,
+            0.639456
+          ],
+          [
+            0.1,
+            0.489796
+          ]
+        ],
+        "notes": "Aggregated pelvis/hip volume; front trouser geometry and belt are separate observed/clothing segments."
+      }
+    },
+    {
+      "id": "left_leg",
+      "parent": "pelvis",
+      "kind": "volumetric_aggregate",
+      "material": "heavy_cloth",
+      "provenance": "HYPOTHESIS",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            330,
+            760
+          ],
+          [
+            496,
+            760
+          ],
+          [
+            500,
+            1280
+          ],
+          [
+            390,
+            1280
+          ],
+          [
+            350,
+            980
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            0.1,
+            0.489796
+          ],
+          [
+            0.432,
+            0.489796
+          ],
+          [
+            0.44,
+            0.843537
+          ],
+          [
+            0.22,
+            0.843537
+          ],
+          [
+            0.14,
+            0.639456
+          ]
+        ],
+        "notes": "Aggregate left leg volume; detailed trouser fabric and boot remain separate."
+      }
+    },
+    {
+      "id": "right_leg",
+      "parent": "pelvis",
+      "kind": "volumetric_aggregate",
+      "material": "heavy_cloth",
+      "provenance": "HYPOTHESIS",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            530,
+            760
+          ],
+          [
+            700,
+            760
+          ],
+          [
+            680,
+            980
+          ],
+          [
+            640,
+            1280
+          ],
+          [
+            530,
+            1280
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            0.5,
+            0.489796
+          ],
+          [
+            0.84,
+            0.489796
+          ],
+          [
+            0.8,
+            0.639456
+          ],
+          [
+            0.72,
+            0.843537
+          ],
+          [
+            0.5,
+            0.843537
+          ]
+        ],
+        "notes": "Aggregate right leg volume; detailed trouser fabric and boot remain separate."
+      }
+    },
+    {
+      "id": "hair",
+      "parent": "head",
+      "kind": "surface_detail",
+      "material": "#sculpted_hair",
+      "provenance": "OBSERVED",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            374,
+            50
+          ],
+          [
+            413,
+            18
+          ],
+          [
+            535,
+            20
+          ],
+          [
+            575,
+            42
+          ],
+          [
+            602,
+            98
+          ],
+          [
+            580,
+            148
+          ],
+          [
+            600,
+            204
+          ],
+          [
+            541,
+            260
+          ],
+          [
+            417,
+            250
+          ],
+          [
+            368,
+            196
+          ],
+          [
+            354,
+            130
+          ],
+          [
+            374,
+            50
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            0.188,
+            0.006803
+          ],
+          [
+            0.266,
+            -0.014966
+          ],
+          [
+            0.51,
+            -0.013605
+          ],
+          [
+            0.59,
+            0.001361
+          ],
+          [
+            0.644,
+            0.039456
+          ],
+          [
+            0.6,
+            0.073469
+          ],
+          [
+            0.64,
+            0.111565
+          ],
+          [
+            0.522,
+            0.14966
+          ],
+          [
+            0.274,
+            0.142857
+          ],
+          [
+            0.176,
+            0.106122
+          ],
+          [
+            0.148,
+            0.061224
+          ],
+          [
+            0.188,
+            0.006803
+          ]
+        ],
+        "notes": "Front hair mass and asymmetrical side sweep are observed; rear crown depth is inferred."
+      }
+    },
+    {
+      "id": "face",
+      "parent": "head",
+      "kind": "surface_detail",
+      "material": "skin_sculpt",
+      "provenance": "OBSERVED",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            427,
+            116
+          ],
+          [
+            454,
+            85
+          ],
+          [
+            560,
+            82
+          ],
+          [
+            594,
+            128
+          ],
+          [
+            606,
+            201
+          ],
+          [
+            570,
+            272
+          ],
+          [
+            512,
+            290
+          ],
+          [
+            451,
+            271
+          ],
+          [
+            418,
+            207
+          ],
+          [
+            427,
+            116
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            0.294,
+            0.051701
+          ],
+          [
+            0.348,
+            0.030612
+          ],
+          [
+            0.56,
+            0.028571
+          ],
+          [
+            0.628,
+            0.059864
+          ],
+          [
+            0.652,
+            0.109524
+          ],
+          [
+            0.58,
+            0.157823
+          ],
+          [
+            0.464,
+            0.170068
+          ],
+          [
+            0.342,
+            0.157143
+          ],
+          [
+            0.276,
+            0.113605
+          ],
+          [
+            0.294,
+            0.051701
+          ]
+        ],
+        "notes": "Eyes, nose, mouth and chin observed; eyeball depth and ear geometry remain uncertain."
+      }
+    },
+    {
+      "id": "head",
+      "parent": "neck",
+      "kind": "volumetric",
+      "material": "skin_sculpt",
+      "provenance": "HYPOTHESIS",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            424,
+            80
+          ],
+          [
+            456,
+            48
+          ],
+          [
+            535,
+            48
+          ],
+          [
+            590,
+            94
+          ],
+          [
+            610,
+            166
+          ],
+          [
+            584,
+            258
+          ],
+          [
+            512,
+            292
+          ],
+          [
+            446,
+            268
+          ],
+          [
+            410,
+            184
+          ],
+          [
+            424,
+            80
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            0.288,
+            0.027211
+          ],
+          [
+            0.352,
+            0.005442
+          ],
+          [
+            0.51,
+            0.005442
+          ],
+          [
+            0.62,
+            0.036735
+          ],
+          [
+            0.66,
+            0.085714
+          ],
+          [
+            0.608,
+            0.148299
+          ],
+          [
+            0.464,
+            0.171429
+          ],
+          [
+            0.332,
+            0.155102
+          ],
+          [
+            0.26,
+            0.097959
+          ],
+          [
+            0.288,
+            0.027211
+          ]
+        ],
+        "notes": "Combined head shell; hair and face are separate detail/feature segments."
+      }
+    },
+    {
+      "id": "neck",
+      "parent": "jacket",
+      "kind": "volumetric",
+      "material": "skin_sculpt",
+      "provenance": "OBSERVED",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            455,
+            270
+          ],
+          [
+            512,
+            290
+          ],
+          [
+            574,
+            270
+          ],
+          [
+            575,
+            350
+          ],
+          [
+            447,
+            350
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            0.35,
+            0.156463
+          ],
+          [
+            0.464,
+            0.170068
+          ],
+          [
+            0.588,
+            0.156463
+          ],
+          [
+            0.59,
+            0.210884
+          ],
+          [
+            0.334,
+            0.210884
+          ]
+        ],
+        "notes": "Short neck; occlusion by scarf and jacket collar."
+      }
+    },
+    {
+      "id": "scarf",
+      "parent": "jacket",
+      "kind": "clothing_volume",
+      "material": "knit_cloth",
+      "provenance": "OBSERVED",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            406,
+            264
+          ],
+          [
+            442,
+            236
+          ],
+          [
+            566,
+            236
+          ],
+          [
+            612,
+            278
+          ],
+          [
+            598,
+            426
+          ],
+          [
+            535,
+            450
+          ],
+          [
+            448,
+            420
+          ],
+          [
+            402,
+            328
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            0.252,
+            0.152381
+          ],
+          [
+            0.324,
+            0.133333
+          ],
+          [
+            0.572,
+            0.133333
+          ],
+          [
+            0.664,
+            0.161905
+          ],
+          [
+            0.636,
+            0.262585
+          ],
+          [
+            0.51,
+            0.278912
+          ],
+          [
+            0.336,
+            0.258503
+          ],
+          [
+            0.244,
+            0.195918
+          ]
+        ],
+        "notes": "Folded scarf volume and fringed free end on right are observed front; rear wrap depth inferred."
+      }
+    },
+    {
+      "id": "jacket",
+      "parent": "torso",
+      "kind": "clothing_volume",
+      "material": "denim_cloth",
+      "provenance": "OBSERVED",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            405,
+            354
+          ],
+          [
+            452,
+            330
+          ],
+          [
+            574,
+            330
+          ],
+          [
+            620,
+            360
+          ],
+          [
+            642,
+            555
+          ],
+          [
+            594,
+            602
+          ],
+          [
+            430,
+            602
+          ],
+          [
+            380,
+            552
+          ],
+          [
+            390,
+            420
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            0.25,
+            0.213605
+          ],
+          [
+            0.344,
+            0.197279
+          ],
+          [
+            0.588,
+            0.197279
+          ],
+          [
+            0.68,
+            0.217687
+          ],
+          [
+            0.724,
+            0.35034
+          ],
+          [
+            0.628,
+            0.382313
+          ],
+          [
+            0.3,
+            0.382313
+          ],
+          [
+            0.2,
+            0.348299
+          ],
+          [
+            0.22,
+            0.258503
+          ]
+        ],
+        "notes": "Cuffs and collar observed; back panel depth and sleeve interior inferred."
+      }
+    },
+    {
+      "id": "shirt",
+      "parent": "torso",
+      "kind": "clothing_volume",
+      "material": "woven_cloth",
+      "provenance": "OBSERVED",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            448,
+            330
+          ],
+          [
+            512,
+            345
+          ],
+          [
+            574,
+            330
+          ],
+          [
+            570,
+            620
+          ],
+          [
+            448,
+            620
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            0.336,
+            0.197279
+          ],
+          [
+            0.464,
+            0.207483
+          ],
+          [
+            0.588,
+            0.197279
+          ],
+          [
+            0.58,
+            0.394558
+          ],
+          [
+            0.336,
+            0.394558
+          ]
+        ],
+        "notes": "Shirt front and top placket observed."
+      }
+    },
+    {
+      "id": "belt",
+      "parent": "trousers",
+      "kind": "surface_detail",
+      "material": "leather",
+      "provenance": "OBSERVED",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            370,
+            600
+          ],
+          [
+            660,
+            600
+          ],
+          [
+            680,
+            670
+          ],
+          [
+            350,
+            670
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            0.18,
+            0.380952
+          ],
+          [
+            0.76,
+            0.380952
+          ],
+          [
+            0.8,
+            0.428571
+          ],
+          [
+            0.14,
+            0.428571
+          ]
+        ],
+        "notes": "Metal buckle and belt width observed."
+      }
+    },
+    {
+      "id": "trousers",
+      "parent": "pelvis",
+      "kind": "clothing_volume",
+      "material": "heavy_cloth",
+      "provenance": "OBSERVED",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            350,
+            650
+          ],
+          [
+            678,
+            650
+          ],
+          [
+            700,
+            760
+          ],
+          [
+            646,
+            980
+          ],
+          [
+            620,
+            1210
+          ],
+          [
+            520,
+            1280
+          ],
+          [
+            496,
+            1280
+          ],
+          [
+            390,
+            1210
+          ],
+          [
+            366,
+            980
+          ],
+          [
+            330,
+            760
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            0.14,
+            0.414966
+          ],
+          [
+            0.796,
+            0.414966
+          ],
+          [
+            0.84,
+            0.489796
+          ],
+          [
+            0.732,
+            0.639456
+          ],
+          [
+            0.68,
+            0.795918
+          ],
+          [
+            0.48,
+            0.843537
+          ],
+          [
+            0.432,
+            0.843537
+          ],
+          [
+            0.22,
+            0.795918
+          ],
+          [
+            0.172,
+            0.639456
+          ],
+          [
+            0.1,
+            0.489796
+          ]
+        ],
+        "notes": "Waist, two legs and lower cuffs observed; seat and inner crotch depth inferred."
+      }
+    },
+    {
+      "id": "left_upper_arm",
+      "parent": "jacket",
+      "kind": "clothing_volume",
+      "material": "denim_cloth",
+      "provenance": "OBSERVED",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            390,
+            405
+          ],
+          [
+            310,
+            470
+          ],
+          [
+            240,
+            620
+          ],
+          [
+            300,
+            650
+          ],
+          [
+            390,
+            520
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            0.22,
+            0.248299
+          ],
+          [
+            0.06,
+            0.292517
+          ],
+          [
+            -0.08,
+            0.394558
+          ],
+          [
+            0.04,
+            0.414966
+          ],
+          [
+            0.22,
+            0.326531
+          ]
+        ],
+        "notes": "Upper sleeve width and bend at elbow observed."
+      }
+    },
+    {
+      "id": "right_upper_arm",
+      "parent": "jacket",
+      "kind": "clothing_volume",
+      "material": "denim_cloth",
+      "provenance": "OBSERVED",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            610,
+            405
+          ],
+          [
+            700,
+            470
+          ],
+          [
+            780,
+            620
+          ],
+          [
+            720,
+            650
+          ],
+          [
+            620,
+            520
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            0.66,
+            0.248299
+          ],
+          [
+            0.84,
+            0.292517
+          ],
+          [
+            1.0,
+            0.394558
+          ],
+          [
+            0.88,
+            0.414966
+          ],
+          [
+            0.68,
+            0.326531
+          ]
+        ],
+        "notes": "Upper sleeve width and bend at elbow observed."
+      }
+    },
+    {
+      "id": "left_hand",
+      "parent": "left_forearm",
+      "kind": "surface_detail",
+      "material": "skin_sculpt",
+      "provenance": "OBSERVED",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            202,
+            690
+          ],
+          [
+            236,
+            710
+          ],
+          [
+            230,
+            820
+          ],
+          [
+            210,
+            860
+          ],
+          [
+            180,
+            840
+          ],
+          [
+            168,
+            810
+          ],
+          [
+            178,
+            730
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            -0.156,
+            0.442177
+          ],
+          [
+            -0.088,
+            0.455782
+          ],
+          [
+            -0.1,
+            0.530612
+          ],
+          [
+            -0.14,
+            0.557823
+          ],
+          [
+            -0.2,
+            0.544218
+          ],
+          [
+            -0.224,
+            0.52381
+          ],
+          [
+            -0.204,
+            0.469388
+          ]
+        ],
+        "notes": "Five-finger articulation is only approximately separable in front view."
+      }
+    },
+    {
+      "id": "right_hand",
+      "parent": "right_forearm",
+      "kind": "surface_detail",
+      "material": "skin_sculpt",
+      "provenance": "OBSERVED",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            806,
+            690
+          ],
+          [
+            840,
+            710
+          ],
+          [
+            864,
+            820
+          ],
+          [
+            850,
+            860
+          ],
+          [
+            820,
+            840
+          ],
+          [
+            800,
+            810
+          ],
+          [
+            792,
+            730
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            1.052,
+            0.442177
+          ],
+          [
+            1.12,
+            0.455782
+          ],
+          [
+            1.168,
+            0.530612
+          ],
+          [
+            1.14,
+            0.557823
+          ],
+          [
+            1.08,
+            0.544218
+          ],
+          [
+            1.04,
+            0.52381
+          ],
+          [
+            1.024,
+            0.469388
+          ]
+        ],
+        "notes": "Five-finger articulation is only approximately separable in front view."
+      }
+    },
+    {
+      "id": "left_boot",
+      "parent": "left_leg",
+      "kind": "surface_detail",
+      "material": "brown_leather",
+      "provenance": "OBSERVED",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            300,
+            1260
+          ],
+          [
+            390,
+            1260
+          ],
+          [
+            420,
+            1480
+          ],
+          [
+            380,
+            1510
+          ],
+          [
+            270,
+            1505
+          ],
+          [
+            260,
+            1480
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            0.04,
+            0.829932
+          ],
+          [
+            0.22,
+            0.829932
+          ],
+          [
+            0.28,
+            0.979592
+          ],
+          [
+            0.2,
+            1.0
+          ],
+          [
+            -0.02,
+            0.996599
+          ],
+          [
+            -0.04,
+            0.979592
+          ]
+        ],
+        "notes": "Front boot and sole observed; heel/back volume inferred."
+      }
+    },
+    {
+      "id": "right_boot",
+      "parent": "right_leg",
+      "kind": "surface_detail",
+      "material": "brown_leather",
+      "provenance": "OBSERVED",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            610,
+            1260
+          ],
+          [
+            700,
+            1260
+          ],
+          [
+            750,
+            1480
+          ],
+          [
+            730,
+            1510
+          ],
+          [
+            610,
+            1505
+          ],
+          [
+            590,
+            1480
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            0.66,
+            0.829932
+          ],
+          [
+            0.84,
+            0.829932
+          ],
+          [
+            0.94,
+            0.979592
+          ],
+          [
+            0.9,
+            1.0
+          ],
+          [
+            0.66,
+            0.996599
+          ],
+          [
+            0.62,
+            0.979592
+          ]
+        ],
+        "notes": "Front boot and sole observed; heel/back volume inferred."
+      }
+    },
+    {
+      "id": "bag",
+      "parent": "jacket",
+      "kind": "surface_detail",
+      "material": "leather",
+      "provenance": "OBSERVED",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            276,
+            628
+          ],
+          [
+            330,
+            615
+          ],
+          [
+            398,
+            665
+          ],
+          [
+            420,
+            760
+          ],
+          [
+            392,
+            798
+          ],
+          [
+            300,
+            790
+          ],
+          [
+            274,
+            718
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            -0.008,
+            0.4
+          ],
+          [
+            0.1,
+            0.391156
+          ],
+          [
+            0.236,
+            0.42517
+          ],
+          [
+            0.28,
+            0.489796
+          ],
+          [
+            0.224,
+            0.515646
+          ],
+          [
+            0.04,
+            0.510204
+          ],
+          [
+            -0.012,
+            0.461224
+          ]
+        ],
+        "notes": "Asymmetric bag in left-front plane; rear body, strap closure geometry and hidden side uncertain."
+      }
+    },
+    {
+      "id": "strap",
+      "parent": "bag",
+      "kind": "surface_detail",
+      "material": "leather",
+      "provenance": "OBSERVED",
+      "annotations": {
+        "view": "front",
+        "pixelPolygon": [
+          [
+            570,
+            450
+          ],
+          [
+            600,
+            470
+          ],
+          [
+            430,
+            710
+          ],
+          [
+            402,
+            690
+          ]
+        ],
+        "normalizedPolygon": [
+          [
+            0.58,
+            0.278912
+          ],
+          [
+            0.64,
+            0.292517
+          ],
+          [
+            0.3,
+            0.455782
+          ],
+          [
+            0.244,
+            0.442177
+          ]
+        ],
+        "notes": "Diagonal strap is observed in front; cross-section and rear attachment inferred."
+      }
+    }
+  ]
+}

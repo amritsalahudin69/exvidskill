@@ -1,0 +1,620 @@
+{
+  "schema": "TSA-EXVID-CVR01/v1.0",
+  "characterId": "cvr01_stylized_adult_pilot",
+  "normalization": {
+    "unit": "characterHeight",
+    "heightSource": "front characterBounds top=40 bottom=1510",
+    "heightPixels": 1470,
+    "origin": "front characterBounds [left,top]",
+    "coordinateOrder": "normalized[x,y,z]"
+  },
+  "views": [
+    {
+      "id": "front",
+      "role": "PRIMARY_REFERENCE",
+      "file": "front.png",
+      "width": 1024,
+      "height": 1536,
+      "provenance": "OBSERVED",
+      "characterBounds": [
+        280,
+        40,
+        780,
+        1510
+      ],
+      "pivot": [
+        512,
+        1510
+      ],
+      "path": "C:\\Users\\HWI-ADMIN\\Documents\\amritsalahudin\\hehehe\\exvidskill\\development\\cvr01\\references\\front.png",
+      "sha256": "08fc94c82bb0322e21d611b19a2acc75a41ffddecc20d965ff6dcc5bc92bbccc",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "panel": null
+    },
+    {
+      "id": "side_hypothesis",
+      "role": "INFERRED_VIEW",
+      "file": "side-back-hypotheses.png",
+      "width": 768,
+      "height": 1024,
+      "sourcePanel": [
+        0,
+        0,
+        768,
+        1024
+      ],
+      "frontAuthority": "hypothesis_consistency_only",
+      "pivot": [
+        370,
+        1000
+      ],
+      "provenance": "INFERRED",
+      "characterBounds": [
+        198,
+        38,
+        510,
+        1005
+      ],
+      "path": "C:\\Users\\HWI-ADMIN\\Documents\\amritsalahudin\\hehehe\\exvidskill\\development\\cvr01\\references\\side-back-hypotheses.png",
+      "sha256": "1097a20a08914a77a6d0bbabc0e548e3c2a5b0ca14cb11817b77e0f911c14235",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "panel": [
+        0,
+        0,
+        768,
+        1024
+      ]
+    },
+    {
+      "id": "back_hypothesis",
+      "role": "INFERRED_VIEW",
+      "file": "side-back-hypotheses.png",
+      "width": 768,
+      "height": 1024,
+      "sourcePanel": [
+        768,
+        0,
+        1536,
+        1024
+      ],
+      "frontAuthority": "hypothesis_consistency_only",
+      "pivot": [
+        1172,
+        1000
+      ],
+      "provenance": "INFERRED",
+      "characterBounds": [
+        872,
+        38,
+        1240,
+        1005
+      ],
+      "path": "C:\\Users\\HWI-ADMIN\\Documents\\amritsalahudin\\hehehe\\exvidskill\\development\\cvr01\\references\\side-back-hypotheses.png",
+      "sha256": "1097a20a08914a77a6d0bbabc0e548e3c2a5b0ca14cb11817b77e0f911c14235",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "panel": [
+        768,
+        0,
+        1536,
+        1024
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "top_of_hair",
+      "view": "front",
+      "point": [
+        500,
+        42
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.44,
+        0.001361
+      ]
+    },
+    {
+      "id": "head_crown",
+      "view": "front",
+      "point": [
+        512,
+        92
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.464,
+        0.035374
+      ]
+    },
+    {
+      "id": "face_center",
+      "view": "front",
+      "point": [
+        512,
+        185
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.464,
+        0.098639
+      ]
+    },
+    {
+      "id": "left_eye",
+      "view": "front",
+      "point": [
+        466,
+        171
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.372,
+        0.089116
+      ]
+    },
+    {
+      "id": "right_eye",
+      "view": "front",
+      "point": [
+        558,
+        171
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.556,
+        0.089116
+      ]
+    },
+    {
+      "id": "nose_tip",
+      "view": "front",
+      "point": [
+        512,
+        214
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.464,
+        0.118367
+      ]
+    },
+    {
+      "id": "mouth_center",
+      "view": "front",
+      "point": [
+        512,
+        248
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.464,
+        0.141497
+      ]
+    },
+    {
+      "id": "chin",
+      "view": "front",
+      "point": [
+        512,
+        278
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.464,
+        0.161905
+      ]
+    },
+    {
+      "id": "neck_top",
+      "view": "front",
+      "point": [
+        512,
+        270
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.464,
+        0.156463
+      ]
+    },
+    {
+      "id": "neck_bottom",
+      "view": "front",
+      "point": [
+        512,
+        345
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.464,
+        0.207483
+      ]
+    },
+    {
+      "id": "left_shoulder",
+      "view": "front",
+      "point": [
+        382,
+        380
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.204,
+        0.231293
+      ]
+    },
+    {
+      "id": "right_shoulder",
+      "view": "front",
+      "point": [
+        642,
+        380
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.724,
+        0.231293
+      ]
+    },
+    {
+      "id": "left_elbow",
+      "view": "front",
+      "point": [
+        252,
+        615
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        -0.056,
+        0.391156
+      ]
+    },
+    {
+      "id": "right_elbow",
+      "view": "front",
+      "point": [
+        770,
+        615
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.98,
+        0.391156
+      ]
+    },
+    {
+      "id": "left_wrist",
+      "view": "front",
+      "point": [
+        202,
+        760
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        -0.156,
+        0.489796
+      ]
+    },
+    {
+      "id": "right_wrist",
+      "view": "front",
+      "point": [
+        820,
+        760
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        1.08,
+        0.489796
+      ]
+    },
+    {
+      "id": "waist_center",
+      "view": "front",
+      "point": [
+        512,
+        637
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.464,
+        0.406122
+      ]
+    },
+    {
+      "id": "left_hip",
+      "view": "front",
+      "point": [
+        365,
+        700
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.17,
+        0.44898
+      ]
+    },
+    {
+      "id": "right_hip",
+      "view": "front",
+      "point": [
+        680,
+        700
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.8,
+        0.44898
+      ]
+    },
+    {
+      "id": "left_knee",
+      "view": "front",
+      "point": [
+        420,
+        1060
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.28,
+        0.693878
+      ]
+    },
+    {
+      "id": "right_knee",
+      "view": "front",
+      "point": [
+        610,
+        1060
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.66,
+        0.693878
+      ]
+    },
+    {
+      "id": "left_ankle",
+      "view": "front",
+      "point": [
+        344,
+        1310
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.128,
+        0.863946
+      ]
+    },
+    {
+      "id": "right_ankle",
+      "view": "front",
+      "point": [
+        678,
+        1310
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.796,
+        0.863946
+      ]
+    },
+    {
+      "id": "left_foot_sole",
+      "view": "front",
+      "point": [
+        328,
+        1502
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.096,
+        0.994558
+      ]
+    },
+    {
+      "id": "right_foot_sole",
+      "view": "front",
+      "point": [
+        696,
+        1502
+      ],
+      "provenance": "OBSERVED",
+      "normalized": [
+        0.832,
+        0.994558
+      ]
+    },
+    {
+      "id": "side_head_crown",
+      "view": "side_hypothesis",
+      "point": [
+        337,
+        56
+      ],
+      "provenance": "INFERRED",
+      "normalized": {
+        "xImage": 337,
+        "yImage": 56,
+        "panel": [
+          0,
+          0,
+          768,
+          1024
+        ]
+      }
+    },
+    {
+      "id": "side_nose_tip",
+      "view": "side_hypothesis",
+      "point": [
+        400,
+        220
+      ],
+      "provenance": "INFERRED",
+      "normalized": {
+        "xImage": 400,
+        "yImage": 220,
+        "panel": [
+          0,
+          0,
+          768,
+          1024
+        ]
+      }
+    },
+    {
+      "id": "side_left_shoulder",
+      "view": "side_hypothesis",
+      "point": [
+        297,
+        390
+      ],
+      "provenance": "INFERRED",
+      "normalized": {
+        "xImage": 297,
+        "yImage": 390,
+        "panel": [
+          0,
+          0,
+          768,
+          1024
+        ]
+      }
+    },
+    {
+      "id": "side_foot_sole",
+      "view": "side_hypothesis",
+      "point": [
+        280,
+        990
+      ],
+      "provenance": "INFERRED",
+      "normalized": {
+        "xImage": 280,
+        "yImage": 990,
+        "panel": [
+          0,
+          0,
+          768,
+          1024
+        ]
+      }
+    },
+    {
+      "id": "back_head_crown",
+      "view": "back_hypothesis",
+      "point": [
+        1035,
+        52
+      ],
+      "provenance": "INFERRED",
+      "normalized": {
+        "xImage": 1035,
+        "yImage": 52,
+        "panel": [
+          768,
+          0,
+          1536,
+          1024
+        ]
+      }
+    },
+    {
+      "id": "back_neck_top",
+      "view": "back_hypothesis",
+      "point": [
+        1055,
+        250
+      ],
+      "provenance": "INFERRED",
+      "normalized": {
+        "xImage": 1055,
+        "yImage": 250,
+        "panel": [
+          768,
+          0,
+          1536,
+          1024
+        ]
+      }
+    },
+    {
+      "id": "back_shoulder_left",
+      "view": "back_hypothesis",
+      "point": [
+        900,
+        390
+      ],
+      "provenance": "INFERRED",
+      "normalized": {
+        "xImage": 900,
+        "yImage": 390,
+        "panel": [
+          768,
+          0,
+          1536,
+          1024
+        ]
+      }
+    },
+    {
+      "id": "back_shoulder_right",
+      "view": "back_hypothesis",
+      "point": [
+        1190,
+        390
+      ],
+      "provenance": "INFERRED",
+      "normalized": {
+        "xImage": 1190,
+        "yImage": 390,
+        "panel": [
+          768,
+          0,
+          1536,
+          1024
+        ]
+      }
+    },
+    {
+      "id": "back_foot_sole_left",
+      "view": "back_hypothesis",
+      "point": [
+        1002,
+        1000
+      ],
+      "provenance": "INFERRED",
+      "normalized": {
+        "xImage": 1002,
+        "yImage": 1000,
+        "panel": [
+          768,
+          0,
+          1536,
+          1024
+        ]
+      }
+    }
+  ],
+  "multiViewAlignment": {
+    "frontAuthority": "PRIMARY_REFERENCE",
+    "hypothesisAuthority": "INFERRED_VIEWS",
+    "status": "CONSISTENT_FOR_GENERAL_SILHOUETTE_NOT_VERIFIED_DEPTH",
+    "contradictions": [
+      "The side image shows the left arm and bag on a profile pose whose exact elbow/wrist positions differ from the front sample.",
+      "The back image does not establish rear scarf, trouser seat, hair depth or hidden strap topology.",
+      "One front view cannot determine whether the hands or arms are planar or fully round."
+    ]
+  }
+}

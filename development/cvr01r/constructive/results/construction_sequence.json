@@ -1,0 +1,1164 @@
+{
+  "constructionStages": [
+    {
+      "adds": [
+        "cranium_oval",
+        "jaw_wedge",
+        "hair_mass_oval",
+        "ear_anchors"
+      ],
+      "dependsOn": [],
+      "id": "01_basic_shapes",
+      "image": "stage_01.png",
+      "title": "01 - Basic form scaffold"
+    },
+    {
+      "adds": [
+        "face_contour",
+        "face_bounds",
+        "eye_pair",
+        "chin_anchor",
+        "feature_spacings"
+      ],
+      "dependsOn": [
+        "01_basic_shapes"
+      ],
+      "id": "02_structural_proportions",
+      "image": "stage_02.png",
+      "title": "02 - Measured silhouette and proportions"
+    },
+    {
+      "adds": [
+        "eye_axis",
+        "facial_centerline",
+        "local_frame_axes",
+        "landmark_guides"
+      ],
+      "dependsOn": [
+        "02_structural_proportions"
+      ],
+      "id": "03_local_axes_and_guides",
+      "image": "stage_03.png",
+      "title": "03 - Local frame and construction guides"
+    },
+    {
+      "adds": [
+        "brows",
+        "eye_sockets",
+        "eyelids",
+        "sclera_iris_pupil",
+        "cheeks",
+        "nose",
+        "lips",
+        "ears",
+        "neck_attachment"
+      ],
+      "dependsOn": [
+        "03_local_axes_and_guides"
+      ],
+      "id": "04_facial_relationships",
+      "image": "stage_04.png",
+      "title": "04 - Facial planes and feature relationships"
+    },
+    {
+      "adds": [
+        "hair_outer_contour",
+        "crown_lock",
+        "swept_fringe",
+        "side_waves",
+        "feature_bezier_fits"
+      ],
+      "dependsOn": [
+        "04_facial_relationships"
+      ],
+      "id": "05_detailed_contours",
+      "image": "stage_05.png",
+      "title": "05 - Hair locks and fitted contours"
+    },
+    {
+      "adds": [
+        "all_source_bound_masks",
+        "all_landmarks",
+        "occlusion_notes",
+        "reprojection_checks"
+      ],
+      "dependsOn": [
+        "05_detailed_contours"
+      ],
+      "id": "06_refined_composition",
+      "image": "stage_06.png",
+      "title": "06 - Refined 2D composition against source"
+    }
+  ],
+  "contourFitQuality": [
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 1.2107,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_hair_silhouette",
+      "sourceToFitMaxPixels": 0.0,
+      "sourceToFitMeanPixels": 0.0,
+      "strategy": "observed_vertex_refinement",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.4972,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_hair_crown_lock",
+      "sourceToFitMaxPixels": 0.0,
+      "sourceToFitMeanPixels": 0.0,
+      "strategy": "observed_vertex_refinement",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.6477,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_hair_swept_fringe",
+      "sourceToFitMaxPixels": 0.0,
+      "sourceToFitMeanPixels": 0.0,
+      "strategy": "observed_vertex_refinement",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.5904,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_hair_left_wave",
+      "sourceToFitMaxPixels": 0.0,
+      "sourceToFitMeanPixels": 0.0,
+      "strategy": "observed_vertex_refinement",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.8496,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_hair_right_temple_wave",
+      "sourceToFitMaxPixels": 0.0,
+      "sourceToFitMeanPixels": 0.0,
+      "strategy": "observed_vertex_refinement",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.3315,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_hair_left_side_lock",
+      "sourceToFitMaxPixels": 0.0,
+      "sourceToFitMeanPixels": 0.0,
+      "strategy": "observed_vertex_refinement",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.5469,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_hair_right_side_lock",
+      "sourceToFitMaxPixels": 0.0,
+      "sourceToFitMeanPixels": 0.0,
+      "strategy": "observed_vertex_refinement",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.7969,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_face_skin",
+      "sourceToFitMaxPixels": 0.0,
+      "sourceToFitMeanPixels": 0.0,
+      "strategy": "observed_vertex_refinement",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 1.0615,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_ear_left",
+      "sourceToFitMaxPixels": 1.2641,
+      "sourceToFitMeanPixels": 0.4166,
+      "strategy": "simplified_cubic_within_tolerance",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.4309,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_ear_right",
+      "sourceToFitMaxPixels": 0.0,
+      "sourceToFitMeanPixels": 0.0,
+      "strategy": "observed_vertex_refinement",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.3047,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_neck_visible",
+      "sourceToFitMaxPixels": 0.0,
+      "sourceToFitMeanPixels": 0.0,
+      "strategy": "observed_vertex_refinement",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 1.4432,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_brow_left",
+      "sourceToFitMaxPixels": 1.4129,
+      "sourceToFitMeanPixels": 0.3827,
+      "strategy": "simplified_cubic_within_tolerance",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.9377,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_brow_right",
+      "sourceToFitMaxPixels": 1.2039,
+      "sourceToFitMeanPixels": 0.3806,
+      "strategy": "simplified_cubic_within_tolerance",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 1.4131,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_eye_lid_left",
+      "sourceToFitMaxPixels": 1.3817,
+      "sourceToFitMeanPixels": 0.3917,
+      "strategy": "simplified_cubic_within_tolerance",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 1.0254,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_eye_white_left",
+      "sourceToFitMaxPixels": 1.1638,
+      "sourceToFitMeanPixels": 0.3116,
+      "strategy": "simplified_cubic_within_tolerance",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.9018,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_iris_left",
+      "sourceToFitMaxPixels": 0.9396,
+      "sourceToFitMeanPixels": 0.3306,
+      "strategy": "simplified_cubic_within_tolerance",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.9033,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_pupil_left",
+      "sourceToFitMaxPixels": 0.9679,
+      "sourceToFitMeanPixels": 0.2685,
+      "strategy": "simplified_cubic_within_tolerance",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 1.3555,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_eye_lid_right",
+      "sourceToFitMaxPixels": 1.4573,
+      "sourceToFitMeanPixels": 0.4205,
+      "strategy": "simplified_cubic_within_tolerance",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 1.3155,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_eye_white_right",
+      "sourceToFitMaxPixels": 1.2202,
+      "sourceToFitMeanPixels": 0.3117,
+      "strategy": "simplified_cubic_within_tolerance",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 1.1221,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_iris_right",
+      "sourceToFitMaxPixels": 1.2273,
+      "sourceToFitMeanPixels": 0.3814,
+      "strategy": "simplified_cubic_within_tolerance",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.2817,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_pupil_right",
+      "sourceToFitMaxPixels": 0.0,
+      "sourceToFitMeanPixels": 0.0,
+      "strategy": "observed_vertex_refinement",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.4688,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_nose_bridge",
+      "sourceToFitMaxPixels": 0.0,
+      "sourceToFitMeanPixels": 0.0,
+      "strategy": "observed_vertex_refinement",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 1.125,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_nose_tip",
+      "sourceToFitMaxPixels": 1.424,
+      "sourceToFitMeanPixels": 0.3422,
+      "strategy": "simplified_cubic_within_tolerance",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.8072,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_nostril_left",
+      "sourceToFitMaxPixels": 1.1569,
+      "sourceToFitMeanPixels": 0.3491,
+      "strategy": "simplified_cubic_within_tolerance",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.7955,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_nostril_right",
+      "sourceToFitMaxPixels": 0.857,
+      "sourceToFitMeanPixels": 0.3194,
+      "strategy": "simplified_cubic_within_tolerance",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.7292,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_lip_upper",
+      "sourceToFitMaxPixels": 0.0,
+      "sourceToFitMeanPixels": 0.0,
+      "strategy": "observed_vertex_refinement",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 1.2461,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_lip_lower",
+      "sourceToFitMaxPixels": 1.1169,
+      "sourceToFitMeanPixels": 0.4266,
+      "strategy": "simplified_cubic_within_tolerance",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.9081,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_eye_left_inner_corner",
+      "sourceToFitMaxPixels": 0.8722,
+      "sourceToFitMeanPixels": 0.3051,
+      "strategy": "simplified_cubic_within_tolerance",
+      "tolerancePixels": 1.5
+    },
+    {
+      "contourIndex": 0,
+      "fitToSourceMaxPixels": 0.7955,
+      "interpretation": "Observed bidirectional contour residual; not a semantic-perception accuracy score.",
+      "regionId": "front_eye_right_inner_corner",
+      "sourceToFitMaxPixels": 0.8372,
+      "sourceToFitMeanPixels": 0.3062,
+      "strategy": "simplified_cubic_within_tolerance",
+      "tolerancePixels": 1.5
+    }
+  ],
+  "contourFitTolerancePixels": 1.5,
+  "faceLocalFrame": {
+    "axisConvention": "u follows left-to-right measured eye line; v is perpendicular and positive down in image coordinates",
+    "imageEyeLineRollDegrees": 0.0,
+    "originImagePixels": [
+      513.0,
+      141.0
+    ],
+    "pitchEstimateDegrees": null,
+    "poseCaveat": "The nominal camera pose is a registration setting, not a recovered head pose. Unaligned side/back hypotheses do not resolve yaw or pitch.",
+    "uAxisImagePixels": [
+      1.0,
+      0.0
+    ],
+    "vAxisImagePixels": [
+      -0.0,
+      1.0
+    ],
+    "yawEstimateDegrees": null
+  },
+  "inputCounts": {
+    "frontLandmarks": 28,
+    "frontRegions": 29,
+    "manualPerceptionRegions": 29
+  },
+  "limitations": [
+    "Perception semantics and contours remain manual CVR-01R.1 annotations and are not independently validated by this construction utility.",
+    "A 2D fitted contour or construction scaffold is not a 3D surface and does not establish visual fidelity of a reconstructed character.",
+    "The side/back composite remains unaligned; hidden surfaces and absolute depth are unresolved."
+  ],
+  "localParameterIsolation": {
+    "affectedFeatureIds": [
+      "front_eye_lid_left",
+      "front_eye_lid_right",
+      "front_eye_white_left",
+      "front_eye_white_right",
+      "front_iris_left",
+      "front_iris_right",
+      "front_pupil_left",
+      "front_pupil_right"
+    ],
+    "default": 0.0,
+    "implementedBy": "The reusable transform/deformation operations take explicit point sets; this pilot parameter is declared for the affected eye group and does not mutate source annotations.",
+    "parameter": "eyeLineLocalOverridePixels",
+    "untouchedFeatureIds": [
+      "front_face_skin",
+      "front_hair_silhouette",
+      "front_nose_bridge",
+      "front_lip_upper",
+      "front_lip_lower",
+      "front_neck_visible"
+    ],
+    "verification": {
+      "changedFeatureIds": [
+        "front_eye_lid_left",
+        "front_eye_lid_right",
+        "front_eye_white_left",
+        "front_eye_white_right",
+        "front_iris_left",
+        "front_iris_right",
+        "front_pupil_left",
+        "front_pupil_right"
+      ],
+      "sourceAnnotationsMutated": false,
+      "testOffsetPixelsAlongLocalV": 2.0,
+      "unchangedFeatureIds": [
+        "front_brow_left",
+        "front_brow_right",
+        "front_ear_left",
+        "front_ear_right",
+        "front_eye_left_inner_corner",
+        "front_eye_right_inner_corner",
+        "front_face_skin",
+        "front_hair_crown_lock",
+        "front_hair_left_side_lock",
+        "front_hair_left_wave",
+        "front_hair_right_side_lock",
+        "front_hair_right_temple_wave",
+        "front_hair_silhouette",
+        "front_hair_swept_fringe",
+        "front_lip_lower",
+        "front_lip_upper",
+        "front_neck_visible",
+        "front_nose_bridge",
+        "front_nose_tip",
+        "front_nostril_left",
+        "front_nostril_right"
+      ]
+    }
+  },
+  "method": "Reusable deterministic 2D shape scaffold, measurement-bound construction sequence, mask contour fit, and explicit camera projection. Semantic masks/landmarks are reused from manual CVR-01R.1 annotation; this utility does not infer semantic labels.",
+  "outputs": {
+    "contactSheet": "construction_contact_sheet.png",
+    "fullReferenceOverlay": "construction_overlay_full_reference.png",
+    "headOverlay": "construction_overlay.png",
+    "volumetricPreparation": "volumetric_preparation.json"
+  },
+  "projectedLandmarks": [
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        -0.0129252,
+        1.0183673,
+        0.0
+      ],
+      "id": "hair_crown_front",
+      "orthographicProjectedPixels": [
+        493.0,
+        13.0
+      ],
+      "perspectiveProjectedPixels": [
+        493.0,
+        13.0
+      ],
+      "sourceImagePixels": [
+        493.0,
+        13.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        -0.0986395,
+        0.922449,
+        0.0
+      ],
+      "id": "hair_sweep_tip_left",
+      "orthographicProjectedPixels": [
+        367.0,
+        154.0
+      ],
+      "perspectiveProjectedPixels": [
+        367.0,
+        154.0
+      ],
+      "sourceImagePixels": [
+        367.0,
+        154.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        0.0748299,
+        0.9530612,
+        0.0
+      ],
+      "id": "hair_tip_right",
+      "orthographicProjectedPixels": [
+        622.0,
+        109.0
+      ],
+      "perspectiveProjectedPixels": [
+        622.0,
+        109.0
+      ],
+      "sourceImagePixels": [
+        622.0,
+        109.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        0.0027211,
+        0.9517007,
+        0.0
+      ],
+      "id": "forehead_center",
+      "orthographicProjectedPixels": [
+        516.0,
+        111.0
+      ],
+      "perspectiveProjectedPixels": [
+        516.0,
+        111.0
+      ],
+      "sourceImagePixels": [
+        516.0,
+        111.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        -0.0272109,
+        0.9537415,
+        0.0
+      ],
+      "id": "left_brow_peak",
+      "orthographicProjectedPixels": [
+        472.0,
+        108.0
+      ],
+      "perspectiveProjectedPixels": [
+        472.0,
+        108.0
+      ],
+      "sourceImagePixels": [
+        472.0,
+        108.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        0.0292517,
+        0.9530612,
+        0.0
+      ],
+      "id": "right_brow_peak",
+      "orthographicProjectedPixels": [
+        555.0,
+        109.0
+      ],
+      "perspectiveProjectedPixels": [
+        555.0,
+        109.0
+      ],
+      "sourceImagePixels": [
+        555.0,
+        109.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        -0.0265306,
+        0.9312925,
+        0.0
+      ],
+      "id": "left_eye_center",
+      "orthographicProjectedPixels": [
+        473.0,
+        141.0
+      ],
+      "perspectiveProjectedPixels": [
+        473.0,
+        141.0
+      ],
+      "sourceImagePixels": [
+        473.0,
+        141.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        0.0278912,
+        0.9312925,
+        0.0
+      ],
+      "id": "right_eye_center",
+      "orthographicProjectedPixels": [
+        553.0,
+        141.0
+      ],
+      "perspectiveProjectedPixels": [
+        553.0,
+        141.0
+      ],
+      "sourceImagePixels": [
+        553.0,
+        141.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        -0.0421769,
+        0.9319728,
+        0.0
+      ],
+      "id": "left_eye_outer_canthus",
+      "orthographicProjectedPixels": [
+        450.0,
+        140.0
+      ],
+      "perspectiveProjectedPixels": [
+        450.0,
+        140.0
+      ],
+      "sourceImagePixels": [
+        450.0,
+        140.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        -0.0122449,
+        0.929932,
+        0.0
+      ],
+      "id": "left_eye_inner_canthus",
+      "orthographicProjectedPixels": [
+        494.0,
+        143.0
+      ],
+      "perspectiveProjectedPixels": [
+        494.0,
+        143.0
+      ],
+      "sourceImagePixels": [
+        494.0,
+        143.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        0.0108844,
+        0.9292517,
+        0.0
+      ],
+      "id": "right_eye_inner_canthus",
+      "orthographicProjectedPixels": [
+        528.0,
+        144.0
+      ],
+      "perspectiveProjectedPixels": [
+        528.0,
+        144.0
+      ],
+      "sourceImagePixels": [
+        528.0,
+        144.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        0.0421769,
+        0.9312925,
+        0.0
+      ],
+      "id": "right_eye_outer_canthus",
+      "orthographicProjectedPixels": [
+        574.0,
+        141.0
+      ],
+      "perspectiveProjectedPixels": [
+        574.0,
+        141.0
+      ],
+      "sourceImagePixels": [
+        574.0,
+        141.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        0.0,
+        0.9197279,
+        0.0
+      ],
+      "id": "nose_bridge_center",
+      "orthographicProjectedPixels": [
+        512.0,
+        158.0
+      ],
+      "perspectiveProjectedPixels": [
+        512.0,
+        158.0
+      ],
+      "sourceImagePixels": [
+        512.0,
+        158.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        0.0,
+        0.9102041,
+        0.0
+      ],
+      "id": "nose_tip",
+      "orthographicProjectedPixels": [
+        512.0,
+        172.0
+      ],
+      "perspectiveProjectedPixels": [
+        512.0,
+        172.0
+      ],
+      "sourceImagePixels": [
+        512.0,
+        172.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        -0.0054422,
+        0.9088435,
+        0.0
+      ],
+      "id": "left_nostril",
+      "orthographicProjectedPixels": [
+        504.0,
+        174.0
+      ],
+      "perspectiveProjectedPixels": [
+        504.0,
+        174.0
+      ],
+      "sourceImagePixels": [
+        504.0,
+        174.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        0.0054422,
+        0.9088435,
+        0.0
+      ],
+      "id": "right_nostril",
+      "orthographicProjectedPixels": [
+        520.0,
+        174.0
+      ],
+      "perspectiveProjectedPixels": [
+        520.0,
+        174.0
+      ],
+      "sourceImagePixels": [
+        520.0,
+        174.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        -0.022449,
+        0.8931973,
+        0.0
+      ],
+      "id": "mouth_left_corner",
+      "orthographicProjectedPixels": [
+        479.0,
+        197.0
+      ],
+      "perspectiveProjectedPixels": [
+        479.0,
+        197.0
+      ],
+      "sourceImagePixels": [
+        479.0,
+        197.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        0.0,
+        0.8938776,
+        0.0
+      ],
+      "id": "cupid_bow",
+      "orthographicProjectedPixels": [
+        512.0,
+        196.0
+      ],
+      "perspectiveProjectedPixels": [
+        512.0,
+        196.0
+      ],
+      "sourceImagePixels": [
+        512.0,
+        196.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        0.0204082,
+        0.8931973,
+        0.0
+      ],
+      "id": "mouth_right_corner",
+      "orthographicProjectedPixels": [
+        542.0,
+        197.0
+      ],
+      "perspectiveProjectedPixels": [
+        542.0,
+        197.0
+      ],
+      "sourceImagePixels": [
+        542.0,
+        197.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        0.0,
+        0.8857143,
+        0.0
+      ],
+      "id": "lower_lip_center",
+      "orthographicProjectedPixels": [
+        512.0,
+        208.0
+      ],
+      "perspectiveProjectedPixels": [
+        512.0,
+        208.0
+      ],
+      "sourceImagePixels": [
+        512.0,
+        208.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        0.0020408,
+        0.8632653,
+        0.0
+      ],
+      "id": "chin_lowest",
+      "orthographicProjectedPixels": [
+        515.0,
+        241.0
+      ],
+      "perspectiveProjectedPixels": [
+        515.0,
+        241.0
+      ],
+      "sourceImagePixels": [
+        515.0,
+        241.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        -0.0530612,
+        0.9040816,
+        0.0
+      ],
+      "id": "left_cheek_apex",
+      "orthographicProjectedPixels": [
+        434.0,
+        181.0
+      ],
+      "perspectiveProjectedPixels": [
+        434.0,
+        181.0
+      ],
+      "sourceImagePixels": [
+        434.0,
+        181.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        0.052381,
+        0.9061224,
+        0.0
+      ],
+      "id": "right_cheek_apex",
+      "orthographicProjectedPixels": [
+        589.0,
+        178.0
+      ],
+      "perspectiveProjectedPixels": [
+        589.0,
+        178.0
+      ],
+      "sourceImagePixels": [
+        589.0,
+        178.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        -0.0598639,
+        0.9265306,
+        0.0
+      ],
+      "id": "left_ear_top",
+      "orthographicProjectedPixels": [
+        424.0,
+        148.0
+      ],
+      "perspectiveProjectedPixels": [
+        424.0,
+        148.0
+      ],
+      "sourceImagePixels": [
+        424.0,
+        148.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        0.055102,
+        0.929932,
+        0.0
+      ],
+      "id": "right_ear_top",
+      "orthographicProjectedPixels": [
+        593.0,
+        143.0
+      ],
+      "perspectiveProjectedPixels": [
+        593.0,
+        143.0
+      ],
+      "sourceImagePixels": [
+        593.0,
+        143.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        0.0564626,
+        0.9006803,
+        0.0
+      ],
+      "id": "right_ear_lobe",
+      "orthographicProjectedPixels": [
+        595.0,
+        186.0
+      ],
+      "perspectiveProjectedPixels": [
+        595.0,
+        186.0
+      ],
+      "sourceImagePixels": [
+        595.0,
+        186.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        0.0013605,
+        0.8646259,
+        0.0
+      ],
+      "id": "neck_visible_top",
+      "orthographicProjectedPixels": [
+        514.0,
+        239.0
+      ],
+      "perspectiveProjectedPixels": [
+        514.0,
+        239.0
+      ],
+      "sourceImagePixels": [
+        514.0,
+        239.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    },
+    {
+      "3dSurfaceOcclusion": "NOT_COMPUTED_NO_SURFACE",
+      "cameraPlaneState": "IN_FRONT_OF_CAMERA_PLANE",
+      "headLocalCharacterHeightsXYZ": [
+        0.0013605,
+        0.8517007,
+        0.0
+      ],
+      "id": "neck_scarf_occlusion",
+      "orthographicProjectedPixels": [
+        514.0,
+        258.0
+      ],
+      "perspectiveProjectedPixels": [
+        514.0,
+        258.0
+      ],
+      "sourceImagePixels": [
+        514.0,
+        258.0
+      ],
+      "sourceObservation": "VISIBLE_IN_FRONT_REFERENCE"
+    }
+  ],
+  "projectionModel": {
+    "cameraModelProvenance": "Perspective parameters are an initial, adjustable projection scaffold calibrated only to the 1470px full-character height scale; they are not camera calibration from the illustration.",
+    "landmarkMaximumReprojectionErrorPixels": {
+      "orthographic": 0.0,
+      "perspectiveAtFrontRegistration": 0.0
+    },
+    "nominalFrontPoseDegrees": {
+      "pitch": 0.0,
+      "roll": 0.0,
+      "yaw": 0.0
+    },
+    "orthographicPixelsPerUnit": 1470,
+    "perspectiveCameraDistanceCharacterHeights": 2.8,
+    "perspectiveDepthBehavior": "Depth changes projected scale by focalLength/(cameraDistance-z); z is a hypothesis input only.",
+    "perspectiveFocalLengthPixels": 4116,
+    "poseStatus": "Nominal frontal registration pose only. Front-image roll can be derived from the two eye centers. Yaw and pitch are not identifiable from the uncalibrated single front view; side/back panels are unaligned hypotheses.",
+    "referenceProjection": "orthographic",
+    "sourceCoordinateToHeadLocal": "x=(sourceX-512)/1470; y=(1510-sourceY)/1470; z=0 only for front-image reprojection, not a depth claim"
+  },
+  "schema": "TSA-EXVID-CVR01R1B-CONSTRUCTION-SEQUENCE/v1.0",
+  "sourceBindings": {
+    "annotationsSha256": "540ce6d71596598df167bb719855afa542767cc0d7dec0193dec083c32655d0e",
+    "front": "08fc94c82bb0322e21d611b19a2acc75a41ffddecc20d965ff6dcc5bc92bbccc",
+    "measurementUtilitySha256": "0ef93a6a82128cf5b2a224be076ab5ee9df38aef485502dc408d0646b31014cd",
+    "measurementsSha256": "3a1b8eb70ac9518b0bd5bc65492136dcb862a9997d96f1100247f17fc76975cf",
+    "sideBackHypotheses": "1097a20a08914a77a6d0bbabc0e548e3c2a5b0ca14cb11817b77e0f911c14235"
+  },
+  "sourceImageSizePixels": [
+    1024,
+    1536
+  ],
+  "visibilityModel": {
+    "cameraPlaneCheck": "Classifies a mathematical point as in front of or on/behind the perspective camera plane.",
+    "frontReference": "All supplied front landmarks are source-observed; mask visibility remains the manual CVR-01R.1 annotation.",
+    "surfaceOcclusion": "NOT_COMPUTED; there is no 3D surface and unknown depth must not be used to claim occlusion."
+  }
+}

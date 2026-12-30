@@ -1,0 +1,502 @@
+{
+  "schema": "TSA-EXVID-CVR02R-OUTPUT/v1.0",
+  "sourceHashes": {
+    "development\\cvr01\\results\\source_annotations.json": "7e651faf6666a095f330e1821567b04c8e8259167ef88a04ec286458a914d208",
+    "development\\cvr01\\results\\segments.json": "5345ed27f78d40d971f9502253b4655926ca6e347df11be5fd1f7e0fa8433d00",
+    "development\\cvr01\\results\\reference_analysis.json": "49839f3d89a0b92d201fb7d2c49d5af1ebe8d9d77e70fd96c6b023933cd9351e",
+    "development\\cvr01\\results\\volumetric_profile.json": "36525fe4cd284877ba21de70133580a2974ef5607594bd521e6d389c89c2734a",
+    "development\\cvr01\\references\\front.png": "08fc94c82bb0322e21d611b19a2acc75a41ffddecc20d965ff6dcc5bc92bbccc",
+    "development\\cvr01\\references\\side-back-hypotheses.png": "1097a20a08914a77a6d0bbabc0e548e3c2a5b0ca14cb11817b77e0f911c14235",
+    "development\\cvr02\\procedural_core.py": "dca871e5020a6e6e279bc52e4d1b8d77564cd87daf09520ba616831f3e11cd18"
+  },
+  "candidateHash": "52124e309f508433c291f37ebf3cdffb0f81676ff9aae07a4f5ad207d4a7ee5a",
+  "meshCount": 52,
+  "vertexCount": 117488,
+  "faceCount": 233612,
+  "signedVolumeFailures": 8,
+  "openOrNonManifoldMeshes": 860,
+  "degenerateFaces": 26,
+  "durationSeconds": 104.931,
+  "provenance": "Front image observed; side/back remains inferred. No hidden geometry is ground truth.",
+  "meshes": [
+    {
+      "name": "torso",
+      "vertices": 4436,
+      "faces": 8868,
+      "signedVolume": 0.003373617,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "pelvis",
+      "vertices": 3300,
+      "faces": 6596,
+      "signedVolume": 0.00221419,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "neck",
+      "vertices": 476,
+      "faces": 948,
+      "signedVolume": 0.000120788,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "head",
+      "vertices": 8118,
+      "faces": 16232,
+      "signedVolume": 0.001414665,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "left_leg",
+      "vertices": 4222,
+      "faces": 8440,
+      "signedVolume": 0.002552833,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "right_leg",
+      "vertices": 4248,
+      "faces": 8492,
+      "signedVolume": 0.002552781,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "left_boot",
+      "vertices": 3744,
+      "faces": 7458,
+      "signedVolume": 0.001427992,
+      "boundaryOrNonManifoldEdges": 28,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "right_boot",
+      "vertices": 3744,
+      "faces": 7458,
+      "signedVolume": 0.001427992,
+      "boundaryOrNonManifoldEdges": 28,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "left_upper_arm",
+      "vertices": 1576,
+      "faces": 3148,
+      "signedVolume": 0.000683908,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "right_upper_arm",
+      "vertices": 1816,
+      "faces": 3628,
+      "signedVolume": 0.000680172,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "left_forearm",
+      "vertices": 1110,
+      "faces": 2216,
+      "signedVolume": 0.000321629,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "right_forearm",
+      "vertices": 1242,
+      "faces": 2480,
+      "signedVolume": 0.000318146,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "left_hand",
+      "vertices": 1334,
+      "faces": 2664,
+      "signedVolume": 6.1017e-05,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "right_hand",
+      "vertices": 1318,
+      "faces": 2632,
+      "signedVolume": 4.9313e-05,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "jacket",
+      "vertices": 20106,
+      "faces": 39800,
+      "signedVolume": -0.000691282,
+      "boundaryOrNonManifoldEdges": 408,
+      "degenerateFaces": 0,
+      "winding": "INVALID"
+    },
+    {
+      "name": "shirt",
+      "vertices": 1494,
+      "faces": 2984,
+      "signedVolume": 0.000140716,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 6,
+      "winding": "outward"
+    },
+    {
+      "name": "trousers_torso",
+      "vertices": 12960,
+      "faces": 25520,
+      "signedVolume": 0.001629741,
+      "boundaryOrNonManifoldEdges": 396,
+      "degenerateFaces": 6,
+      "winding": "outward"
+    },
+    {
+      "name": "scarf",
+      "vertices": 2022,
+      "faces": 4044,
+      "signedVolume": 0.000174243,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "hair_cap",
+      "vertices": 5044,
+      "faces": 10084,
+      "signedVolume": 0.000753046,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "hair_locks",
+      "vertices": 4648,
+      "faces": 9288,
+      "signedVolume": 0.00021299,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 14,
+      "winding": "outward"
+    },
+    {
+      "name": "bag",
+      "vertices": 1862,
+      "faces": 3720,
+      "signedVolume": 0.000574507,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "bag_flap",
+      "vertices": 986,
+      "faces": 1968,
+      "signedVolume": 2.8977e-05,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "left_eye",
+      "vertices": 122,
+      "faces": 240,
+      "signedVolume": 7.74e-07,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "left_iris",
+      "vertices": 38,
+      "faces": 72,
+      "signedVolume": -1.78e-07,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "INVALID"
+    },
+    {
+      "name": "left_brow",
+      "vertices": 122,
+      "faces": 236,
+      "signedVolume": 2.744e-06,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "left_ear",
+      "vertices": 512,
+      "faces": 1020,
+      "signedVolume": 7.691e-06,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "right_eye",
+      "vertices": 122,
+      "faces": 240,
+      "signedVolume": 7.74e-07,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "right_iris",
+      "vertices": 38,
+      "faces": 72,
+      "signedVolume": -2.02e-07,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "INVALID"
+    },
+    {
+      "name": "right_brow",
+      "vertices": 114,
+      "faces": 220,
+      "signedVolume": 2.578e-06,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "right_ear",
+      "vertices": 512,
+      "faces": 1020,
+      "signedVolume": 7.691e-06,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "nose_bridge",
+      "vertices": 512,
+      "faces": 1020,
+      "signedVolume": 7.691e-06,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "nose_tip",
+      "vertices": 296,
+      "faces": 588,
+      "signedVolume": 3.335e-06,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "mouth_lip",
+      "vertices": 128,
+      "faces": 244,
+      "signedVolume": -7.167e-06,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "INVALID"
+    },
+    {
+      "name": "left_cheek",
+      "vertices": 526,
+      "faces": 1048,
+      "signedVolume": 7.585e-06,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "right_cheek",
+      "vertices": 526,
+      "faces": 1048,
+      "signedVolume": 7.585e-06,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "jacket_seam_0",
+      "vertices": 428,
+      "faces": 816,
+      "signedVolume": -2.508e-06,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "INVALID"
+    },
+    {
+      "name": "jacket_seam_1",
+      "vertices": 494,
+      "faces": 936,
+      "signedVolume": -1.214e-06,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "INVALID"
+    },
+    {
+      "name": "jacket_seam_2",
+      "vertices": 130,
+      "faces": 240,
+      "signedVolume": 6.78e-07,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "jacket_seam_3",
+      "vertices": 102,
+      "faces": 192,
+      "signedVolume": 1.785e-06,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "trouser_seam_0",
+      "vertices": 440,
+      "faces": 816,
+      "signedVolume": 1.005e-06,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "trouser_seam_1",
+      "vertices": 532,
+      "faces": 984,
+      "signedVolume": 3.76e-07,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "diagonal_bag_strap",
+      "vertices": 5424,
+      "faces": 10844,
+      "signedVolume": 9.9229e-05,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "scarf_fold_0",
+      "vertices": 276,
+      "faces": 528,
+      "signedVolume": -1.9453e-05,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "INVALID"
+    },
+    {
+      "name": "scarf_fold_1",
+      "vertices": 252,
+      "faces": 480,
+      "signedVolume": -1.1913e-05,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "INVALID"
+    },
+    {
+      "name": "button_0",
+      "vertices": 46,
+      "faces": 88,
+      "signedVolume": 8.3e-08,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "button_1",
+      "vertices": 46,
+      "faces": 88,
+      "signedVolume": 8.3e-08,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "button_2",
+      "vertices": 46,
+      "faces": 88,
+      "signedVolume": 8.3e-08,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "button_3",
+      "vertices": 46,
+      "faces": 88,
+      "signedVolume": 8.3e-08,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "button_4",
+      "vertices": 46,
+      "faces": 88,
+      "signedVolume": 8.3e-08,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "button_5",
+      "vertices": 46,
+      "faces": 88,
+      "signedVolume": 8.3e-08,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "left_boot_sole",
+      "vertices": 7880,
+      "faces": 15756,
+      "signedVolume": 0.000238582,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    },
+    {
+      "name": "right_boot_sole",
+      "vertices": 7880,
+      "faces": 15756,
+      "signedVolume": 0.000238582,
+      "boundaryOrNonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "winding": "outward"
+    }
+  ],
+  "outputHashes": {
+    "character.glb": "229c1ad045a650b11d7c620ffd9fe582e31711352008124b4a7b3f7b4f072f36",
+    "character.obj": "b3c29097790a27dab60d374d720744a2c6bae36eece1128bc23c4f2107866e1e",
+    "front.png": "735e875aa536bb8c29d70b4444ee2a0343b91ed73d6c894ba37ba89d990e2c9d",
+    "three_quarter.png": "33e806402162c251eed79964adaa7285608fa6abf01a02d6db9c68ee3082ef89",
+    "side.png": "964d545671ef7c1a79e9a677cbfeba0c1df2ba3d4c559ac4bff16ae7babecdaa",
+    "back.png": "7001571d07972237cf1403a82464213a91546c2300be6b5352dde47c8904a1c5",
+    "face_closeup.png": "c1e8330dc7ff02b543c608893de04b73b77aab0f867dc6d42c170f89a76145c0",
+    "turntable.gif": "a0b9f17cf3b3a8b63f5a033ba72b351d53637e9f18e8f4ffb247b9050ddd1b47",
+    "three_way_comparison.png": "1a18c3ea9ea8dd098730e2b3a740364e8a680063f7f36fc234cc460e1b6ad6c7"
+  }
+}
